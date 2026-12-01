@@ -11,6 +11,7 @@ import difflib
 import io
 import json
 import os
+import re
 import statistics
 from pathlib import Path
 
@@ -232,6 +233,15 @@ SEC_1X2 = {"MS 1": "H", "MS X": "D", "MS 2": "A"}
 SEC_OU = {"Üst 2.5": ">2.5", "Alt 2.5": "<2.5"}
 GRUP = {"MS": list(SEC_1X2), "OU": list(SEC_OU)}
 _TR = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+
+def gun_str(x):
+    """Tarihi sıralama için YYYY-MM-DD biçimine çevirir (yoksa boş)."""
+    t = str(x).strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", t):
+        return t[:10]
+    v = pd.to_datetime(t, dayfirst=True, format="mixed", errors="coerce")
+    return "" if pd.isna(v) else v.strftime("%Y-%m-%d")
 
 
 def norm(x):
@@ -460,7 +470,8 @@ def tahmin_satirlari(maclar, ort, guc, gecmis):
         out.sort(key=lambda x: x["P"], reverse=True)
     son = []
     for ad in PAZAR_AD.values():
-        for x in [x for x in out if x["Pazar"] == ad][:8]:
+        sec = sorted([x for x in out if x["Pazar"] == ad][:8], key=lambda x: (gun_str(x["Tarih"]), x["Ev"]))
+        for x in sec:
             x["Guc"] = "Güçlü" if (x["Kat"] or 0) >= 1.6 else "Orta"
             son.append(x)
     return son
@@ -497,7 +508,7 @@ def hareket(tum, bugun=None):
                         "Ilk": round(float(ilk["Oran"]), 3), "IlkGun": ilk["Kayit"],
                         "Son": round(float(son["Oran"]), 3), "Degisim": round(float(d), 3)})
     out.sort(key=lambda x: abs(x["Degisim"]), reverse=True)
-    return out[:100]
+    return sorted(out[:100], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
 
 
 def oran_analizi(fd_list, ort, guc, gecmis):
@@ -514,7 +525,8 @@ def oran_analizi(fd_list, ort, guc, gecmis):
     pd.DataFrame(uzun).to_csv(DOCS / "oranlar.csv", index=False, encoding="utf-8-sig")
     isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
     isaretli.sort(key=lambda x: x["Deger"], reverse=True)
-    return {"tahmin": tahmin_satirlari(maclar, ort, guc, gecmis), "hareket": hareket(tum), "satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
+    isaretli = sorted(isaretli[:300], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
+    return {"tahmin": tahmin_satirlari(maclar, ort, guc, gecmis), "hareket": hareket(tum), "satir": isaretli, "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
 
 
@@ -658,21 +670,16 @@ def main():
         for _, r in f.iterrows():
             if r["HomeTeam"] in guc and r["AwayTeam"] in guc:
                 p = olasiliklar(r["HomeTeam"], r["AwayTeam"], ort, guc)
-                satirlar.append({"Tarih": str(r.get("Date", "")), "Lig": r.get("Div", ""),
+                satirlar.append({"Tarih": str(r.get("Date", "")), "Gun": gun_str(r.get("Date", "")), "Lig": r.get("Div", ""),
                                  "Ev": r["HomeTeam"], "Dep": r["AwayTeam"],
                                  **{k: round(float(v), 5) for k, v in p.items()}})
                 fx_rows.append((r, p))
     gecmis = gecmis_oran_analizi(d)
     oran = oran_analizi(fd_list, ort, guc, gecmis)
-    canli, kayit, degerlendirilen = takip(satirlar, d)
-    perf = {"canli": canli, "kayit": kayit, "degerlendirilen": degerlendirilen,
-            "geri": geriye_test(d), "test_gun": TEST_GUN}
     pd.DataFrame(satirlar).to_csv(DOCS / "tahminler.csv", index=False, encoding="utf-8-sig")
     guncelleme = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     html = SABLON.replace("__VERI__", json.dumps(satirlar, ensure_ascii=False)) \
-                 .replace("__GECMIS__", json.dumps(gecmis, ensure_ascii=False)) \
                  .replace("__ORAN__", json.dumps(oran, ensure_ascii=False)) \
-                 .replace("__PERF__", json.dumps(perf, ensure_ascii=False)) \
                  .replace("__ZAMAN__", guncelleme).replace("__MAC__", str(len(d)))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print(f"{len(satirlar)} maç için tahmin yazıldı.")
@@ -695,23 +702,9 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-sp
 <h1>Yarı bazlı maç tahminleri</h1>
 <p class="m">Son güncelleme: __ZAMAN__ · modelde __MAC__ geçmiş maç var</p>
 <div id="b"></div><div class="w"><table id="t"></table></div>
-<div id="o"></div><div id="g"></div><h2>Model ne kadar tutuyor?</h2><div id="p"></div>
-<p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
+<div id="o"></div><p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
 </main><script>
 const D=__VERI__,K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["P21","İY Dep / MS Ev"],["U6","Toplam 6+ gol"]];
-const G=__GECMIS__;
-function gf(){
- const el=document.getElementById("g");
- if(!G){el.innerHTML="";return;}
- const f=x=>x==null?"-":x;
- let h="<h2>Son "+G.yil+" yıl: oranlar ve gerçekleşen sonuçlar</h2><p class=m>Son "+G.yil+" yıldaki "+G.mac+" maç üzerinden.</p>";
- h+="<h3>Hangi kitapçı daha isabetli, kimin marjı düşük?</h3><p class=m>Brier ve LogLoss ne kadar düşükse oranlar sonuçlara o kadar yakındır. Marj kitapçının oranlara kattığı ortalama paydır (düşük iyi)."+(G.ortak?" Kapsamlı kitapçılar aynı maçlarda kıyaslandı, “*” işaretliler (veri eksik olduğu için) kendi maçlarıyla, bu yüzden onların sıralaması kesin değildir.":" Kitapçılar kendi maç sayılarıyla kıyaslandı, bu yüzden sonuçlar kesin kıyas değildir.")+"</p>";
- h+="<div class=w><table><tr><th>Kitapçı</th><th>Maç</th><th>Marj %</th><th>Brier</th><th>LogLoss</th></tr>"+G.kitap.map(x=>`<tr><td>${e(x.Kitapci)}${x.Ayri?" *":""}</td><td>${x.Mac}</td><td>${x.Marj}</td><td>${x.Brier}</td><td>${x.LogLoss}</td></tr>`).join("")+"</table></div>";
- h+="<h3>Oranın ima ettiği olasılık ile gerçekleşen</h3><p class=m>Referans: "+e(String(G.ref))+" (1-X-2), "+e(String(G.ou_ref))+" (alt/üst). “İma” oranın söylediği olasılık, “Gerçek” o banttaki gerçek sıklık. ROI, o banttaki her seçeneğe sürekli aynı miktar oynasaydınız ortalama kâr/zarar yüzdesidir (negatif = zarar). ROI en yüksek: piyasadaki en yüksek oranla hesap.</p>";
- h+="<div class=w><table><tr><th>Seçenek</th><th>Bant</th><th>Maç</th><th>İma %</th><th>Gerçek %</th><th>ROI %</th><th>ROI en yüksek %</th></tr>"+G.kal.map(x=>`<tr><td>${e(x.Secenek)}</td><td>${e(x.Bant)}</td><td>${x.N}</td><td>${x.Ima}</td><td>${x.Gercek}</td><td>${x.ROI}</td><td>${f(x.ROIMax)}</td></tr>`).join("")+"</table></div>";
- h+="<h3>Gol dağılımı ve dört pazarın gerçek sıklığı</h3><p class=m>Toplam gol dağılımı (%): "+Object.entries(G.dagilim).map(([k,v])=>k+" gol: "+v).join(" · ")+"</p>";
- h+="<div class=w><table><tr><th>Lig</th><th>Maç</th><th>Ort. gol</th><th>Üst 2.5 gerçek %</th><th>Üst 2.5 oran ima %</th><th>6+ gol %</th><th>İki yarıda KG %</th><th>İY 1 / MS 2 %</th><th>İY 2 / MS 1 %</th></tr>"+G.lig.map(x=>`<tr><td>${e(x.Lig)}</td><td>${x.Mac}</td><td>${x.OrtGol}</td><td>${x.Ust25Gercek}</td><td>${f(x.Ust25Ima)}</td><td>${x.U6}</td><td>${x.KG}</td><td>${x.P12}</td><td>${x.P21}</td></tr>`).join("")+"</table></div>";
- el.innerHTML=h;}
 const O=__ORAN__;
 function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
@@ -724,23 +717,18 @@ function ot(){
  h+="<h2>Oran hareketi (para akışı göstergesi)</h2><p class=m>Sistem oranları her gün kaydeder. Burada ilk kayıttan bu yana %5 ve fazla değişen seçenekler var. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Bu gerçek bahis tutarı değildir, sadece oran değişimidir. İlk günlerde boş görünür.</p>";
  h+=O.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+O.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
  document.getElementById("o").innerHTML=h;}
-const P=__PERF__;
-function tb(a){return a.length?"<div class=w><table><tr><th>Pazar</th><th>Maç</th><th>Ort. tahmin</th><th>Gerçekleşen</th><th>Brier (model / taban)</th><th>En yüksek %10 dilim</th></tr>"+a.map(x=>`<tr><td>${x.pazar}</td><td>${x.n}</td><td>${x.tahmin}%</td><td>${x.gercek}%</td><td>${x.brier} / ${x.taban}</td><td>${x.ust10}% (${x.ust10_n} maç)</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz yeterli veri yok.</p>"}
-function pf(){document.getElementById("p").innerHTML=
- `<p class=m><b>Canlı takip:</b> sistemin sonucu bilmeden yaptığı tahminler. ${P.kayit} tahmin kaydedildi, ${P.degerlendirilen} tanesinin maçı oynandı.</p>`+tb(P.canli)+
- `<p class=m style="margin-top:14px"><b>Geriye dönük test:</b> son ${P.test_gun} gün, o günden önceki verilerle kurulan modelle test edildi.</p>`+tb(P.geri)+
- `<p class=m>Okuma: “Ort. tahmin” ile “Gerçekleşen” birbirine yakınsa model dengeli. Brier skoru (düşük iyi) tabandan düşükse model rastgele oran tahmininden daha iyi. Az maçlı sonuçlar güvenilir değildir.</p>`}
-let s="KG";
+let s="T";
+const B=[["T","Tarihe göre"]].concat(K);
 const e=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function r(){
- document.getElementById("b").innerHTML=K.map(([k,n])=>`<button class="${k==s?"on":""}" onclick="s='${k}';r()">${n}</button>`).join("");
- const x=D.slice().sort((a,b)=>b[s]-a[s]);
+ document.getElementById("b").innerHTML=B.map(([k,n])=>`<button class="${k==s?"on":""}" onclick="s='${k}';r()">${n}</button>`).join("");
+ const x=D.slice().sort((a,b)=>s=="T"?(a.Gun||"").localeCompare(b.Gun||"")||a.Ev.localeCompare(b.Ev):b[s]-a[s]);
  document.getElementById("t").innerHTML="<tr><th>Tarih</th><th>Lig</th><th>Ev</th><th>Deplasman</th>"+K.map(([k,n])=>`<th>${n}</th>`).join("")+"</tr>"+
  x.map(m=>`<tr><td>${e(m.Tarih)}</td><td>${e(m.Lig)}</td><td>${e(m.Ev)}</td><td>${e(m.Dep)}</td>`+K.map(([k])=>`<td>${(m[k]*100).toFixed(2)}% <span class="m">(${m[k]>0?(1/m[k]).toFixed(2):"-"})</span></td>`).join("")+"</tr>").join("")
  ||"";
  if(!D.length)document.getElementById("t").innerHTML="<tr><td>Yaklaşan maç bulunamadı.</td></tr>";
 }
-r();ot();gf();pf();
+r();ot();
 </script></body></html>"""
 
 if __name__ == "__main__":

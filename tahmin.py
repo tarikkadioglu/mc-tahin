@@ -21,7 +21,8 @@ from scipy.stats import poisson
 
 # ---------------- AYARLAR ----------------
 LIGLER = ["T1", "E0", "D1", "SP1", "I1", "F1"]  # T1=Süper Lig, E0=Premier Lig, D1=Bundesliga, SP1=La Liga, I1=Serie A, F1=Ligue 1
-SEZON_SAYISI = 3        # kaç sezonluk geçmiş kullanılsın
+SEZON_SAYISI = 4        # kaç sezonluk veri indirilsin (3 tam yılı kapsamak için 4)
+GECMIS_GUN = 365 * 3    # oran analizi kaç günlük maçı kapsasın (3 yıl)
 MAXG = 9                # bir yarıda hesaplanacak en yüksek gol
 SHRINK = 8              # az maç oynayan takımları lig ortalamasına çekme gücü
 # -----------------------------------------
@@ -370,8 +371,43 @@ def karsilastir(m):
                 "Fark": round(vals[ky] / orta - 1, 3), "Deger": round(vals[ky] * ref[s], 3),
                 "Referans": refad, "AdilYuzde": round(ref[s] * 100, 1),
                 "PiyasaMax": m["piyasa"]["Max"].get(s), "PiyasaOrt": m["piyasa"]["Avg"].get(s),
+                "RefOran": round(tam["Pinnacle"][s], 3) if "Pinnacle" in tam else round(orta, 3),
             })
     return sonuc
+
+
+OG = DATA / "oran_gecmisi.csv"
+HAREKET_ESIK = 0.05   # referans oran ilk kayda göre %5 veya fazla değiştiyse listele
+
+
+def hareket(tum, bugun=None):
+    """Her gün oranları kaydeder; ilk kayda göre en çok düşen/yükselen seçenekleri bulur.
+    Oranın düşmesi o seçeneğe para geldiğinin (veya haber gelmesinin) göstergesidir.
+    Gerçek bahis tutarı/hacmi bilgisi DEĞİLDİR."""
+    bugun = (bugun or dt.date.today()).isoformat()
+    kol = ["Kayit", "Gun", "Ev", "Dep", "Secenek", "Oran"]
+    eski = pd.read_csv(OG) if OG.exists() else pd.DataFrame(columns=kol)
+    yeni = pd.DataFrame([{"Kayit": bugun, "Gun": x["Tarih"], "Ev": x["Ev"], "Dep": x["Dep"],
+                          "Secenek": x["Secenek"], "Oran": x["RefOran"]} for x in tum], columns=kol)
+    eski = yeni if eski.empty else (eski if yeni.empty else pd.concat([eski, yeni], ignore_index=True))
+    eski["Oran"] = pd.to_numeric(eski["Oran"], errors="coerce")
+    eski = eski.dropna(subset=["Oran"]).drop_duplicates(["Kayit", "Gun", "Ev", "Dep", "Secenek"], keep="last")
+    sinir = (pd.Timestamp(bugun) - pd.Timedelta(days=60)).strftime("%Y-%m-%d")
+    eski = eski[eski["Kayit"] >= sinir]
+    eski.to_csv(OG, index=False)
+    out = []
+    for (g, ev, dep, sec), grp in eski.groupby(["Gun", "Ev", "Dep", "Secenek"]):
+        grp = grp.sort_values("Kayit")
+        if grp["Kayit"].nunique() < 2 or grp.iloc[-1]["Kayit"] != bugun:
+            continue
+        ilk, son = grp.iloc[0], grp.iloc[-1]
+        d = son["Oran"] / ilk["Oran"] - 1
+        if abs(d) >= HAREKET_ESIK:
+            out.append({"Tarih": g, "Ev": ev, "Dep": dep, "Secenek": sec,
+                        "Ilk": round(float(ilk["Oran"]), 3), "IlkGun": ilk["Kayit"],
+                        "Son": round(float(son["Oran"]), 3), "Degisim": round(float(d), 3)})
+    out.sort(key=lambda x: abs(x["Degisim"]), reverse=True)
+    return out[:100]
 
 
 def oran_analizi(fd_list):
@@ -388,8 +424,124 @@ def oran_analizi(fd_list):
     pd.DataFrame(uzun).to_csv(DOCS / "oranlar.csv", index=False, encoding="utf-8-sig")
     isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
     isaretli.sort(key=lambda x: x["Deger"], reverse=True)
-    return {"satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
+    return {"hareket": hareket(tum), "satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
+
+
+BANTLAR = [0, 0.15, 0.30, 0.45, 0.60, 1.01]
+
+
+def bantla(ad, p, win, odds, maxodds=None):
+    """Oranın ima ettiği olasılık bandına göre gerçekleşme ve kâr/zarar (ROI)."""
+    out = []
+    for i in range(len(BANTLAR) - 1):
+        m = (p >= BANTLAR[i]) & (p < BANTLAR[i + 1])
+        if m.sum() < 20:
+            continue
+        roi_max = None
+        if maxodds is not None:
+            mm = m & (maxodds > 1)
+            if mm.sum() >= 20:
+                roi_max = round(float((win[mm] * maxodds[mm] - 1).mean()) * 100, 1)
+        out.append({"Secenek": ad, "Bant": f"%{int(BANTLAR[i] * 100)}-{min(int(BANTLAR[i + 1] * 100), 100)}",
+                    "N": int(m.sum()), "Ima": round(float(p[m].mean()) * 100, 1),
+                    "Gercek": round(float(win[m].mean()) * 100, 1),
+                    "ROI": round(float((win[m] * odds[m] - 1).mean()) * 100, 1), "ROIMax": roi_max})
+    return out
+
+
+def gecmis_oran_analizi(d):
+    """Son GECMIS_GUN günün maçlarında: kitapçı isabeti/marjı, oran bandı kalibrasyonu, gol dağılımı."""
+    s = sonuclar(d).dropna(subset=["Tarih_dt"]).copy()
+    s = s[s["Tarih_dt"] > s["Tarih_dt"].max() - pd.Timedelta(days=GECMIS_GUN)]
+    if len(s) < 100:
+        return None
+    s["T"] = s["FTHG"] + s["FTAG"]
+    y = np.sign(s["FTHG"] - s["FTAG"]).astype(int)
+    cols = set(s.columns)
+    kit = {}
+    for c in cols:
+        if len(c) > 1 and c[-1] == "H":
+            p = c[:-1]
+            if p in AGREGA or p == "Max" or not all((p + x) in cols for x in "HDA"):
+                continue
+            if p.endswith("C") and (p[:-1] + "H") in cols:
+                continue
+            kit[p] = ISIM.get(p, p)
+    if all(("Avg" + x) in cols for x in "HDA"):
+        kit["Avg"] = "Piyasa ortalaması"
+    trio = {}
+    for p in kit:
+        o = s[[p + "H", p + "D", p + "A"]].apply(pd.to_numeric, errors="coerce")
+        o = o[(o > 1).all(axis=1)]
+        if len(o) >= 100:
+            trio[p] = o
+    ana = {p: o for p, o in trio.items() if trio and len(o) >= 0.7 * max(len(x) for x in trio.values())}
+    ortak = None
+    for o in ana.values():
+        ortak = o.index if ortak is None else ortak.intersection(o.index)
+    ortak_kullan = ortak is not None and len(ortak) >= 150
+    kitap_tab = []
+    for p, o in trio.items():
+        ayri = not (ortak_kullan and p in ana)
+        oo = o if ayri else o.loc[ortak]
+        inv = 1 / oo.values
+        top = inv.sum(axis=1)
+        pr = inv / top[:, None]
+        yy = y.loc[oo.index].values
+        Y = np.stack([(yy == 1), (yy == 0), (yy == -1)], axis=1).astype(float)
+        kitap_tab.append({
+            "Kitapci": kit[p], "Mac": int(len(oo)), "Ayri": bool(ayri),
+            "Marj": round(float(top.mean() - 1) * 100, 2),
+            "Brier": round(float(((pr - Y) ** 2).sum(axis=1).mean()), 4),
+            "LogLoss": round(float(-np.log(np.clip((pr * Y).sum(axis=1), 1e-9, 1)).mean()), 4)})
+    kitap_tab.sort(key=lambda x: x["Brier"])
+
+    kal = []
+    ref = "Avg" if "Avg" in trio else ("B365" if "B365" in trio else next(iter(trio), None))
+    if ref:
+        o = trio[ref]
+        inv = 1 / o.values
+        pr = inv / inv.sum(axis=1)[:, None]
+        yy = y.loc[o.index].values
+        mx = None
+        if all(("Max" + x) in cols for x in "HDA"):
+            mx = s.loc[o.index, ["MaxH", "MaxD", "MaxA"]].apply(pd.to_numeric, errors="coerce").values
+        for k, (ad, kod) in enumerate([("MS 1", 1), ("MS X", 0), ("MS 2", -1)]):
+            kal += bantla(ad, pr[:, k], (yy == kod).astype(float), o.values[:, k], None if mx is None else mx[:, k])
+
+    ou_ref, pr_over = None, pd.Series(np.nan, index=s.index)
+    for pref in ("Avg", "B365", "P"):
+        if (pref + ">2.5") in cols and (pref + "<2.5") in cols:
+            ov = pd.to_numeric(s[pref + ">2.5"], errors="coerce")
+            un = pd.to_numeric(s[pref + "<2.5"], errors="coerce")
+            ok = (ov > 1) & (un > 1)
+            if ok.sum() >= 100:
+                ou_ref = pref
+                pr_over = ((1 / ov) / ((1 / ov) + (1 / un))).where(ok)
+                m = ok.values
+                po = pr_over.values[m]
+                over_win = (s["T"].values[m] >= 3).astype(float)
+                mxo = pd.to_numeric(s["Max>2.5"], errors="coerce").values[m] if "Max>2.5" in cols else None
+                mxu = pd.to_numeric(s["Max<2.5"], errors="coerce").values[m] if "Max<2.5" in cols else None
+                kal += bantla("Üst 2.5", po, over_win, ov.values[m], mxo)
+                kal += bantla("Alt 2.5", 1 - po, 1 - over_win, un.values[m], mxu)
+                break
+
+    T = s["T"]
+    dagilim = {str(k): round(float((T == k).mean()) * 100, 2) for k in range(6)}
+    dagilim["6+"] = round(float((T >= 6).mean()) * 100, 2)
+    lig_tab = []
+    for lig, g in list(s.groupby("Lig")) + [("Tümü", s)]:
+        ima = pr_over.loc[g.index].mean()
+        lig_tab.append({
+            "Lig": lig, "Mac": int(len(g)), "OrtGol": round(float(g["T"].mean()), 2),
+            "Ust25Gercek": round(float((g["T"] >= 3).mean()) * 100, 1),
+            "Ust25Ima": None if pd.isna(ima) else round(float(ima) * 100, 1),
+            "U6": round(float(g["y_U6"].mean()) * 100, 2), "KG": round(float(g["y_KG"].mean()) * 100, 2),
+            "P12": round(float(g["y_P12"].mean()) * 100, 2), "P21": round(float(g["y_P21"].mean()) * 100, 2)})
+    return {"mac": int(len(s)), "yil": round(GECMIS_GUN / 365), "kitap": kitap_tab, "ortak": bool(ortak_kullan), "ref": kit.get(ref, ref),
+            "ou_ref": kit.get(ou_ref, ou_ref), "kal": kal, "dagilim": dagilim, "lig": lig_tab}
 
 
 def main():
@@ -424,9 +576,11 @@ def main():
     canli, kayit, degerlendirilen = takip(satirlar, d)
     perf = {"canli": canli, "kayit": kayit, "degerlendirilen": degerlendirilen,
             "geri": geriye_test(d), "test_gun": TEST_GUN}
+    gecmis = gecmis_oran_analizi(d)
     pd.DataFrame(satirlar).to_csv(DOCS / "tahminler.csv", index=False, encoding="utf-8-sig")
     guncelleme = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     html = SABLON.replace("__VERI__", json.dumps(satirlar, ensure_ascii=False)) \
+                 .replace("__GECMIS__", json.dumps(gecmis, ensure_ascii=False)) \
                  .replace("__ORAN__", json.dumps(oran, ensure_ascii=False)) \
                  .replace("__PERF__", json.dumps(perf, ensure_ascii=False)) \
                  .replace("__ZAMAN__", guncelleme).replace("__MAC__", str(len(d)))
@@ -442,7 +596,7 @@ SABLON = """<!doctype html><html lang="tr"><head><meta charset="utf-8">
 @media (prefers-color-scheme:dark){:root{--bg:#111815;--fg:#e8efea;--mut:#92a39a;--bd:#2c3a34;--ac:#52c79f;--hi:#1f3a30}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:24px 16px}
-h1{font:700 30px Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:28px 0 8px}.m{color:var(--mut);font-size:14px}
+h1{font:700 30px Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:28px 0 8px}h3{font:600 16px system-ui,sans-serif;margin:16px 0 4px}.m{color:var(--mut);font-size:14px}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--bd);border-radius:6px;padding:7px 12px;margin:0 6px 6px 0;cursor:pointer}
 button.on{background:var(--hi);border-color:var(--ac)}
 .w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
@@ -451,15 +605,30 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-sp
 <h1>Yarı bazlı maç tahminleri</h1>
 <p class="m">Son güncelleme: __ZAMAN__ · modelde __MAC__ geçmiş maç var</p>
 <div id="b"></div><div class="w"><table id="t"></table></div>
-<div id="o"></div><h2>Model ne kadar tutuyor?</h2><div id="p"></div>
+<div id="o"></div><div id="g"></div><h2>Model ne kadar tutuyor?</h2><div id="p"></div>
 <p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
 </main><script>
 const D=__VERI__,K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["P21","İY Dep / MS Ev"],["U6","Toplam 6+ gol"]];
+const G=__GECMIS__;
+function gf(){
+ const el=document.getElementById("g");
+ if(!G){el.innerHTML="";return;}
+ const f=x=>x==null?"-":x;
+ let h="<h2>Son "+G.yil+" yıl: oranlar ve gerçekleşen sonuçlar</h2><p class=m>Son "+G.yil+" yıldaki "+G.mac+" maç üzerinden.</p>";
+ h+="<h3>Hangi kitapçı daha isabetli, kimin marjı düşük?</h3><p class=m>Brier ve LogLoss ne kadar düşükse oranlar sonuçlara o kadar yakındır. Marj kitapçının oranlara kattığı ortalama paydır (düşük iyi)."+(G.ortak?" Kapsamlı kitapçılar aynı maçlarda kıyaslandı, “*” işaretliler (veri eksik olduğu için) kendi maçlarıyla, bu yüzden onların sıralaması kesin değildir.":" Kitapçılar kendi maç sayılarıyla kıyaslandı, bu yüzden sonuçlar kesin kıyas değildir.")+"</p>";
+ h+="<div class=w><table><tr><th>Kitapçı</th><th>Maç</th><th>Marj %</th><th>Brier</th><th>LogLoss</th></tr>"+G.kitap.map(x=>`<tr><td>${e(x.Kitapci)}${x.Ayri?" *":""}</td><td>${x.Mac}</td><td>${x.Marj}</td><td>${x.Brier}</td><td>${x.LogLoss}</td></tr>`).join("")+"</table></div>";
+ h+="<h3>Oranın ima ettiği olasılık ile gerçekleşen</h3><p class=m>Referans: "+e(String(G.ref))+" (1-X-2), "+e(String(G.ou_ref))+" (alt/üst). “İma” oranın söylediği olasılık, “Gerçek” o banttaki gerçek sıklık. ROI, o banttaki her seçeneğe sürekli aynı miktar oynasaydınız ortalama kâr/zarar yüzdesidir (negatif = zarar). ROI en yüksek: piyasadaki en yüksek oranla hesap.</p>";
+ h+="<div class=w><table><tr><th>Seçenek</th><th>Bant</th><th>Maç</th><th>İma %</th><th>Gerçek %</th><th>ROI %</th><th>ROI en yüksek %</th></tr>"+G.kal.map(x=>`<tr><td>${e(x.Secenek)}</td><td>${e(x.Bant)}</td><td>${x.N}</td><td>${x.Ima}</td><td>${x.Gercek}</td><td>${x.ROI}</td><td>${f(x.ROIMax)}</td></tr>`).join("")+"</table></div>";
+ h+="<h3>Gol dağılımı ve dört pazarın gerçek sıklığı</h3><p class=m>Toplam gol dağılımı (%): "+Object.entries(G.dagilim).map(([k,v])=>k+" gol: "+v).join(" · ")+"</p>";
+ h+="<div class=w><table><tr><th>Lig</th><th>Maç</th><th>Ort. gol</th><th>Üst 2.5 gerçek %</th><th>Üst 2.5 oran ima %</th><th>6+ gol %</th><th>İki yarıda KG %</th><th>İY 1 / MS 2 %</th><th>İY 2 / MS 1 %</th></tr>"+G.lig.map(x=>`<tr><td>${e(x.Lig)}</td><td>${x.Mac}</td><td>${x.OrtGol}</td><td>${x.Ust25Gercek}</td><td>${f(x.Ust25Ima)}</td><td>${x.U6}</td><td>${x.KG}</td><td>${x.P12}</td><td>${x.P21}</td></tr>`).join("")+"</table></div>";
+ el.innerHTML=h;}
 const O=__ORAN__;
 function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
  let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
  h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
+ h+="<h2>Oran hareketi (para akışı göstergesi)</h2><p class=m>Sistem oranları her gün kaydeder. Burada ilk kayıttan bu yana %5 ve fazla değişen seçenekler var. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Bu gerçek bahis tutarı değildir, sadece oran değişimidir. İlk günlerde boş görünür.</p>";
+ h+=O.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+O.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
  document.getElementById("o").innerHTML=h;}
 const P=__PERF__;
 function tb(a){return a.length?"<div class=w><table><tr><th>Pazar</th><th>Maç</th><th>Ort. tahmin</th><th>Gerçekleşen</th><th>Brier (model / taban)</th><th>En yüksek %10 dilim</th></tr>"+a.map(x=>`<tr><td>${x.pazar}</td><td>${x.n}</td><td>${x.tahmin}%</td><td>${x.gercek}%</td><td>${x.brier} / ${x.taban}</td><td>${x.ust10}% (${x.ust10_n} maç)</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz yeterli veri yok.</p>"}
@@ -477,7 +646,7 @@ function r(){
  ||"";
  if(!D.length)document.getElementById("t").innerHTML="<tr><td>Yaklaşan maç bulunamadı.</td></tr>";
 }
-r();ot();pf();
+r();ot();gf();pf();
 </script></body></html>"""
 
 if __name__ == "__main__":

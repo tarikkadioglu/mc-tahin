@@ -29,6 +29,8 @@ jobs:
       - name: Klasörleri oluştur
         run: mkdir -p data docs
       - name: Veriyi indir ve tahminleri üret
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # isteğe bağlı
         run: python tahmin.py
       - name: Veriyi depoya kaydet
         run: |

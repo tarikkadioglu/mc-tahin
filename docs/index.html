@@ -1,0 +1,39 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maç tahminleri</title>
+<style>
+:root{--bg:#f4f6f3;--fg:#17211c;--mut:#5d6b63;--bd:#d6ddd8;--ac:#17604a;--hi:#e3f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#111815;--fg:#e8efea;--mut:#92a39a;--bd:#2c3a34;--ac:#52c79f;--hi:#1f3a30}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px}
+h1{font:700 30px Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:28px 0 8px}.m{color:var(--mut);font-size:14px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--bd);border-radius:6px;padding:7px 12px;margin:0 6px 6px 0;cursor:pointer}
+button.on{background:var(--hi);border-color:var(--ac)}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+</style></head><body><main>
+<h1>Yarı bazlı maç tahminleri</h1>
+<p class="m">Son güncelleme: 01.12.2026 11:26 UTC · modelde 4863 geçmiş maç var</p>
+<div id="b"></div><div class="w"><table id="t"></table></div>
+<h2>Model ne kadar tutuyor?</h2><div id="p"></div>
+<p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
+</main><script>
+const D=[{"Tarih": "01/12/2026", "Lig": "", "Ev": "Coventry", "Dep": "Ipswich", "KG": 0.10494, "P12": 0.02038, "P21": 0.0346, "U6": 0.13711}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Chelsea", "Dep": "Crystal Palace", "KG": 0.06353, "P12": 0.02499, "P21": 0.01672, "U6": 0.07172}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Hull", "Dep": "Nott'm Forest", "KG": 0.05621, "P12": 0.02921, "P21": 0.01806, "U6": 0.06215}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Liverpool", "Dep": "Sunderland", "KG": 0.03338, "P12": 0.02232, "P21": 0.00858, "U6": 0.0633}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Man City", "Dep": "Leeds", "KG": 0.05893, "P12": 0.00681, "P21": 0.03745, "U6": 0.09148}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Aston Villa", "Dep": "Everton", "KG": 0.02826, "P12": 0.01209, "P21": 0.01975, "U6": 0.02449}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Bournemouth", "Dep": "Brighton", "KG": 0.04157, "P12": 0.03685, "P21": 0.01052, "U6": 0.04657}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Brentford", "Dep": "Arsenal", "KG": 0.06051, "P12": 0.03715, "P21": 0.01323, "U6": 0.06705}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Newcastle", "Dep": "Man United", "KG": 0.06421, "P12": 0.03646, "P21": 0.02059, "U6": 0.09184}, {"Tarih": "03/12/2026", "Lig": "", "Ev": "Tottenham", "Dep": "Fulham", "KG": 0.05318, "P12": 0.03585, "P21": 0.01426, "U6": 0.05735}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Sociedad", "Dep": "Real Madrid", "KG": 0.05552, "P12": 0.02789, "P21": 0.01635, "U6": 0.06788}, {"Tarih": "02/12/2026", "Lig": "", "Ev": "Barcelona", "Dep": "Ath Madrid", "KG": 0.06614, "P12": 0.01026, "P21": 0.03176, "U6": 0.09195}],K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["P21","İY Dep / MS Ev"],["U6","Toplam 6+ gol"]];
+const P={"canli": [], "kayit": 12, "degerlendirilen": 0, "geri": [{"pazar": "İki yarıda da KG var", "n": 409, "tahmin": 5.71, "gercek": 7.33, "brier": 0.0668, "taban": 0.068, "ust10": 12.5, "ust10_n": 40}, {"pazar": "İY Ev / MS Deplasman", "n": 409, "tahmin": 2.12, "gercek": 3.42, "brier": 0.0334, "taban": 0.0331, "ust10": 2.5, "ust10_n": 40}, {"pazar": "İY Deplasman / MS Ev", "n": 409, "tahmin": 2.46, "gercek": 1.71, "brier": 0.0171, "taban": 0.0168, "ust10": 0.0, "ust10_n": 40}, {"pazar": "Toplam 6+ gol", "n": 409, "tahmin": 7.68, "gercek": 11.25, "brier": 0.1007, "taban": 0.0998, "ust10": 20.0, "ust10_n": 40}], "test_gun": 60};
+function tb(a){return a.length?"<div class=w><table><tr><th>Pazar</th><th>Maç</th><th>Ort. tahmin</th><th>Gerçekleşen</th><th>Brier (model / taban)</th><th>En yüksek %10 dilim</th></tr>"+a.map(x=>`<tr><td>${x.pazar}</td><td>${x.n}</td><td>${x.tahmin}%</td><td>${x.gercek}%</td><td>${x.brier} / ${x.taban}</td><td>${x.ust10}% (${x.ust10_n} maç)</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz yeterli veri yok.</p>"}
+function pf(){document.getElementById("p").innerHTML=
+ `<p class=m><b>Canlı takip:</b> sistemin sonucu bilmeden yaptığı tahminler. ${P.kayit} tahmin kaydedildi, ${P.degerlendirilen} tanesinin maçı oynandı.</p>`+tb(P.canli)+
+ `<p class=m style="margin-top:14px"><b>Geriye dönük test:</b> son ${P.test_gun} gün, o günden önceki verilerle kurulan modelle test edildi.</p>`+tb(P.geri)+
+ `<p class=m>Okuma: “Ort. tahmin” ile “Gerçekleşen” birbirine yakınsa model dengeli. Brier skoru (düşük iyi) tabandan düşükse model rastgele oran tahmininden daha iyi. Az maçlı sonuçlar güvenilir değildir.</p>`}
+let s="KG";
+const e=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function r(){
+ document.getElementById("b").innerHTML=K.map(([k,n])=>`<button class="${k==s?"on":""}" onclick="s='${k}';r()">${n}</button>`).join("");
+ const x=D.slice().sort((a,b)=>b[s]-a[s]);
+ document.getElementById("t").innerHTML="<tr><th>Tarih</th><th>Lig</th><th>Ev</th><th>Deplasman</th>"+K.map(([k,n])=>`<th>${n}</th>`).join("")+"</tr>"+
+ x.map(m=>`<tr><td>${e(m.Tarih)}</td><td>${e(m.Lig)}</td><td>${e(m.Ev)}</td><td>${e(m.Dep)}</td>`+K.map(([k])=>`<td>${(m[k]*100).toFixed(2)}% <span class="m">(${m[k]>0?(1/m[k]).toFixed(2):"-"})</span></td>`).join("")+"</tr>").join("")
+ ||"";
+ if(!D.length)document.getElementById("t").innerHTML="<tr><td>Yaklaşan maç bulunamadı.</td></tr>";
+}
+r();pf();
+</script></body></html>

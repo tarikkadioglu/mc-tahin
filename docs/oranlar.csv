@@ -1,4 +1,16 @@
 ﻿Tarih,Lig,Ev,Dep,Secenek,Kitapci,Oran
+01/12/2026,E0,Coventry,Ipswich,MS 1,SKB,2.38
+01/12/2026,E0,Coventry,Ipswich,MS X,SKB,3.5
+01/12/2026,E0,Coventry,Ipswich,MS 2,SKB,2.8
+01/12/2026,E0,Coventry,Ipswich,MS 1,BetVictor,2.3
+01/12/2026,E0,Coventry,Ipswich,MS X,BetVictor,3.5
+01/12/2026,E0,Coventry,Ipswich,MS 2,BetVictor,2.8
+01/12/2026,E0,Coventry,Ipswich,MS 1,PP,2.4
+01/12/2026,E0,Coventry,Ipswich,MS X,PP,3.4
+01/12/2026,E0,Coventry,Ipswich,MS 2,PP,2.8
+01/12/2026,E0,Coventry,Ipswich,MS 1,Betfred,2.4
+01/12/2026,E0,Coventry,Ipswich,MS X,Betfred,3.4
+01/12/2026,E0,Coventry,Ipswich,MS 2,Betfred,2.88
 01/12/2026,E0,Coventry,Ipswich,MS 1,Bet365,2.5
 01/12/2026,E0,Coventry,Ipswich,MS X,Bet365,3.5
 01/12/2026,E0,Coventry,Ipswich,MS 2,Bet365,2.75
@@ -7,31 +19,19 @@
 01/12/2026,E0,Coventry,Ipswich,MS 1,Bet&Win,2.4
 01/12/2026,E0,Coventry,Ipswich,MS X,Bet&Win,3.5
 01/12/2026,E0,Coventry,Ipswich,MS 2,Bet&Win,2.8
-01/12/2026,E0,Coventry,Ipswich,MS 1,SKB,2.38
-01/12/2026,E0,Coventry,Ipswich,MS X,SKB,3.5
-01/12/2026,E0,Coventry,Ipswich,MS 2,SKB,2.8
 01/12/2026,E0,Coventry,Ipswich,MS 1,Betfair Exchange,2.54
 01/12/2026,E0,Coventry,Ipswich,MS X,Betfair Exchange,3.6
 01/12/2026,E0,Coventry,Ipswich,MS 2,Betfair Exchange,3.0
 01/12/2026,E0,Coventry,Ipswich,Üst 2.5,Betfair Exchange,1.78
 01/12/2026,E0,Coventry,Ipswich,Alt 2.5,Betfair Exchange,2.26
-01/12/2026,E0,Coventry,Ipswich,MS 1,BetVictor,2.3
-01/12/2026,E0,Coventry,Ipswich,MS X,BetVictor,3.5
-01/12/2026,E0,Coventry,Ipswich,MS 2,BetVictor,2.8
-01/12/2026,E0,Coventry,Ipswich,MS 1,Betfred,2.4
-01/12/2026,E0,Coventry,Ipswich,MS X,Betfred,3.4
-01/12/2026,E0,Coventry,Ipswich,MS 2,Betfred,2.88
-01/12/2026,E0,Coventry,Ipswich,MS 1,PP,2.4
-01/12/2026,E0,Coventry,Ipswich,MS X,PP,3.4
-01/12/2026,E0,Coventry,Ipswich,MS 2,PP,2.8
 01/12/2026,E0,Coventry,Ipswich,MS 1,Pinnacle,2.56
 01/12/2026,E0,Coventry,Ipswich,MS 2,Pinnacle,2.87
 01/12/2026,E0,Coventry,Ipswich,MS X,Pinnacle,3.51
 01/12/2026,E0,Coventry,Ipswich,MS 1,Betsson,2.48
-01/12/2026,E0,Coventry,Ipswich,MS 2,Betsson,2.77
-01/12/2026,E0,Coventry,Ipswich,MS X,Betsson,3.47
-01/12/2026,E0,Coventry,Ipswich,Üst 2.5,Betsson,1.71
-01/12/2026,E0,Coventry,Ipswich,Alt 2.5,Betsson,2.16
+01/12/2026,E0,Coventry,Ipswich,MS 2,Betsson,2.8
+01/12/2026,E0,Coventry,Ipswich,MS X,Betsson,3.42
+01/12/2026,E0,Coventry,Ipswich,Üst 2.5,Betsson,1.74
+01/12/2026,E0,Coventry,Ipswich,Alt 2.5,Betsson,2.11
 01/12/2026,E0,Coventry,Ipswich,MS 1,Unibet (FR),2.2
 01/12/2026,E0,Coventry,Ipswich,MS 2,Unibet (FR),2.6
 01/12/2026,E0,Coventry,Ipswich,MS X,Unibet (FR),3.4
@@ -41,10 +41,10 @@
 01/12/2026,E0,Coventry,Ipswich,Üst 2.5,William Hill,1.67
 01/12/2026,E0,Coventry,Ipswich,Alt 2.5,William Hill,2.1
 01/12/2026,E0,Coventry,Ipswich,MS 1,Nordic Bet,2.48
-01/12/2026,E0,Coventry,Ipswich,MS 2,Nordic Bet,2.78
-01/12/2026,E0,Coventry,Ipswich,MS X,Nordic Bet,3.45
-01/12/2026,E0,Coventry,Ipswich,Üst 2.5,Nordic Bet,1.7
-01/12/2026,E0,Coventry,Ipswich,Alt 2.5,Nordic Bet,2.15
+01/12/2026,E0,Coventry,Ipswich,MS 2,Nordic Bet,2.82
+01/12/2026,E0,Coventry,Ipswich,MS X,Nordic Bet,3.4
+01/12/2026,E0,Coventry,Ipswich,Üst 2.5,Nordic Bet,1.72
+01/12/2026,E0,Coventry,Ipswich,Alt 2.5,Nordic Bet,2.1
 01/12/2026,E0,Coventry,Ipswich,MS 1,Tipico,2.4
 01/12/2026,E0,Coventry,Ipswich,MS 2,Tipico,2.8
 01/12/2026,E0,Coventry,Ipswich,MS X,Tipico,3.5
@@ -127,6 +127,18 @@
 01/12/2026,E0,Coventry,Ipswich,MS 1,BetAnything,2.5
 01/12/2026,E0,Coventry,Ipswich,MS 2,BetAnything,2.9
 01/12/2026,E0,Coventry,Ipswich,MS X,BetAnything,3.45
+02/12/2026,E0,Chelsea,Crystal Palace,MS 1,SKB,1.55
+02/12/2026,E0,Chelsea,Crystal Palace,MS X,SKB,4.2
+02/12/2026,E0,Chelsea,Crystal Palace,MS 2,SKB,5.25
+02/12/2026,E0,Chelsea,Crystal Palace,MS 1,BetVictor,1.53
+02/12/2026,E0,Chelsea,Crystal Palace,MS X,BetVictor,4.33
+02/12/2026,E0,Chelsea,Crystal Palace,MS 2,BetVictor,5.25
+02/12/2026,E0,Chelsea,Crystal Palace,MS 1,PP,1.57
+02/12/2026,E0,Chelsea,Crystal Palace,MS X,PP,4.33
+02/12/2026,E0,Chelsea,Crystal Palace,MS 2,PP,5.0
+02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Betfred,1.6
+02/12/2026,E0,Chelsea,Crystal Palace,MS X,Betfred,4.33
+02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Betfred,5.0
 02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Bet365,1.57
 02/12/2026,E0,Chelsea,Crystal Palace,MS X,Bet365,4.5
 02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Bet365,5.0
@@ -135,23 +147,11 @@
 02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Bet&Win,1.58
 02/12/2026,E0,Chelsea,Crystal Palace,MS X,Bet&Win,4.33
 02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Bet&Win,5.25
-02/12/2026,E0,Chelsea,Crystal Palace,MS 1,SKB,1.55
-02/12/2026,E0,Chelsea,Crystal Palace,MS X,SKB,4.2
-02/12/2026,E0,Chelsea,Crystal Palace,MS 2,SKB,5.25
 02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Betfair Exchange,1.61
 02/12/2026,E0,Chelsea,Crystal Palace,MS X,Betfair Exchange,4.7
 02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Betfair Exchange,5.9
 02/12/2026,E0,Chelsea,Crystal Palace,Üst 2.5,Betfair Exchange,1.52
 02/12/2026,E0,Chelsea,Crystal Palace,Alt 2.5,Betfair Exchange,2.82
-02/12/2026,E0,Chelsea,Crystal Palace,MS 1,BetVictor,1.53
-02/12/2026,E0,Chelsea,Crystal Palace,MS X,BetVictor,4.33
-02/12/2026,E0,Chelsea,Crystal Palace,MS 2,BetVictor,5.25
-02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Betfred,1.6
-02/12/2026,E0,Chelsea,Crystal Palace,MS X,Betfred,4.33
-02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Betfred,5.0
-02/12/2026,E0,Chelsea,Crystal Palace,MS 1,PP,1.57
-02/12/2026,E0,Chelsea,Crystal Palace,MS X,PP,4.33
-02/12/2026,E0,Chelsea,Crystal Palace,MS 2,PP,5.0
 02/12/2026,E0,Chelsea,Crystal Palace,MS 1,Unibet (FR),1.44
 02/12/2026,E0,Chelsea,Crystal Palace,MS 2,Unibet (FR),4.9
 02/12/2026,E0,Chelsea,Crystal Palace,MS X,Unibet (FR),4.3
@@ -230,6 +230,18 @@
 02/12/2026,E0,Chelsea,Crystal Palace,MS 1,BetAnything,1.58
 02/12/2026,E0,Chelsea,Crystal Palace,MS 2,BetAnything,5.37
 02/12/2026,E0,Chelsea,Crystal Palace,MS X,BetAnything,4.61
+02/12/2026,E0,Hull,Nott'm Forest,MS 1,SKB,3.8
+02/12/2026,E0,Hull,Nott'm Forest,MS X,SKB,3.4
+02/12/2026,E0,Hull,Nott'm Forest,MS 2,SKB,1.91
+02/12/2026,E0,Hull,Nott'm Forest,MS 1,BetVictor,3.75
+02/12/2026,E0,Hull,Nott'm Forest,MS X,BetVictor,3.5
+02/12/2026,E0,Hull,Nott'm Forest,MS 2,BetVictor,1.93
+02/12/2026,E0,Hull,Nott'm Forest,MS 1,PP,3.8
+02/12/2026,E0,Hull,Nott'm Forest,MS X,PP,3.5
+02/12/2026,E0,Hull,Nott'm Forest,MS 2,PP,1.91
+02/12/2026,E0,Hull,Nott'm Forest,MS 1,Betfred,4.0
+02/12/2026,E0,Hull,Nott'm Forest,MS X,Betfred,3.5
+02/12/2026,E0,Hull,Nott'm Forest,MS 2,Betfred,1.95
 02/12/2026,E0,Hull,Nott'm Forest,MS 1,Bet365,3.9
 02/12/2026,E0,Hull,Nott'm Forest,MS X,Bet365,3.5
 02/12/2026,E0,Hull,Nott'm Forest,MS 2,Bet365,1.95
@@ -238,23 +250,11 @@
 02/12/2026,E0,Hull,Nott'm Forest,MS 1,Bet&Win,3.8
 02/12/2026,E0,Hull,Nott'm Forest,MS X,Bet&Win,3.5
 02/12/2026,E0,Hull,Nott'm Forest,MS 2,Bet&Win,1.98
-02/12/2026,E0,Hull,Nott'm Forest,MS 1,SKB,3.8
-02/12/2026,E0,Hull,Nott'm Forest,MS X,SKB,3.4
-02/12/2026,E0,Hull,Nott'm Forest,MS 2,SKB,1.91
 02/12/2026,E0,Hull,Nott'm Forest,MS 1,Betfair Exchange,4.1
 02/12/2026,E0,Hull,Nott'm Forest,MS X,Betfair Exchange,3.7
 02/12/2026,E0,Hull,Nott'm Forest,MS 2,Betfair Exchange,2.04
 02/12/2026,E0,Hull,Nott'm Forest,Üst 2.5,Betfair Exchange,2.02
 02/12/2026,E0,Hull,Nott'm Forest,Alt 2.5,Betfair Exchange,1.97
-02/12/2026,E0,Hull,Nott'm Forest,MS 1,BetVictor,3.75
-02/12/2026,E0,Hull,Nott'm Forest,MS X,BetVictor,3.5
-02/12/2026,E0,Hull,Nott'm Forest,MS 2,BetVictor,1.93
-02/12/2026,E0,Hull,Nott'm Forest,MS 1,Betfred,4.0
-02/12/2026,E0,Hull,Nott'm Forest,MS X,Betfred,3.5
-02/12/2026,E0,Hull,Nott'm Forest,MS 2,Betfred,1.95
-02/12/2026,E0,Hull,Nott'm Forest,MS 1,PP,3.8
-02/12/2026,E0,Hull,Nott'm Forest,MS X,PP,3.5
-02/12/2026,E0,Hull,Nott'm Forest,MS 2,PP,1.91
 02/12/2026,E0,Hull,Nott'm Forest,MS 1,Winamax (DE),3.6
 02/12/2026,E0,Hull,Nott'm Forest,MS 2,Winamax (DE),1.9
 02/12/2026,E0,Hull,Nott'm Forest,MS X,Winamax (DE),3.55
@@ -361,6 +361,18 @@
 02/12/2026,E0,Hull,Nott'm Forest,MS X,BetAnything,3.55
 02/12/2026,E0,Hull,Nott'm Forest,Üst 2.5,BetAnything,1.93
 02/12/2026,E0,Hull,Nott'm Forest,Alt 2.5,BetAnything,1.89
+02/12/2026,E0,Liverpool,Sunderland,MS 1,SKB,1.29
+02/12/2026,E0,Liverpool,Sunderland,MS X,SKB,5.5
+02/12/2026,E0,Liverpool,Sunderland,MS 2,SKB,9.5
+02/12/2026,E0,Liverpool,Sunderland,MS 1,BetVictor,1.29
+02/12/2026,E0,Liverpool,Sunderland,MS X,BetVictor,5.25
+02/12/2026,E0,Liverpool,Sunderland,MS 2,BetVictor,9.5
+02/12/2026,E0,Liverpool,Sunderland,MS 1,PP,1.25
+02/12/2026,E0,Liverpool,Sunderland,MS X,PP,5.5
+02/12/2026,E0,Liverpool,Sunderland,MS 2,PP,10.0
+02/12/2026,E0,Liverpool,Sunderland,MS 1,Betfred,1.3
+02/12/2026,E0,Liverpool,Sunderland,MS X,Betfred,5.5
+02/12/2026,E0,Liverpool,Sunderland,MS 2,Betfred,9.5
 02/12/2026,E0,Liverpool,Sunderland,MS 1,Bet365,1.3
 02/12/2026,E0,Liverpool,Sunderland,MS X,Bet365,5.5
 02/12/2026,E0,Liverpool,Sunderland,MS 2,Bet365,10.0
@@ -369,23 +381,11 @@
 02/12/2026,E0,Liverpool,Sunderland,MS 1,Bet&Win,1.32
 02/12/2026,E0,Liverpool,Sunderland,MS X,Bet&Win,5.5
 02/12/2026,E0,Liverpool,Sunderland,MS 2,Bet&Win,8.75
-02/12/2026,E0,Liverpool,Sunderland,MS 1,SKB,1.29
-02/12/2026,E0,Liverpool,Sunderland,MS X,SKB,5.5
-02/12/2026,E0,Liverpool,Sunderland,MS 2,SKB,9.5
 02/12/2026,E0,Liverpool,Sunderland,MS 1,Betfair Exchange,1.33
 02/12/2026,E0,Liverpool,Sunderland,MS X,Betfair Exchange,6.0
 02/12/2026,E0,Liverpool,Sunderland,MS 2,Betfair Exchange,11.5
 02/12/2026,E0,Liverpool,Sunderland,Üst 2.5,Betfair Exchange,1.64
 02/12/2026,E0,Liverpool,Sunderland,Alt 2.5,Betfair Exchange,2.52
-02/12/2026,E0,Liverpool,Sunderland,MS 1,BetVictor,1.29
-02/12/2026,E0,Liverpool,Sunderland,MS X,BetVictor,5.25
-02/12/2026,E0,Liverpool,Sunderland,MS 2,BetVictor,9.5
-02/12/2026,E0,Liverpool,Sunderland,MS 1,Betfred,1.3
-02/12/2026,E0,Liverpool,Sunderland,MS X,Betfred,5.5
-02/12/2026,E0,Liverpool,Sunderland,MS 2,Betfred,9.5
-02/12/2026,E0,Liverpool,Sunderland,MS 1,PP,1.25
-02/12/2026,E0,Liverpool,Sunderland,MS X,PP,5.5
-02/12/2026,E0,Liverpool,Sunderland,MS 2,PP,10.0
 02/12/2026,E0,Liverpool,Sunderland,MS 1,Unibet (FR),1.21
 02/12/2026,E0,Liverpool,Sunderland,MS 2,Unibet (FR),8.5
 02/12/2026,E0,Liverpool,Sunderland,MS X,Unibet (FR),5.4
@@ -468,6 +468,18 @@
 02/12/2026,E0,Liverpool,Sunderland,MS 1,BetAnything,1.32
 02/12/2026,E0,Liverpool,Sunderland,MS 2,BetAnything,9.0
 02/12/2026,E0,Liverpool,Sunderland,MS X,BetAnything,5.4
+02/12/2026,E0,Man City,Leeds,MS 1,SKB,1.6
+02/12/2026,E0,Man City,Leeds,MS X,SKB,4.2
+02/12/2026,E0,Man City,Leeds,MS 2,SKB,4.8
+02/12/2026,E0,Man City,Leeds,MS 1,BetVictor,1.62
+02/12/2026,E0,Man City,Leeds,MS X,BetVictor,4.1
+02/12/2026,E0,Man City,Leeds,MS 2,BetVictor,4.75
+02/12/2026,E0,Man City,Leeds,MS 1,PP,1.6
+02/12/2026,E0,Man City,Leeds,MS X,PP,4.2
+02/12/2026,E0,Man City,Leeds,MS 2,PP,5.0
+02/12/2026,E0,Man City,Leeds,MS 1,Betfred,1.62
+02/12/2026,E0,Man City,Leeds,MS X,Betfred,4.2
+02/12/2026,E0,Man City,Leeds,MS 2,Betfred,5.0
 02/12/2026,E0,Man City,Leeds,MS 1,Bet365,1.62
 02/12/2026,E0,Man City,Leeds,MS X,Bet365,4.2
 02/12/2026,E0,Man City,Leeds,MS 2,Bet365,5.0
@@ -476,23 +488,23 @@
 02/12/2026,E0,Man City,Leeds,MS 1,Bet&Win,1.68
 02/12/2026,E0,Man City,Leeds,MS X,Bet&Win,4.0
 02/12/2026,E0,Man City,Leeds,MS 2,Bet&Win,4.6
-02/12/2026,E0,Man City,Leeds,MS 1,SKB,1.6
-02/12/2026,E0,Man City,Leeds,MS X,SKB,4.2
-02/12/2026,E0,Man City,Leeds,MS 2,SKB,4.8
 02/12/2026,E0,Man City,Leeds,MS 1,Betfair Exchange,1.68
 02/12/2026,E0,Man City,Leeds,MS X,Betfair Exchange,4.5
 02/12/2026,E0,Man City,Leeds,MS 2,Betfair Exchange,5.4
 02/12/2026,E0,Man City,Leeds,Üst 2.5,Betfair Exchange,1.61
 02/12/2026,E0,Man City,Leeds,Alt 2.5,Betfair Exchange,2.54
-02/12/2026,E0,Man City,Leeds,MS 1,BetVictor,1.62
-02/12/2026,E0,Man City,Leeds,MS X,BetVictor,4.1
-02/12/2026,E0,Man City,Leeds,MS 2,BetVictor,4.75
-02/12/2026,E0,Man City,Leeds,MS 1,Betfred,1.62
-02/12/2026,E0,Man City,Leeds,MS X,Betfred,4.2
-02/12/2026,E0,Man City,Leeds,MS 2,Betfred,5.0
-02/12/2026,E0,Man City,Leeds,MS 1,PP,1.6
-02/12/2026,E0,Man City,Leeds,MS X,PP,4.2
-02/12/2026,E0,Man City,Leeds,MS 2,PP,5.0
+02/12/2026,E0,Aston Villa,Everton,MS 1,SKB,1.95
+02/12/2026,E0,Aston Villa,Everton,MS X,SKB,3.5
+02/12/2026,E0,Aston Villa,Everton,MS 2,SKB,3.75
+02/12/2026,E0,Aston Villa,Everton,MS 1,BetVictor,1.93
+02/12/2026,E0,Aston Villa,Everton,MS X,BetVictor,3.6
+02/12/2026,E0,Aston Villa,Everton,MS 2,BetVictor,3.6
+02/12/2026,E0,Aston Villa,Everton,MS 1,PP,1.95
+02/12/2026,E0,Aston Villa,Everton,MS X,PP,3.6
+02/12/2026,E0,Aston Villa,Everton,MS 2,PP,3.75
+02/12/2026,E0,Aston Villa,Everton,MS 1,Betfred,1.95
+02/12/2026,E0,Aston Villa,Everton,MS X,Betfred,3.75
+02/12/2026,E0,Aston Villa,Everton,MS 2,Betfred,3.6
 02/12/2026,E0,Aston Villa,Everton,MS 1,Bet365,1.95
 02/12/2026,E0,Aston Villa,Everton,MS X,Bet365,3.75
 02/12/2026,E0,Aston Villa,Everton,MS 2,Bet365,3.6
@@ -501,23 +513,11 @@
 02/12/2026,E0,Aston Villa,Everton,MS 1,Bet&Win,1.95
 02/12/2026,E0,Aston Villa,Everton,MS X,Bet&Win,3.7
 02/12/2026,E0,Aston Villa,Everton,MS 2,Bet&Win,3.6
-02/12/2026,E0,Aston Villa,Everton,MS 1,SKB,1.95
-02/12/2026,E0,Aston Villa,Everton,MS X,SKB,3.5
-02/12/2026,E0,Aston Villa,Everton,MS 2,SKB,3.75
 02/12/2026,E0,Aston Villa,Everton,MS 1,Betfair Exchange,2.04
 02/12/2026,E0,Aston Villa,Everton,MS X,Betfair Exchange,3.85
 02/12/2026,E0,Aston Villa,Everton,MS 2,Betfair Exchange,3.95
 02/12/2026,E0,Aston Villa,Everton,Üst 2.5,Betfair Exchange,1.76
 02/12/2026,E0,Aston Villa,Everton,Alt 2.5,Betfair Exchange,2.24
-02/12/2026,E0,Aston Villa,Everton,MS 1,BetVictor,1.93
-02/12/2026,E0,Aston Villa,Everton,MS X,BetVictor,3.6
-02/12/2026,E0,Aston Villa,Everton,MS 2,BetVictor,3.6
-02/12/2026,E0,Aston Villa,Everton,MS 1,Betfred,1.95
-02/12/2026,E0,Aston Villa,Everton,MS X,Betfred,3.75
-02/12/2026,E0,Aston Villa,Everton,MS 2,Betfred,3.6
-02/12/2026,E0,Aston Villa,Everton,MS 1,PP,1.95
-02/12/2026,E0,Aston Villa,Everton,MS X,PP,3.6
-02/12/2026,E0,Aston Villa,Everton,MS 2,PP,3.75
 02/12/2026,E0,Aston Villa,Everton,MS 1,Unibet (FR),1.83
 02/12/2026,E0,Aston Villa,Everton,MS 2,Unibet (FR),3.4
 02/12/2026,E0,Aston Villa,Everton,MS X,Unibet (FR),3.5
@@ -620,6 +620,18 @@
 02/12/2026,E0,Aston Villa,Everton,MS X,BetAnything,3.75
 02/12/2026,E0,Aston Villa,Everton,Üst 2.5,BetAnything,1.7
 02/12/2026,E0,Aston Villa,Everton,Alt 2.5,BetAnything,2.22
+02/12/2026,E0,Bournemouth,Brighton,MS 1,SKB,2.15
+02/12/2026,E0,Bournemouth,Brighton,MS X,SKB,3.4
+02/12/2026,E0,Bournemouth,Brighton,MS 2,SKB,3.2
+02/12/2026,E0,Bournemouth,Brighton,MS 1,BetVictor,2.1
+02/12/2026,E0,Bournemouth,Brighton,MS X,BetVictor,3.6
+02/12/2026,E0,Bournemouth,Brighton,MS 2,BetVictor,3.1
+02/12/2026,E0,Bournemouth,Brighton,MS 1,PP,2.15
+02/12/2026,E0,Bournemouth,Brighton,MS X,PP,3.5
+02/12/2026,E0,Bournemouth,Brighton,MS 2,PP,3.25
+02/12/2026,E0,Bournemouth,Brighton,MS 1,Betfred,2.15
+02/12/2026,E0,Bournemouth,Brighton,MS X,Betfred,3.6
+02/12/2026,E0,Bournemouth,Brighton,MS 2,Betfred,3.2
 02/12/2026,E0,Bournemouth,Brighton,MS 1,Bet365,2.15
 02/12/2026,E0,Bournemouth,Brighton,MS X,Bet365,3.5
 02/12/2026,E0,Bournemouth,Brighton,MS 2,Bet365,3.3
@@ -628,23 +640,11 @@
 02/12/2026,E0,Bournemouth,Brighton,MS 1,Bet&Win,2.15
 02/12/2026,E0,Bournemouth,Brighton,MS X,Bet&Win,3.6
 02/12/2026,E0,Bournemouth,Brighton,MS 2,Bet&Win,3.1
-02/12/2026,E0,Bournemouth,Brighton,MS 1,SKB,2.15
-02/12/2026,E0,Bournemouth,Brighton,MS X,SKB,3.4
-02/12/2026,E0,Bournemouth,Brighton,MS 2,SKB,3.2
 02/12/2026,E0,Bournemouth,Brighton,MS 1,Betfair Exchange,2.26
 02/12/2026,E0,Bournemouth,Brighton,MS X,Betfair Exchange,3.7
 02/12/2026,E0,Bournemouth,Brighton,MS 2,Betfair Exchange,3.45
 02/12/2026,E0,Bournemouth,Brighton,Üst 2.5,Betfair Exchange,1.73
 02/12/2026,E0,Bournemouth,Brighton,Alt 2.5,Betfair Exchange,2.34
-02/12/2026,E0,Bournemouth,Brighton,MS 1,BetVictor,2.1
-02/12/2026,E0,Bournemouth,Brighton,MS X,BetVictor,3.6
-02/12/2026,E0,Bournemouth,Brighton,MS 2,BetVictor,3.1
-02/12/2026,E0,Bournemouth,Brighton,MS 1,Betfred,2.15
-02/12/2026,E0,Bournemouth,Brighton,MS X,Betfred,3.6
-02/12/2026,E0,Bournemouth,Brighton,MS 2,Betfred,3.2
-02/12/2026,E0,Bournemouth,Brighton,MS 1,PP,2.15
-02/12/2026,E0,Bournemouth,Brighton,MS X,PP,3.5
-02/12/2026,E0,Bournemouth,Brighton,MS 2,PP,3.25
 02/12/2026,E0,Bournemouth,Brighton,MS 1,Winamax (DE),2.1
 02/12/2026,E0,Bournemouth,Brighton,MS 2,Winamax (DE),3.05
 02/12/2026,E0,Bournemouth,Brighton,MS X,Winamax (DE),3.55
@@ -745,6 +745,18 @@
 02/12/2026,E0,Bournemouth,Brighton,MS X,BetAnything,3.6
 02/12/2026,E0,Bournemouth,Brighton,Üst 2.5,BetAnything,1.69
 02/12/2026,E0,Bournemouth,Brighton,Alt 2.5,BetAnything,2.24
+02/12/2026,E0,Brentford,Arsenal,MS 1,SKB,3.8
+02/12/2026,E0,Brentford,Arsenal,MS X,SKB,3.5
+02/12/2026,E0,Brentford,Arsenal,MS 2,SKB,1.91
+02/12/2026,E0,Brentford,Arsenal,MS 1,BetVictor,3.7
+02/12/2026,E0,Brentford,Arsenal,MS X,BetVictor,3.6
+02/12/2026,E0,Brentford,Arsenal,MS 2,BetVictor,1.9
+02/12/2026,E0,Brentford,Arsenal,MS 1,PP,3.8
+02/12/2026,E0,Brentford,Arsenal,MS X,PP,3.5
+02/12/2026,E0,Brentford,Arsenal,MS 2,PP,1.91
+02/12/2026,E0,Brentford,Arsenal,MS 1,Betfred,3.75
+02/12/2026,E0,Brentford,Arsenal,MS X,Betfred,3.6
+02/12/2026,E0,Brentford,Arsenal,MS 2,Betfred,1.95
 02/12/2026,E0,Brentford,Arsenal,MS 1,Bet365,3.9
 02/12/2026,E0,Brentford,Arsenal,MS X,Bet365,3.6
 02/12/2026,E0,Brentford,Arsenal,MS 2,Bet365,1.91
@@ -753,23 +765,11 @@
 02/12/2026,E0,Brentford,Arsenal,MS 1,Bet&Win,3.8
 02/12/2026,E0,Brentford,Arsenal,MS X,Bet&Win,3.7
 02/12/2026,E0,Brentford,Arsenal,MS 2,Bet&Win,1.9
-02/12/2026,E0,Brentford,Arsenal,MS 1,SKB,3.8
-02/12/2026,E0,Brentford,Arsenal,MS X,SKB,3.5
-02/12/2026,E0,Brentford,Arsenal,MS 2,SKB,1.91
 02/12/2026,E0,Brentford,Arsenal,MS 1,Betfair Exchange,4.0
 02/12/2026,E0,Brentford,Arsenal,MS X,Betfair Exchange,3.75
 02/12/2026,E0,Brentford,Arsenal,MS 2,Betfair Exchange,2.02
 02/12/2026,E0,Brentford,Arsenal,Üst 2.5,Betfair Exchange,1.87
 02/12/2026,E0,Brentford,Arsenal,Alt 2.5,Betfair Exchange,2.1
-02/12/2026,E0,Brentford,Arsenal,MS 1,BetVictor,3.7
-02/12/2026,E0,Brentford,Arsenal,MS X,BetVictor,3.6
-02/12/2026,E0,Brentford,Arsenal,MS 2,BetVictor,1.9
-02/12/2026,E0,Brentford,Arsenal,MS 1,Betfred,3.75
-02/12/2026,E0,Brentford,Arsenal,MS X,Betfred,3.6
-02/12/2026,E0,Brentford,Arsenal,MS 2,Betfred,1.95
-02/12/2026,E0,Brentford,Arsenal,MS 1,PP,3.8
-02/12/2026,E0,Brentford,Arsenal,MS X,PP,3.5
-02/12/2026,E0,Brentford,Arsenal,MS 2,PP,1.91
 02/12/2026,E0,Brentford,Arsenal,MS 2,Unibet (FR),1.78
 02/12/2026,E0,Brentford,Arsenal,MS 1,Unibet (FR),3.6
 02/12/2026,E0,Brentford,Arsenal,MS X,Unibet (FR),3.5
@@ -872,6 +872,18 @@
 02/12/2026,E0,Brentford,Arsenal,MS X,BetAnything,3.65
 02/12/2026,E0,Brentford,Arsenal,Üst 2.5,BetAnything,1.82
 02/12/2026,E0,Brentford,Arsenal,Alt 2.5,BetAnything,2.02
+02/12/2026,E0,Newcastle,Man United,MS 1,SKB,2.25
+02/12/2026,E0,Newcastle,Man United,MS X,SKB,3.75
+02/12/2026,E0,Newcastle,Man United,MS 2,SKB,2.75
+02/12/2026,E0,Newcastle,Man United,MS 1,BetVictor,2.25
+02/12/2026,E0,Newcastle,Man United,MS X,BetVictor,3.8
+02/12/2026,E0,Newcastle,Man United,MS 2,BetVictor,2.7
+02/12/2026,E0,Newcastle,Man United,MS 1,PP,2.25
+02/12/2026,E0,Newcastle,Man United,MS X,PP,3.8
+02/12/2026,E0,Newcastle,Man United,MS 2,PP,2.75
+02/12/2026,E0,Newcastle,Man United,MS 1,Betfred,2.3
+02/12/2026,E0,Newcastle,Man United,MS X,Betfred,3.75
+02/12/2026,E0,Newcastle,Man United,MS 2,Betfred,2.8
 02/12/2026,E0,Newcastle,Man United,MS 1,Bet365,2.25
 02/12/2026,E0,Newcastle,Man United,MS X,Bet365,3.9
 02/12/2026,E0,Newcastle,Man United,MS 2,Bet365,2.8
@@ -880,23 +892,11 @@
 02/12/2026,E0,Newcastle,Man United,MS 1,Bet&Win,2.25
 02/12/2026,E0,Newcastle,Man United,MS X,Bet&Win,3.8
 02/12/2026,E0,Newcastle,Man United,MS 2,Bet&Win,2.85
-02/12/2026,E0,Newcastle,Man United,MS 1,SKB,2.25
-02/12/2026,E0,Newcastle,Man United,MS X,SKB,3.75
-02/12/2026,E0,Newcastle,Man United,MS 2,SKB,2.75
 02/12/2026,E0,Newcastle,Man United,MS 1,Betfair Exchange,2.38
 02/12/2026,E0,Newcastle,Man United,MS X,Betfair Exchange,4.0
 02/12/2026,E0,Newcastle,Man United,MS 2,Betfair Exchange,2.96
 02/12/2026,E0,Newcastle,Man United,Üst 2.5,Betfair Exchange,1.51
 02/12/2026,E0,Newcastle,Man United,Alt 2.5,Betfair Exchange,2.84
-02/12/2026,E0,Newcastle,Man United,MS 1,BetVictor,2.25
-02/12/2026,E0,Newcastle,Man United,MS X,BetVictor,3.8
-02/12/2026,E0,Newcastle,Man United,MS 2,BetVictor,2.7
-02/12/2026,E0,Newcastle,Man United,MS 1,Betfred,2.3
-02/12/2026,E0,Newcastle,Man United,MS X,Betfred,3.75
-02/12/2026,E0,Newcastle,Man United,MS 2,Betfred,2.8
-02/12/2026,E0,Newcastle,Man United,MS 1,PP,2.25
-02/12/2026,E0,Newcastle,Man United,MS X,PP,3.8
-02/12/2026,E0,Newcastle,Man United,MS 2,PP,2.75
 02/12/2026,E0,Newcastle,Man United,MS 2,Winamax (FR),2.6
 02/12/2026,E0,Newcastle,Man United,MS 1,Winamax (FR),2.15
 02/12/2026,E0,Newcastle,Man United,MS X,Winamax (FR),3.7
@@ -975,6 +975,18 @@
 02/12/2026,E0,Newcastle,Man United,MS 2,BetAnything,2.86
 02/12/2026,E0,Newcastle,Man United,MS 1,BetAnything,2.34
 02/12/2026,E0,Newcastle,Man United,MS X,BetAnything,3.87
+03/12/2026,E0,Tottenham,Fulham,MS 1,SKB,1.7
+03/12/2026,E0,Tottenham,Fulham,MS X,SKB,3.8
+03/12/2026,E0,Tottenham,Fulham,MS 2,SKB,4.5
+03/12/2026,E0,Tottenham,Fulham,MS 1,BetVictor,1.7
+03/12/2026,E0,Tottenham,Fulham,MS X,BetVictor,3.8
+03/12/2026,E0,Tottenham,Fulham,MS 2,BetVictor,4.5
+03/12/2026,E0,Tottenham,Fulham,MS 1,PP,1.7
+03/12/2026,E0,Tottenham,Fulham,MS X,PP,3.8
+03/12/2026,E0,Tottenham,Fulham,MS 2,PP,4.5
+03/12/2026,E0,Tottenham,Fulham,MS 1,Betfred,1.7
+03/12/2026,E0,Tottenham,Fulham,MS X,Betfred,4.0
+03/12/2026,E0,Tottenham,Fulham,MS 2,Betfred,4.6
 03/12/2026,E0,Tottenham,Fulham,MS 1,Bet365,1.73
 03/12/2026,E0,Tottenham,Fulham,MS X,Bet365,3.6
 03/12/2026,E0,Tottenham,Fulham,MS 2,Bet365,5.0
@@ -983,30 +995,18 @@
 03/12/2026,E0,Tottenham,Fulham,MS 1,Bet&Win,1.75
 03/12/2026,E0,Tottenham,Fulham,MS X,Bet&Win,3.9
 03/12/2026,E0,Tottenham,Fulham,MS 2,Bet&Win,4.33
-03/12/2026,E0,Tottenham,Fulham,MS 1,SKB,1.7
-03/12/2026,E0,Tottenham,Fulham,MS X,SKB,3.8
-03/12/2026,E0,Tottenham,Fulham,MS 2,SKB,4.5
 03/12/2026,E0,Tottenham,Fulham,MS 1,Betfair Exchange,1.77
 03/12/2026,E0,Tottenham,Fulham,MS X,Betfair Exchange,4.0
 03/12/2026,E0,Tottenham,Fulham,MS 2,Betfair Exchange,5.2
 03/12/2026,E0,Tottenham,Fulham,Üst 2.5,Betfair Exchange,1.83
 03/12/2026,E0,Tottenham,Fulham,Alt 2.5,Betfair Exchange,2.16
-03/12/2026,E0,Tottenham,Fulham,MS 1,BetVictor,1.7
-03/12/2026,E0,Tottenham,Fulham,MS X,BetVictor,3.8
-03/12/2026,E0,Tottenham,Fulham,MS 2,BetVictor,4.5
-03/12/2026,E0,Tottenham,Fulham,MS 1,Betfred,1.7
-03/12/2026,E0,Tottenham,Fulham,MS X,Betfred,4.0
-03/12/2026,E0,Tottenham,Fulham,MS 2,Betfred,4.6
-03/12/2026,E0,Tottenham,Fulham,MS 1,PP,1.7
-03/12/2026,E0,Tottenham,Fulham,MS X,PP,3.8
-03/12/2026,E0,Tottenham,Fulham,MS 2,PP,4.5
 03/12/2026,E0,Tottenham,Fulham,MS 2,Winamax (DE),4.3
 03/12/2026,E0,Tottenham,Fulham,MS 1,Winamax (DE),1.68
 03/12/2026,E0,Tottenham,Fulham,MS X,Winamax (DE),3.85
 03/12/2026,E0,Tottenham,Fulham,MS 2,Codere (IT),4.7
-03/12/2026,E0,Tottenham,Fulham,MS 1,Codere (IT),1.74
-03/12/2026,E0,Tottenham,Fulham,MS X,Codere (IT),3.7
-03/12/2026,E0,Tottenham,Fulham,Üst 2.5,Codere (IT),1.7
+03/12/2026,E0,Tottenham,Fulham,MS 1,Codere (IT),1.71
+03/12/2026,E0,Tottenham,Fulham,MS X,Codere (IT),3.85
+03/12/2026,E0,Tottenham,Fulham,Üst 2.5,Codere (IT),1.69
 03/12/2026,E0,Tottenham,Fulham,Alt 2.5,Codere (IT),2.0
 03/12/2026,E0,Tottenham,Fulham,MS 2,Winamax (FR),4.2
 03/12/2026,E0,Tottenham,Fulham,MS 1,Winamax (FR),1.64
@@ -1104,6 +1104,18 @@
 03/12/2026,E0,Tottenham,Fulham,MS X,BetAnything,3.94
 03/12/2026,E0,Tottenham,Fulham,Üst 2.5,BetAnything,1.77
 03/12/2026,E0,Tottenham,Fulham,Alt 2.5,BetAnything,2.1
+02/12/2026,SP1,Sociedad,Real Madrid,MS 1,SKB,6.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS X,SKB,5.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS 2,SKB,1.4
+02/12/2026,SP1,Sociedad,Real Madrid,MS 1,BetVictor,5.75
+02/12/2026,SP1,Sociedad,Real Madrid,MS X,BetVictor,5.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS 2,BetVictor,1.4
+02/12/2026,SP1,Sociedad,Real Madrid,MS 1,PP,6.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS X,PP,5.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS 2,PP,1.4
+02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Betfred,6.0
+02/12/2026,SP1,Sociedad,Real Madrid,MS X,Betfred,5.5
+02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Betfred,1.4
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Bet365,6.0
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Bet365,5.25
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Bet365,1.44
@@ -1112,23 +1124,11 @@
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Bet&Win,5.75
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Bet&Win,5.25
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Bet&Win,1.46
-02/12/2026,SP1,Sociedad,Real Madrid,MS 1,SKB,6.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS X,SKB,5.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS 2,SKB,1.4
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Betfair Exchange,6.8
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Betfair Exchange,5.5
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Betfair Exchange,1.47
 02/12/2026,SP1,Sociedad,Real Madrid,Üst 2.5,Betfair Exchange,1.33
 02/12/2026,SP1,Sociedad,Real Madrid,Alt 2.5,Betfair Exchange,3.85
-02/12/2026,SP1,Sociedad,Real Madrid,MS 1,BetVictor,5.75
-02/12/2026,SP1,Sociedad,Real Madrid,MS X,BetVictor,5.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS 2,BetVictor,1.4
-02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Betfred,6.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS X,Betfred,5.5
-02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Betfred,1.4
-02/12/2026,SP1,Sociedad,Real Madrid,MS 1,PP,6.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS X,PP,5.0
-02/12/2026,SP1,Sociedad,Real Madrid,MS 2,PP,1.4
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Unibet (SE),1.48
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Unibet (SE),6.25
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Unibet (SE),5.4
@@ -1189,12 +1189,24 @@
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Matchbook,1.46
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Matchbook,6.8
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Matchbook,5.6
-02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Coolbet,1.48
-02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Coolbet,6.2
-02/12/2026,SP1,Sociedad,Real Madrid,MS X,Coolbet,5.2
+02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Coolbet,1.46
+02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Coolbet,6.4
+02/12/2026,SP1,Sociedad,Real Madrid,MS X,Coolbet,5.3
 02/12/2026,SP1,Sociedad,Real Madrid,MS 2,Everygame,1.4
 02/12/2026,SP1,Sociedad,Real Madrid,MS 1,Everygame,5.5
 02/12/2026,SP1,Sociedad,Real Madrid,MS X,Everygame,5.0
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,SKB,1.36
+02/12/2026,SP1,Barcelona,Ath Madrid,MS X,SKB,5.25
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,SKB,6.25
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,BetVictor,1.36
+02/12/2026,SP1,Barcelona,Ath Madrid,MS X,BetVictor,5.25
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,BetVictor,6.0
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,PP,1.36
+02/12/2026,SP1,Barcelona,Ath Madrid,MS X,PP,5.0
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,PP,6.5
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,Betfred,1.4
+02/12/2026,SP1,Barcelona,Ath Madrid,MS X,Betfred,5.5
+02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,Betfred,6.5
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,Bet365,1.4
 02/12/2026,SP1,Barcelona,Ath Madrid,MS X,Bet365,5.75
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,Bet365,6.25
@@ -1203,23 +1215,11 @@
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,Bet&Win,1.41
 02/12/2026,SP1,Barcelona,Ath Madrid,MS X,Bet&Win,5.5
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,Bet&Win,6.25
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,SKB,1.36
-02/12/2026,SP1,Barcelona,Ath Madrid,MS X,SKB,5.25
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,SKB,6.25
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,Betfair Exchange,1.43
 02/12/2026,SP1,Barcelona,Ath Madrid,MS X,Betfair Exchange,6.0
 02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,Betfair Exchange,7.2
 02/12/2026,SP1,Barcelona,Ath Madrid,Üst 2.5,Betfair Exchange,1.3
 02/12/2026,SP1,Barcelona,Ath Madrid,Alt 2.5,Betfair Exchange,4.1
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,BetVictor,1.36
-02/12/2026,SP1,Barcelona,Ath Madrid,MS X,BetVictor,5.25
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,BetVictor,6.0
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,Betfred,1.4
-02/12/2026,SP1,Barcelona,Ath Madrid,MS X,Betfred,5.5
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,Betfred,6.5
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 1,PP,1.36
-02/12/2026,SP1,Barcelona,Ath Madrid,MS X,PP,5.0
-02/12/2026,SP1,Barcelona,Ath Madrid,MS 2,PP,6.5
 2026-12-04,T1,Galatasaray,Çaykur Rizespor,MS 1,Nordic Bet,1.33
 2026-12-04,T1,Galatasaray,Çaykur Rizespor,MS 2,Nordic Bet,7.04
 2026-12-04,T1,Galatasaray,Çaykur Rizespor,MS X,Nordic Bet,5.43
@@ -1454,7 +1454,7 @@
 2026-12-05,T1,Amed SK,Alanyaspor,Alt 2.5,Tipico,2.05
 2026-12-05,T1,Amed SK,Alanyaspor,MS 2,Betfair,6.8
 2026-12-05,T1,Amed SK,Alanyaspor,MS 1,Betfair,1.48
-2026-12-05,T1,Amed SK,Alanyaspor,MS X,Betfair,3.85
+2026-12-05,T1,Amed SK,Alanyaspor,MS X,Betfair,4.3
 2026-12-05,T1,Amed SK,Alanyaspor,MS 2,BetOnline.ag,5.9
 2026-12-05,T1,Amed SK,Alanyaspor,MS 1,BetOnline.ag,1.53
 2026-12-05,T1,Amed SK,Alanyaspor,MS X,BetOnline.ag,4.4
@@ -2012,7 +2012,7 @@
 2026-12-05,E0,Chelsea,Liverpool,MS 2,GTbets,2.09
 2026-12-05,E0,Chelsea,Liverpool,MS X,GTbets,3.86
 2026-12-05,E0,Chelsea,Liverpool,MS 1,Matchbook,3.15
-2026-12-05,E0,Chelsea,Liverpool,MS 2,Matchbook,2.16
+2026-12-05,E0,Chelsea,Liverpool,MS 2,Matchbook,2.2
 2026-12-05,E0,Chelsea,Liverpool,MS X,Matchbook,3.95
 2026-12-05,E0,Chelsea,Liverpool,MS 1,888sport,3.1
 2026-12-05,E0,Chelsea,Liverpool,MS 2,888sport,2.1
@@ -2053,7 +2053,7 @@
 2026-12-05,E0,Chelsea,Liverpool,MS 2,PMU (FR),2.04
 2026-12-05,E0,Chelsea,Liverpool,MS X,PMU (FR),3.55
 2026-12-05,E0,Chelsea,Liverpool,MS 1,Betfair,3.15
-2026-12-05,E0,Chelsea,Liverpool,MS 2,Betfair,2.16
+2026-12-05,E0,Chelsea,Liverpool,MS 2,Betfair,2.2
 2026-12-05,E0,Chelsea,Liverpool,MS X,Betfair,3.95
 2026-12-05,E0,Chelsea,Liverpool,MS 1,BetOnline.ag,3.1
 2026-12-05,E0,Chelsea,Liverpool,MS 2,BetOnline.ag,2.15
@@ -2251,9 +2251,9 @@
 2026-12-05,E0,Manchester United,Coventry City,MS 2,Winamax (DE),5.5
 2026-12-05,E0,Manchester United,Coventry City,MS 1,Winamax (DE),1.42
 2026-12-05,E0,Manchester United,Coventry City,MS X,Winamax (DE),5.0
-2026-12-05,E0,Manchester United,Coventry City,MS 2,Winamax (FR),5.2
+2026-12-05,E0,Manchester United,Coventry City,MS 2,Winamax (FR),5.1
 2026-12-05,E0,Manchester United,Coventry City,MS 1,Winamax (FR),1.4
-2026-12-05,E0,Manchester United,Coventry City,MS X,Winamax (FR),4.7
+2026-12-05,E0,Manchester United,Coventry City,MS X,Winamax (FR),4.8
 2026-12-05,E0,Manchester United,Coventry City,MS 2,GTbets,6.18
 2026-12-05,E0,Manchester United,Coventry City,MS 1,GTbets,1.49
 2026-12-05,E0,Manchester United,Coventry City,MS X,GTbets,4.81
@@ -3179,7 +3179,7 @@
 2026-12-05,D1,Union Berlin,Hamburger SV,Üst 2.5,Codere (IT),1.72
 2026-12-05,D1,Union Berlin,Hamburger SV,Alt 2.5,Codere (IT),1.97
 2026-12-05,D1,Union Berlin,Hamburger SV,MS 2,Betfair,3.0
-2026-12-05,D1,Union Berlin,Hamburger SV,MS 1,Betfair,2.46
+2026-12-05,D1,Union Berlin,Hamburger SV,MS 1,Betfair,2.48
 2026-12-05,D1,Union Berlin,Hamburger SV,MS X,Betfair,3.5
 2026-12-05,D1,Union Berlin,Hamburger SV,MS 2,1xBet,3.04
 2026-12-05,D1,Union Berlin,Hamburger SV,MS 1,1xBet,2.47
@@ -3236,8 +3236,8 @@
 2026-12-05,D1,Union Berlin,Hamburger SV,Üst 2.5,Unibet (NL),1.76
 2026-12-05,D1,Union Berlin,Hamburger SV,Alt 2.5,Unibet (NL),2.02
 2026-12-05,D1,Union Berlin,Hamburger SV,MS 2,Matchbook,3.05
-2026-12-05,D1,Union Berlin,Hamburger SV,MS 1,Matchbook,2.46
-2026-12-05,D1,Union Berlin,Hamburger SV,MS X,Matchbook,3.55
+2026-12-05,D1,Union Berlin,Hamburger SV,MS 1,Matchbook,2.48
+2026-12-05,D1,Union Berlin,Hamburger SV,MS X,Matchbook,3.5
 2026-12-05,D1,Union Berlin,Hamburger SV,Üst 2.5,Matchbook,1.85
 2026-12-05,D1,Union Berlin,Hamburger SV,Alt 2.5,Matchbook,2.08
 2026-12-05,D1,Union Berlin,Hamburger SV,MS 2,GTbets,2.85
@@ -3742,9 +3742,9 @@
 2026-12-12,D1,SC Paderborn,Elversberg,MS 2,Unibet (FR),2.75
 2026-12-12,D1,SC Paderborn,Elversberg,MS 1,Unibet (FR),1.87
 2026-12-12,D1,SC Paderborn,Elversberg,MS X,Unibet (FR),3.5
-2026-12-12,D1,SC Paderborn,Elversberg,MS 2,Tipico,3.1
+2026-12-12,D1,SC Paderborn,Elversberg,MS 2,Tipico,3.0
 2026-12-12,D1,SC Paderborn,Elversberg,MS 1,Tipico,2.15
-2026-12-12,D1,SC Paderborn,Elversberg,MS X,Tipico,3.7
+2026-12-12,D1,SC Paderborn,Elversberg,MS X,Tipico,3.9
 2026-12-12,D1,SC Paderborn,Elversberg,MS 2,Betfair,3.0
 2026-12-12,D1,SC Paderborn,Elversberg,MS 1,Betfair,2.22
 2026-12-12,D1,SC Paderborn,Elversberg,MS X,Betfair,4.0
@@ -3787,7 +3787,7 @@
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 2,Unibet (FR),6.3
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 1,Unibet (FR),1.21
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS X,Unibet (FR),5.1
-2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 2,Tipico,7.5
+2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 2,Tipico,7.8
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 1,Tipico,1.32
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS X,Tipico,6.0
 2026-12-12,D1,VfB Stuttgart,Union Berlin,MS 2,Betfair,7.8
@@ -4117,7 +4117,7 @@
 2026-12-04,SP1,Alavés,Espanyol,MS 1,Matchbook,2.06
 2026-12-04,SP1,Alavés,Espanyol,MS 2,Matchbook,4.1
 2026-12-04,SP1,Alavés,Espanyol,MS X,Matchbook,3.55
-2026-12-04,SP1,Alavés,Espanyol,Üst 2.5,Matchbook,2.16
+2026-12-04,SP1,Alavés,Espanyol,Üst 2.5,Matchbook,2.18
 2026-12-04,SP1,Alavés,Espanyol,Alt 2.5,Matchbook,1.81
 2026-12-04,SP1,Alavés,Espanyol,MS 1,BetOnline.ag,2.0
 2026-12-04,SP1,Alavés,Espanyol,MS 2,BetOnline.ag,4.04
@@ -4287,7 +4287,7 @@
 2026-12-05,SP1,Rayo Vallecano,Levante,MS 1,Matchbook,1.83
 2026-12-05,SP1,Rayo Vallecano,Levante,MS X,Matchbook,4.0
 2026-12-05,SP1,Rayo Vallecano,Levante,Üst 2.5,Matchbook,1.75
-2026-12-05,SP1,Rayo Vallecano,Levante,Alt 2.5,Matchbook,2.16
+2026-12-05,SP1,Rayo Vallecano,Levante,Alt 2.5,Matchbook,2.18
 2026-12-05,SP1,Rayo Vallecano,Levante,MS 2,Everygame,4.1
 2026-12-05,SP1,Rayo Vallecano,Levante,MS 1,Everygame,1.75
 2026-12-05,SP1,Rayo Vallecano,Levante,MS X,Everygame,3.65
@@ -4458,9 +4458,9 @@
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Winamax (FR),3.2
 2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Winamax (FR),3.4
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Pinnacle,2.07
-2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Pinnacle,3.62
-2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Pinnacle,3.68
-2026-12-06,SP1,CA Osasuna,Elche CF,Üst 2.5,Pinnacle,2.0
+2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Pinnacle,3.63
+2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Pinnacle,3.67
+2026-12-06,SP1,CA Osasuna,Elche CF,Üst 2.5,Pinnacle,2.01
 2026-12-06,SP1,CA Osasuna,Elche CF,Alt 2.5,Pinnacle,1.88
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Unibet (NL),2.07
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Unibet (NL),3.55
@@ -4500,11 +4500,11 @@
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Betclic (FR),2.0
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Betclic (FR),3.33
 2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Betclic (FR),3.35
-2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Betfair,2.1
-2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Betfair,3.65
-2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Betfair,3.65
+2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Betfair,2.08
+2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Betfair,3.7
+2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Betfair,3.6
 2026-12-06,SP1,CA Osasuna,Elche CF,MS 1,Matchbook,2.1
-2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Matchbook,3.65
+2026-12-06,SP1,CA Osasuna,Elche CF,MS 2,Matchbook,3.7
 2026-12-06,SP1,CA Osasuna,Elche CF,MS X,Matchbook,3.65
 2026-12-06,SP1,CA Osasuna,Elche CF,Üst 2.5,Matchbook,1.99
 2026-12-06,SP1,CA Osasuna,Elche CF,Alt 2.5,Matchbook,1.88
@@ -4539,9 +4539,9 @@
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 1,Winamax (DE),4.5
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 2,Winamax (DE),1.56
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS X,Winamax (DE),4.4
-2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 1,Pinnacle,4.85
-2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 2,Pinnacle,1.64
-2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS X,Pinnacle,4.58
+2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 1,Pinnacle,4.82
+2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 2,Pinnacle,1.65
+2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS X,Pinnacle,4.57
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 1,Unibet (SE),4.9
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS 2,Unibet (SE),1.65
 2026-12-06,SP1,Athletic Bilbao,Real Madrid,MS X,Unibet (SE),4.5
@@ -5289,9 +5289,9 @@
 2026-12-04,I1,Bologna,AS Roma,MS 2,Everygame,1.62
 2026-12-04,I1,Bologna,AS Roma,MS 1,Everygame,4.6
 2026-12-04,I1,Bologna,AS Roma,MS X,Everygame,3.9
-2026-12-04,I1,Bologna,AS Roma,MS 2,Codere (IT),1.71
+2026-12-04,I1,Bologna,AS Roma,MS 2,Codere (IT),1.67
 2026-12-04,I1,Bologna,AS Roma,MS 1,Codere (IT),4.6
-2026-12-04,I1,Bologna,AS Roma,MS X,Codere (IT),3.9
+2026-12-04,I1,Bologna,AS Roma,MS X,Codere (IT),4.1
 2026-12-04,I1,Bologna,AS Roma,Üst 2.5,Codere (IT),1.61
 2026-12-04,I1,Bologna,AS Roma,Alt 2.5,Codere (IT),2.13
 2026-12-04,I1,Bologna,AS Roma,MS 2,Coolbet,1.7
@@ -6079,8 +6079,8 @@
 2026-12-07,I1,Fiorentina,Cagliari,MS X,MyBookie.ag,3.85
 2026-12-07,I1,Fiorentina,Cagliari,Üst 2.5,MyBookie.ag,1.68
 2026-12-07,I1,Fiorentina,Cagliari,Alt 2.5,MyBookie.ag,2.06
-2026-12-07,I1,Fiorentina,Cagliari,MS 2,Winamax (DE),4.7
-2026-12-07,I1,Fiorentina,Cagliari,MS 1,Winamax (DE),1.6
+2026-12-07,I1,Fiorentina,Cagliari,MS 2,Winamax (DE),4.6
+2026-12-07,I1,Fiorentina,Cagliari,MS 1,Winamax (DE),1.62
 2026-12-07,I1,Fiorentina,Cagliari,MS X,Winamax (DE),4.0
 2026-12-07,I1,Fiorentina,Cagliari,MS 2,Marathon Bet,5.2
 2026-12-07,I1,Fiorentina,Cagliari,MS 1,Marathon Bet,1.64
@@ -6870,7 +6870,7 @@
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,1xBet,6.11
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,1xBet,5.03
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Unibet (FR),1.38
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Unibet (FR),5.8
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Unibet (FR),5.7
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Unibet (FR),4.8
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Winamax (DE),1.43
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Winamax (DE),5.4
@@ -6878,9 +6878,9 @@
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Winamax (FR),1.38
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Winamax (FR),5.5
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Winamax (FR),5.0
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Betclic (FR),1.43
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Betclic (FR),5.4
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Betclic (FR),4.65
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Betclic (FR),1.41
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Betclic (FR),5.6
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Betclic (FR),4.7
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Betfair,1.5
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Betfair,6.6
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Betfair,5.1
@@ -6921,9 +6921,9 @@
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Everygame,1.45
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Everygame,5.5
 2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Everygame,4.6
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Codere (IT),1.49
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Codere (IT),5.8
-2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Codere (IT),4.7
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS 2,Codere (IT),1.47
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS 1,Codere (IT),6.0
+2026-12-04,F1,Toulouse,Paris Saint Germain,MS X,Codere (IT),4.8
 2026-12-05,F1,Lille,Auxerre,MS 2,Pinnacle,6.28
 2026-12-05,F1,Lille,Auxerre,MS 1,Pinnacle,1.55
 2026-12-05,F1,Lille,Auxerre,MS X,Pinnacle,4.32
@@ -6947,7 +6947,7 @@
 2026-12-05,F1,Lille,Auxerre,MS X,1xBet,4.45
 2026-12-05,F1,Lille,Auxerre,Üst 2.5,1xBet,1.89
 2026-12-05,F1,Lille,Auxerre,Alt 2.5,1xBet,2.06
-2026-12-05,F1,Lille,Auxerre,MS 2,Unibet (FR),5.5
+2026-12-05,F1,Lille,Auxerre,MS 2,Unibet (FR),5.6
 2026-12-05,F1,Lille,Auxerre,MS 1,Unibet (FR),1.44
 2026-12-05,F1,Lille,Auxerre,MS X,Unibet (FR),3.9
 2026-12-05,F1,Lille,Auxerre,MS 2,Winamax (DE),5.5
@@ -7006,8 +7006,8 @@
 2026-12-05,F1,Lille,Auxerre,MS 1,Everygame,1.5
 2026-12-05,F1,Lille,Auxerre,MS X,Everygame,4.0
 2026-12-05,F1,Lille,Auxerre,MS 2,Codere (IT),6.0
-2026-12-05,F1,Lille,Auxerre,MS 1,Codere (IT),1.55
-2026-12-05,F1,Lille,Auxerre,MS X,Codere (IT),4.1
+2026-12-05,F1,Lille,Auxerre,MS 1,Codere (IT),1.52
+2026-12-05,F1,Lille,Auxerre,MS X,Codere (IT),4.2
 2026-12-05,F1,Lille,Auxerre,Üst 2.5,Codere (IT),1.78
 2026-12-05,F1,Lille,Auxerre,Alt 2.5,Codere (IT),1.89
 2026-12-05,F1,Lille,Auxerre,MS 2,Coolbet,6.25
@@ -7053,7 +7053,7 @@
 2026-12-05,F1,AS Monaco,Angers,MS 1,Betclic (FR),1.22
 2026-12-05,F1,AS Monaco,Angers,MS X,Betclic (FR),5.75
 2026-12-05,F1,AS Monaco,Angers,MS 2,Betfair,11.0
-2026-12-05,F1,AS Monaco,Angers,MS 1,Betfair,1.28
+2026-12-05,F1,AS Monaco,Angers,MS 1,Betfair,1.29
 2026-12-05,F1,AS Monaco,Angers,MS X,Betfair,6.2
 2026-12-05,F1,AS Monaco,Angers,MS 2,LeoVegas (SE),10.5
 2026-12-05,F1,AS Monaco,Angers,MS 1,LeoVegas (SE),1.32
@@ -7104,8 +7104,8 @@
 2026-12-05,F1,RC Lens,Le Havre,Üst 2.5,William Hill,1.4
 2026-12-05,F1,RC Lens,Le Havre,Alt 2.5,William Hill,2.75
 2026-12-05,F1,RC Lens,Le Havre,MS 2,Tipico,8.5
-2026-12-05,F1,RC Lens,Le Havre,MS 1,Tipico,1.28
-2026-12-05,F1,RC Lens,Le Havre,MS X,Tipico,5.8
+2026-12-05,F1,RC Lens,Le Havre,MS 1,Tipico,1.3
+2026-12-05,F1,RC Lens,Le Havre,MS X,Tipico,5.5
 2026-12-05,F1,RC Lens,Le Havre,MS 2,1xBet,9.05
 2026-12-05,F1,RC Lens,Le Havre,MS 1,1xBet,1.37
 2026-12-05,F1,RC Lens,Le Havre,MS X,1xBet,5.63

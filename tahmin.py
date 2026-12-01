@@ -458,7 +458,12 @@ def tahmin_satirlari(maclar, ort, guc, gecmis):
         out.sort(key=lambda x: x["Kat"], reverse=True)
     else:
         out.sort(key=lambda x: x["P"], reverse=True)
-    return out[:60]
+    son = []
+    for ad in PAZAR_AD.values():
+        for x in [x for x in out if x["Pazar"] == ad][:8]:
+            x["Guc"] = "Güçlü" if (x["Kat"] or 0) >= 1.6 else "Orta"
+            son.append(x)
+    return son
 
 
 OG = DATA / "oran_gecmisi.csv"
@@ -712,8 +717,10 @@ function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
  let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
  h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
- h+="<h3>Tahmin: oranlara göre ayarlanmış sonuç</h3><p class=m>Geçmiş verilerden öğrenilen model, kitapçıların güncel adil olasılıklarına (1-X-2 ve alt/üst 2.5) göre ayarlandı. Dört pazar için olasılık, son 3 yıllık gerçek sıklığın en az 1.25 katı olan maçlar listelenir (kat büyüdükçe oranlar o pazarın normalden olası olduğunu söylüyor).</p>";
- h+=O.tahmin.length?"<ul>"+O.tahmin.map(x=>`<li><b>${e(x.Ev)} - ${e(x.Dep)}</b> (${e(x.Tarih)}): ${e(x.Pazar)} olasılığı oranlara göre %${x.P} (adil oran ${x.Adil})${x.Taban==null?"":", normalde %"+x.Taban+" (yani "+x.Kat+" kat)"}${x.PHist==null?"":"; yalnızca geçmiş veriye bakan model %"+x.PHist}. Beklenen gol: ${e(x.Beklenti)}.</li>`).join("")+"</ul>":"<p class=m>Şu an taban sıklığın belirgin üstünde çıkan maç yok.</p>";
+ h+="<h3>Tahmin edilen maçlar</h3><p class=m>Kitapçı oranlarına ve geçmiş verilere göre bu dört pazarda normalden daha olası görünen maçlar. Bunlar kesin sonuç değil en olası adaylardır, bu pazarlar nadir olduğu için çoğu tutmaz.</p>";
+ const PZ=["İki yarıda da KG","İY Ev / MS Deplasman","İY Deplasman / MS Ev","Toplam 6+ gol"];
+ PZ.forEach(p=>{const l=O.tahmin.filter(x=>x.Pazar==p);
+  h+="<p style='margin:10px 0 2px'><b>"+e(p)+"</b></p>"+(l.length?"<ul style='margin:0'>"+l.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)}) · ${e(x.Guc||"")}</span></li>`).join("")+"</ul>":"<p class=m>Bu pazar için uygun maç yok.</p>");});
  h+="<h2>Oran hareketi (para akışı göstergesi)</h2><p class=m>Sistem oranları her gün kaydeder. Burada ilk kayıttan bu yana %5 ve fazla değişen seçenekler var. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Bu gerçek bahis tutarı değildir, sadece oran değişimidir. İlk günlerde boş görünür.</p>";
  h+=O.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+O.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
  document.getElementById("o").innerHTML=h;}

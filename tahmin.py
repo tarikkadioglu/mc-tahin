@@ -7,8 +7,11 @@ Günlük çalışan tahmin motoru.
 4) docs/index.html ve docs/tahminler.csv dosyalarını yazar
 """
 import datetime as dt
+import difflib
 import io
 import json
+import os
+import statistics
 from pathlib import Path
 
 import numpy as np
@@ -51,7 +54,10 @@ def indir(url, hedef):
 
 
 def csv_oku(yol):
-    return pd.read_csv(yol, encoding="latin-1", on_bad_lines="skip")
+    try:
+        return pd.read_csv(yol, encoding="utf-8-sig", on_bad_lines="skip")
+    except UnicodeDecodeError:
+        return pd.read_csv(yol, encoding="latin-1", on_bad_lines="skip")
 
 
 def gecmis_yukle():
@@ -197,6 +203,195 @@ def takip(satirlar, d):
     return ozet(m), int(len(eski)), int(len(m))
 
 
+# ---------- KİTAPÇI ORAN KARŞILAŞTIRMA (yurt dışı) ----------
+FARK_ESIK = 0.08     # en yüksek oran, ortancadan %8 yüksekse "bariz fark"
+DEGER_ESIK = 1.04    # en yüksek oran x adil olasılık bu değerin üstündeyse işaretle
+MIN_KITAP = 3        # karşılaştırma için en az kaç kitapçı oranı gerekli
+LIG_SPOR = {         # The Odds API spor kodları (isteğe bağlı ek kaynak)
+    "T1": "soccer_turkey_super_league", "E0": "soccer_epl", "D1": "soccer_germany_bundesliga",
+    "SP1": "soccer_spain_la_liga", "I1": "soccer_italy_serie_a", "F1": "soccer_france_ligue_one",
+}
+ISIM = {"B365": "Bet365", "BW": "Bet&Win", "IW": "Interwetten", "PS": "Pinnacle", "P": "Pinnacle",
+        "WH": "William Hill", "VC": "VC Bet", "LB": "Ladbrokes", "GB": "Gamebookers",
+        "SB": "Sportingbet", "SO": "Sporting Odds", "SJ": "Stan James", "BS": "Blue Square",
+        "BF": "Betfair", "BFE": "Betfair Exchange", "BMGM": "BetMGM", "CL": "Coral",
+        "BV": "BetVictor", "1XB": "1xBet", "SY": "Stanleybet", "BFD": "Betfred"}
+AGREGA = {"Max", "Avg", "BbMx", "BbAv", "MaxC", "AvgC"}
+SEC_1X2 = {"MS 1": "H", "MS X": "D", "MS 2": "A"}
+SEC_OU = {"Üst 2.5": ">2.5", "Alt 2.5": "<2.5"}
+GRUP = {"MS": list(SEC_1X2), "OU": list(SEC_OU)}
+_TR = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+
+def norm(x):
+    return "".join(c for c in str(x).translate(_TR).lower() if c.isalnum())
+
+
+def benzer(a, b):
+    a, b = norm(a), norm(b)
+    if not a or not b:
+        return 0.0
+    if min(len(a), len(b)) >= 4 and (a in b or b in a):
+        return 1.0
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def sayi(r, c):
+    try:
+        v = pd.to_numeric(str(r.get(c)).replace(",", "."), errors="coerce")
+    except Exception:
+        return None
+    return None if pd.isna(v) or v <= 1 else float(v)
+
+
+def fd_mac(r):
+    """football-data fikstür satırından, dosyada bulunan TÜM kitapçıların oranlarını çıkarır."""
+    cols = set(r.index)
+    kit, piyasa = {}, {"Max": {}, "Avg": {}}
+    for c in cols:
+        if len(c) > 1 and c[-1] in "HDA":
+            p = c[:-1]
+            if p in AGREGA or not all((p + x) in cols for x in "HDA"):
+                continue
+            if p.endswith("C") and (p[:-1] + "H") in cols:   # kapanış oranlarını atla
+                continue
+            vals = {sn: sayi(r, p + suf) for sn, suf in SEC_1X2.items()}
+            if None not in vals.values():
+                kit.setdefault(ISIM.get(p, p), {}).update(vals)
+        if c.endswith(">2.5") and (c[:-4] + "<2.5") in cols:
+            p = c[:-4]
+            if p in AGREGA or (p.endswith("C") and (p[:-1] + ">2.5") in cols):
+                continue
+            u, a = sayi(r, p + ">2.5"), sayi(r, p + "<2.5")
+            if u and a:
+                kit.setdefault(ISIM.get(p, p), {}).update({"Üst 2.5": u, "Alt 2.5": a})
+    for ad in ("Max", "Avg"):
+        for sn, suf in {**SEC_1X2, **SEC_OU}.items():
+            v = sayi(r, ad + suf)
+            if v:
+                piyasa[ad][sn] = v
+    gun = pd.to_datetime(r.get("Date"), dayfirst=True, format="mixed", errors="coerce")
+    return {"Gun": None if pd.isna(gun) else gun.strftime("%Y-%m-%d"), "Tarih": str(r.get("Date", "")),
+            "Lig": r.get("Div", ""), "Ev": r["HomeTeam"], "Dep": r["AwayTeam"], "kitap": kit, "piyasa": piyasa}
+
+
+def api_maclar():
+    """İsteğe bağlı: The Odds API'den ek kitapçılar (ODDS_API_KEY tanımlıysa)."""
+    anahtar = os.environ.get("ODDS_API_KEY", "").strip()
+    if not anahtar:
+        return [], "kapalı (ODDS_API_KEY tanımlı değil)"
+    out, hata = [], 0
+    for lig in LIGLER:
+        spor = LIG_SPOR.get(lig)
+        if not spor:
+            continue
+        try:
+            r = requests.get(f"https://api.the-odds-api.com/v4/sports/{spor}/odds/",
+                             params={"apiKey": anahtar, "regions": "eu", "markets": "h2h,totals",
+                                     "oddsFormat": "decimal"}, timeout=30)
+            r.raise_for_status()
+            for ev in r.json():
+                ev_, dep_ = ev["home_team"], ev["away_team"]
+                kit = {}
+                for b in ev.get("bookmakers", []):
+                    d = {}
+                    for mk in b.get("markets", []):
+                        for oc in mk.get("outcomes", []):
+                            if mk["key"] == "h2h":
+                                if oc["name"] == ev_:
+                                    d["MS 1"] = oc["price"]
+                                elif oc["name"] == dep_:
+                                    d["MS 2"] = oc["price"]
+                                elif oc["name"] == "Draw":
+                                    d["MS X"] = oc["price"]
+                            elif mk["key"] == "totals" and oc.get("point") == 2.5:
+                                d["Üst 2.5" if oc["name"] == "Over" else "Alt 2.5"] = oc["price"]
+                    if d:
+                        kit[b["title"]] = d
+                out.append({"Gun": ev["commence_time"][:10], "Tarih": ev["commence_time"][:10],
+                            "Lig": lig, "Ev": ev_, "Dep": dep_, "kitap": kit, "piyasa": {"Max": {}, "Avg": {}}})
+        except Exception as e:
+            hata += 1
+            print(f"The Odds API hatası ({lig}): {e}")
+    return out, f"açık ({len(out)} maç" + (f", {hata} lig hatalı" if hata else "") + ")"
+
+
+def gun_fark(a, b):
+    try:
+        return abs((pd.Timestamp(a) - pd.Timestamp(b)).days)
+    except Exception:
+        return 99
+
+
+def birlestir(fd, api):
+    """API'deki maçları takım adı benzerliğiyle football-data maçlarına ekler."""
+    for e in api:
+        en, skor = None, 0.0
+        for m in fd:
+            if gun_fark(m["Gun"], e["Gun"]) > 1:
+                continue
+            sk = min(benzer(m["Ev"], e["Ev"]), benzer(m["Dep"], e["Dep"]))
+            if sk > skor:
+                en, skor = m, sk
+        if en is not None and skor >= 0.72:
+            for k, o in e["kitap"].items():
+                en["kitap"].setdefault(k, o)   # aynı kitapçı iki kez sayılmaz
+        else:
+            fd.append(e)
+    return fd
+
+
+def karsilastir(m):
+    sonuc = []
+    for grup, secs in GRUP.items():
+        tam = {k: o for k, o in m["kitap"].items() if all(s in o for s in secs)}
+        if len(tam) < MIN_KITAP:
+            continue
+
+        def adil(o):
+            t = sum(1 / o[s] for s in secs)
+            return {s: (1 / o[s]) / t for s in secs}
+
+        if "Pinnacle" in tam:
+            ref, refad = adil(tam["Pinnacle"]), "Pinnacle"
+        else:
+            per = [adil(o) for o in tam.values()]
+            med = {s: statistics.median(p[s] for p in per) for s in secs}
+            t = sum(med.values())
+            ref, refad = {s: v / t for s, v in med.items()}, "Piyasa ortancası"
+        for s in secs:
+            vals = {k: o[s] for k, o in tam.items()}
+            ky, kd = max(vals, key=vals.get), min(vals, key=vals.get)
+            orta = statistics.median(vals.values())
+            sonuc.append({
+                "Tarih": m["Tarih"], "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"], "Secenek": s,
+                "EnYuksek": vals[ky], "EnYuksekKitap": ky, "Ortanca": round(orta, 3),
+                "EnDusuk": vals[kd], "EnDusukKitap": kd, "KitapSayisi": len(vals),
+                "Fark": round(vals[ky] / orta - 1, 3), "Deger": round(vals[ky] * ref[s], 3),
+                "Referans": refad, "AdilYuzde": round(ref[s] * 100, 1),
+                "PiyasaMax": m["piyasa"]["Max"].get(s), "PiyasaOrt": m["piyasa"]["Avg"].get(s),
+            })
+    return sonuc
+
+
+def oran_analizi(fd_list):
+    api, api_durum = api_maclar()
+    maclar = birlestir(fd_list, api)
+    tum, uzun, kitaplar = [], [], set()
+    for m in maclar:
+        tum += karsilastir(m)
+        for k, o in m["kitap"].items():
+            kitaplar.add(k)
+            for sn, v in o.items():
+                uzun.append({"Tarih": m["Tarih"], "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"],
+                             "Secenek": sn, "Kitapci": k, "Oran": v})
+    pd.DataFrame(uzun).to_csv(DOCS / "oranlar.csv", index=False, encoding="utf-8-sig")
+    isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
+    isaretli.sort(key=lambda x: x["Deger"], reverse=True)
+    return {"satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
+            "api": api_durum, "toplam_satir": len(tum)}
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
@@ -211,24 +406,28 @@ def main():
         return
     ort, guc = guc_hesapla(d)
     indir(FIXTURES, DATA / "fixtures.csv")
-    satirlar = []
+    satirlar, fx_rows, fd_list = [], [], []
     fx = DATA / "fixtures.csv"
     if fx.exists():
         f = csv_oku(fx).dropna(subset=["HomeTeam", "AwayTeam"])
         if "Div" in f:
             f = f[f["Div"].isin(LIGLER)]
+        fd_list = [fd_mac(r) for _, r in f.iterrows()]
         for _, r in f.iterrows():
             if r["HomeTeam"] in guc and r["AwayTeam"] in guc:
                 p = olasiliklar(r["HomeTeam"], r["AwayTeam"], ort, guc)
                 satirlar.append({"Tarih": str(r.get("Date", "")), "Lig": r.get("Div", ""),
                                  "Ev": r["HomeTeam"], "Dep": r["AwayTeam"],
                                  **{k: round(float(v), 5) for k, v in p.items()}})
+                fx_rows.append((r, p))
+    oran = oran_analizi(fd_list)
     canli, kayit, degerlendirilen = takip(satirlar, d)
     perf = {"canli": canli, "kayit": kayit, "degerlendirilen": degerlendirilen,
             "geri": geriye_test(d), "test_gun": TEST_GUN}
     pd.DataFrame(satirlar).to_csv(DOCS / "tahminler.csv", index=False, encoding="utf-8-sig")
     guncelleme = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     html = SABLON.replace("__VERI__", json.dumps(satirlar, ensure_ascii=False)) \
+                 .replace("__ORAN__", json.dumps(oran, ensure_ascii=False)) \
                  .replace("__PERF__", json.dumps(perf, ensure_ascii=False)) \
                  .replace("__ZAMAN__", guncelleme).replace("__MAC__", str(len(d)))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
@@ -252,10 +451,16 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-sp
 <h1>Yarı bazlı maç tahminleri</h1>
 <p class="m">Son güncelleme: __ZAMAN__ · modelde __MAC__ geçmiş maç var</p>
 <div id="b"></div><div class="w"><table id="t"></table></div>
-<h2>Model ne kadar tutuyor?</h2><div id="p"></div>
+<div id="o"></div><h2>Model ne kadar tutuyor?</h2><div id="p"></div>
 <p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
 </main><script>
 const D=__VERI__,K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["P21","İY Dep / MS Ev"],["U6","Toplam 6+ gol"]];
+const O=__ORAN__;
+function ot(){
+ const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
+ let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
+ h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
+ document.getElementById("o").innerHTML=h;}
 const P=__PERF__;
 function tb(a){return a.length?"<div class=w><table><tr><th>Pazar</th><th>Maç</th><th>Ort. tahmin</th><th>Gerçekleşen</th><th>Brier (model / taban)</th><th>En yüksek %10 dilim</th></tr>"+a.map(x=>`<tr><td>${x.pazar}</td><td>${x.n}</td><td>${x.tahmin}%</td><td>${x.gercek}%</td><td>${x.brier} / ${x.taban}</td><td>${x.ust10}% (${x.ust10_n} maç)</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz yeterli veri yok.</p>"}
 function pf(){document.getElementById("p").innerHTML=
@@ -272,7 +477,7 @@ function r(){
  ||"";
  if(!D.length)document.getElementById("t").innerHTML="<tr><td>Yaklaşan maç bulunamadı.</td></tr>";
 }
-r();pf();
+r();ot();pf();
 </script></body></html>"""
 
 if __name__ == "__main__":

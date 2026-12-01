@@ -446,8 +446,9 @@ def kupon_sec(tum, n):
             "Bir": round(1 / prod) if secim and prod > 0 else None}
 
 
-def tahmin_satirlari(maclar, ort, guc, gecmis):
-    """Geçmiş veriden öğrenilen model, güncel kitapçı oranlarına göre ayarlanır."""
+def adaylar(maclar, ort, guc, gecmis):
+    """Geçmiş veriden öğrenilen model, güncel kitapçı oranlarına göre ayarlanır.
+    Her maç ve dört pazar için bir aday satırı döner."""
     taban = {}
     if gecmis:
         for x in gecmis["lig"]:
@@ -477,12 +478,19 @@ def tahmin_satirlari(maclar, ort, guc, gecmis):
             if p[k] <= 0:
                 continue
             tbv = tb[k] if tb else None
-            out.append({"Tarih": m["Tarih"], "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"], "Pazar": ad,
+            out.append({"Tarih": m["Tarih"], "Gun": gun_str(m["Tarih"]), "Lig": m["Lig"], "Ev": m["Ev"],
+                        "Dep": m["Dep"], "Pazar": ad,
                         "P": round(float(p[k]) * 100, 2), "Adil": round(1 / float(p[k]), 2),
                         "PHist": None if hist is None else round(float(hist[k]) * 100, 2),
                         "Taban": tbv, "Kat": round(float(p[k]) * 100 / tbv, 2) if tbv else None,
                         "Beklenti": f"{lh:.2f}-{la:.2f}"})
-    tum = list(out)
+    return out
+
+
+def pencere_tahmin(aday):
+    """Bir dönemin adaylarından: pazar başına en iyi 8 maç ve 6/7 maçlık kupon listeleri."""
+    tum = list(aday)
+    out = list(aday)
     if any(x["Kat"] is not None for x in out):
         out = [x for x in out if x["Kat"] is not None and x["Kat"] >= LIFT_ESIK]
         out.sort(key=lambda x: x["Kat"], reverse=True)
@@ -531,6 +539,34 @@ def hareket(tum, bugun=None):
     return sorted(out[:100], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
 
 
+ARSIV = DATA / "arsiv.json"
+
+
+def pencere(gun_iso):
+    """Sabit dönemler: Salı-Çarşamba-Perşembe ve Cuma-Cumartesi-Pazar-Pazartesi."""
+    d = dt.date.fromisoformat(gun_iso)
+    w = d.weekday()  # Pazartesi=0 ... Pazar=6
+    if 1 <= w <= 3:
+        bas = d - dt.timedelta(days=w - 1)
+        return bas.isoformat(), (bas + dt.timedelta(days=2)).isoformat(), "Salı-Çarşamba-Perşembe"
+    bas = d - dt.timedelta(days=(w - 4) % 7)
+    return bas.isoformat(), (bas + dt.timedelta(days=3)).isoformat(), "Cuma-Cumartesi-Pazar-Pazartesi"
+
+
+def arsiv_guncelle(paket, bugun=None):
+    """Maç başına son analizi saklar. Oynanıp fikstürden çıkan maçlar, dönemin listesinde kalsın diye arşivde durur."""
+    bugun = bugun or dt.date.today()
+    try:
+        eski = json.loads(ARSIV.read_text(encoding="utf-8")) if ARSIV.exists() else {}
+    except Exception:
+        eski = {}
+    eski.update(paket)
+    sinir = (bugun - dt.timedelta(days=10)).isoformat()
+    eski = {k: v for k, v in eski.items() if v.get("gun", "") >= sinir}
+    ARSIV.write_text(json.dumps(eski, ensure_ascii=False), encoding="utf-8")
+    return eski
+
+
 def oran_analizi(fd_list, ort, guc, gecmis):
     api, api_durum = api_maclar()
     maclar = birlestir(fd_list, api)
@@ -544,10 +580,38 @@ def oran_analizi(fd_list, ort, guc, gecmis):
                              "Secenek": sn, "Kitapci": k, "Oran": v})
     pd.DataFrame(uzun).to_csv(DOCS / "oranlar.csv", index=False, encoding="utf-8-sig")
     isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
-    isaretli.sort(key=lambda x: x["Deger"], reverse=True)
-    isaretli = sorted(isaretli[:300], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
-    tah, kup = tahmin_satirlari(maclar, ort, guc, gecmis)
-    return {"tahmin": tah, "kupon": kup, "hareket": hareket(tum), "satir": isaretli, "mac": len(maclar), "kitaplar": sorted(kitaplar),
+    aday = adaylar(maclar, ort, guc, gecmis)
+    har = hareket(tum)
+
+    paket = {}
+    for m in maclar:
+        g = gun_str(m["Tarih"])
+        if g:
+            paket[f"{g}|{m['Ev']}|{m['Dep']}"] = {"gun": g, "satir": [], "aday": [], "hareket": []}
+    for kaynak, alan in ((isaretli, "satir"), (aday, "aday"), (har, "hareket")):
+        for x in kaynak:
+            g = gun_str(x["Tarih"])
+            k = f"{g}|{x['Ev']}|{x['Dep']}"
+            if k in paket:
+                paket[k][alan].append(x)
+    arsiv = arsiv_guncelle(paket)
+
+    donemler = {}
+    for v in arsiv.values():
+        bas, bit, ad = pencere(v["gun"])
+        w = donemler.setdefault(bas, {"bas": bas, "bit": bit, "ad": ad, "satir": [], "aday": [], "hareket": []})
+        for alan in ("satir", "aday", "hareket"):
+            w[alan] += v[alan]
+    liste = []
+    for bas in sorted(donemler):
+        w = donemler[bas]
+        sat = sorted(w["satir"], key=lambda x: x["Deger"], reverse=True)[:150]
+        sat.sort(key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
+        hr = sorted(w["hareket"], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))[:60]
+        tah, kup = pencere_tahmin(w["aday"])
+        liste.append({"bas": bas, "bit": w["bit"], "ad": w["ad"], "satir": sat, "hareket": hr,
+                      "tahmin": tah, "kupon": kup})
+    return {"pencere": liste, "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
 
 
@@ -714,7 +778,7 @@ SABLON = """<!doctype html><html lang="tr"><head><meta charset="utf-8">
 @media (prefers-color-scheme:dark){:root{--bg:#111815;--fg:#e8efea;--mut:#92a39a;--bd:#2c3a34;--ac:#52c79f;--hi:#1f3a30}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:24px 16px}
-h1{font:700 30px Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:28px 0 8px}h3{font:600 16px system-ui,sans-serif;margin:16px 0 4px}.m{color:var(--mut);font-size:14px}
+h1{font:700 30px Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:28px 0 8px}h3{font:600 16px system-ui,sans-serif;margin:16px 0 4px}h4{font:600 14px system-ui,sans-serif;margin:12px 0 2px}.m{color:var(--mut);font-size:14px}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--bd);border-radius:6px;padding:7px 12px;margin:0 6px 6px 0;cursor:pointer}
 button.on{background:var(--hi);border-color:var(--ac)}
 .w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
@@ -729,16 +793,32 @@ const D=__VERI__,K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["
 const O=__ORAN__;
 function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
- let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
- h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
- const kp=(ad,l)=>"<h3>"+ad+"</h3>"+(l.maclar.length?"<ol>"+l.maclar.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)})</span>: <b>${e(x.Pazar)}</b>${x.Zayif?" <span class=m>· zayıf aday</span>":""}</li>`).join("")+"</ol><p class=m>"+(l.maclar.length<l.n?"Fikstürde yeterli maç olmadığı için "+l.maclar.length+" maçlık. ":"")+(l.maclar.some(x=>x.Zayif)?"“Zayıf aday”, olasılığı normal sıklığın belirgin üstünde olmayan, listeyi tamamlamak için eklenen maçtır. ":"")+"Hepsinin birlikte tutma ihtimali modele göre yaklaşık 1/"+(l.Bir?l.Bir.toLocaleString("tr-TR"):"-")+".</p>":"<p class=m>Bugün yeterince uygun maç yok.</p>");
- h+="<h2>Günün kupon listeleri</h2><p class=m>Her maçtan modelin en güçlü bulduğu tek pazar seçilir. 6 maçlık liste en güçlü 6 maçtır, 7 maçlık liste ona bir maç ekler. Her gün güncellenir.</p>"+kp("6 maçlık liste",O.kupon.k6)+kp("7 maçlık liste",O.kupon.k7);
- h+="<h3>Tahmin edilen maçlar</h3><p class=m>Kitapçı oranlarına ve geçmiş verilere göre bu dört pazarda normalden daha olası görünen maçlar. Bunlar kesin sonuç değil en olası adaylardır, bu pazarlar nadir olduğu için çoğu tutmaz.</p>";
- const PZ=["İki yarıda da KG","İY Ev / MS Deplasman","İY Deplasman / MS Ev","Toplam 6+ gol"];
- PZ.forEach(p=>{const l=O.tahmin.filter(x=>x.Pazar==p);
-  h+="<p style='margin:10px 0 2px'><b>"+e(p)+"</b></p>"+(l.length?"<ul style='margin:0'>"+l.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)}) · ${e(x.Guc||"")}</span></li>`).join("")+"</ul>":"<p class=m>Bu pazar için uygun maç yok.</p>");});
- h+="<h2>Oran hareketi (para akışı göstergesi)</h2><p class=m>Sistem oranları her gün kaydeder. Burada ilk kayıttan bu yana %5 ve fazla değişen seçenekler var. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Bu gerçek bahis tutarı değildir, sadece oran değişimidir. İlk günlerde boş görünür.</p>";
- h+=O.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+O.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
+ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const fm=g=>new Date(g+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+ function pen(g){
+  const d=new Date(g+"T12:00:00"), w=(d.getDay()+6)%7;
+  let bas=new Date(d), bit, ad;
+  if(w>=1&&w<=3){bas.setDate(d.getDate()-(w-1));bit=new Date(bas);bit.setDate(bas.getDate()+2);ad="Salı-Çarşamba-Perşembe";}
+  else{bas.setDate(d.getDate()-((w-4+7)%7));bit=new Date(bas);bit.setDate(bas.getDate()+3);ad="Cuma-Cumartesi-Pazar-Pazartesi";}
+  return {bas:iso(bas),bit:iso(bit),ad:ad};}
+ const kp=(ad,l)=>"<h4>"+ad+"</h4>"+(l.maclar.length?"<ol>"+l.maclar.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)})</span>: <b>${e(x.Pazar)}</b>${x.Zayif?" <span class=m>· zayıf aday</span>":""}</li>`).join("")+"</ol><p class=m>"+(l.maclar.length<l.n?"Fikstürde yeterli maç olmadığı için "+l.maclar.length+" maçlık. ":"")+(l.maclar.some(x=>x.Zayif)?"“Zayıf aday”, olasılığı normal sıklığın belirgin üstünde olmayan, listeyi tamamlamak için eklenen maçtır. ":"")+"Hepsinin birlikte tutma ihtimali modele göre yaklaşık 1/"+(l.Bir?l.Bir.toLocaleString("tr-TR"):"-")+".</p>":"<p class=m>Bu dönemde yeterince uygun maç yok.</p>");
+ function blok(w){
+  let h="<h3>Kitapçılar arasında bariz fark</h3>";
+  h+=w.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+w.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Bu dönemde bariz fark yok.</p>";
+  h+="<h3>Kupon listeleri</h3><p class=m>Her maçtan modelin en güçlü bulduğu tek pazar seçilir. 6 maçlık liste en güçlü 6 maçtır, 7 maçlık liste ona bir maç ekler.</p>"+kp("6 maçlık liste",w.kupon.k6)+kp("7 maçlık liste",w.kupon.k7);
+  h+="<h3>Tahmin edilen maçlar</h3><p class=m>Kitapçı oranlarına ve geçmiş verilere göre bu dört pazarda normalden daha olası görünen maçlar. Bunlar kesin sonuç değil en olası adaylardır, bu pazarlar nadir olduğu için çoğu tutmaz.</p>";
+  ["İki yarıda da KG","İY Ev / MS Deplasman","İY Deplasman / MS Ev","Toplam 6+ gol"].forEach(p=>{const l=w.tahmin.filter(x=>x.Pazar==p);
+   h+="<p style='margin:10px 0 2px'><b>"+e(p)+"</b></p>"+(l.length?"<ul style='margin:0'>"+l.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)}) · ${e(x.Guc||"")}</span></li>`).join("")+"</ul>":"<p class=m>Bu pazar için uygun maç yok.</p>");});
+  h+="<h3>Oran hareketi (para akışı göstergesi)</h3><p class=m>İlk kayıttan bu yana %5 ve fazla değişen seçenekler. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Gerçek bahis tutarı değildir.</p>";
+  h+=w.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+w.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
+  return h;}
+ let h="<h2>Oran listesi ve kupon listeleri</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>. Listeler iki sabit döneme ayrılır: Salı-Çarşamba-Perşembe ve Cuma-Cumartesi-Pazar-Pazartesi. Hangi gün açarsanız açın, o günün dönemi gösterilir; diğer günlerin maçları karıştırılmaz.</p>";
+ const c1=pen(iso(new Date())), d2=new Date(c1.bit+"T12:00:00");
+ d2.setDate(d2.getDate()+1);
+ const c2=pen(iso(d2));
+ [[c1,"Bu dönem"],[c2,"Sonraki dönem"]].forEach(([c,et])=>{
+  const w=O.pencere.find(x=>x.bas==c.bas);
+  h+="<h2>"+et+": "+c.ad+" <span class=m>("+fm(c.bas)+" - "+fm(c.bit)+")</span></h2>"+(w?blok(w):"<p class=m>Bu dönem için kayıtlı maç yok.</p>");});
  document.getElementById("o").innerHTML=h;}
 let s="T";
 const B=[["T","Tarihe göre"]].concat(K);

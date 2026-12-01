@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
+from scipy.optimize import minimize
 from scipy.stats import poisson
 
 # ---------------- AYARLAR ----------------
@@ -104,10 +105,19 @@ def matris(lh, la):
     return np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
 
 
-def olasiliklar(ev, dep, ort, guc):
+def hist_lambda(ev, dep, ort, guc):
     e, d = guc[ev], guc[dep]
-    m1 = matris(ort["h1"] * e["eA1"] * d["dD1"], ort["a1"] * d["dA1"] * e["eD1"])
-    m2 = matris(ort["h2"] * e["eA2"] * d["dD2"], ort["a2"] * d["dA2"] * e["eD2"])
+    return {"h1": ort["h1"] * e["eA1"] * d["dD1"], "a1": ort["a1"] * d["dA1"] * e["eD1"],
+            "h2": ort["h2"] * e["eA2"] * d["dD2"], "a2": ort["a2"] * d["dA2"] * e["eD2"]}
+
+
+def olasiliklar(ev, dep, ort, guc):
+    return olasilik_l(hist_lambda(ev, dep, ort, guc))
+
+
+def olasilik_l(l):
+    m1 = matris(l["h1"], l["a1"])
+    m2 = matris(l["h2"], l["a2"])
     g = np.arange(MAXG + 1)
     H, A = np.meshgrid(g, g, indexing="ij")
     kg = m1[1:, 1:].sum() * m2[1:, 1:].sum()
@@ -342,6 +352,20 @@ def birlestir(fd, api):
     return fd
 
 
+def ref_hesapla(tam, secs):
+    """Adil (marjsız) olasılık: Pinnacle varsa o, yoksa kitapçıların ortancası."""
+    def adil(o):
+        t = sum(1 / o[x] for x in secs)
+        return {x: (1 / o[x]) / t for x in secs}
+
+    if "Pinnacle" in tam:
+        return adil(tam["Pinnacle"]), "Pinnacle"
+    per = [adil(o) for o in tam.values()]
+    med = {x: statistics.median(p[x] for p in per) for x in secs}
+    t = sum(med.values())
+    return {x: v / t for x, v in med.items()}, "Piyasa ortancası"
+
+
 def karsilastir(m):
     sonuc = []
     for grup, secs in GRUP.items():
@@ -349,17 +373,7 @@ def karsilastir(m):
         if len(tam) < MIN_KITAP:
             continue
 
-        def adil(o):
-            t = sum(1 / o[s] for s in secs)
-            return {s: (1 / o[s]) / t for s in secs}
-
-        if "Pinnacle" in tam:
-            ref, refad = adil(tam["Pinnacle"]), "Pinnacle"
-        else:
-            per = [adil(o) for o in tam.values()]
-            med = {s: statistics.median(p[s] for p in per) for s in secs}
-            t = sum(med.values())
-            ref, refad = {s: v / t for s, v in med.items()}, "Piyasa ortancası"
+        ref, refad = ref_hesapla(tam, secs)
         for s in secs:
             vals = {k: o[s] for k, o in tam.items()}
             ky, kd = max(vals, key=vals.get), min(vals, key=vals.get)
@@ -374,6 +388,77 @@ def karsilastir(m):
                 "RefOran": round(tam["Pinnacle"][s], 3) if "Pinnacle" in tam else round(orta, 3),
             })
     return sonuc
+
+
+LIFT_ESIK = 1.25   # piyasaya göre olasılık, son 3 yıl taban sıklığının en az 1.25 katıysa listele
+PAZAR_AD = {"KG": "İki yarıda da KG", "P12": "İY Ev / MS Deplasman",
+            "P21": "İY Deplasman / MS Ev", "U6": "Toplam 6+ gol"}
+
+
+def ft_olasilik(lh, la, n=12):
+    g = np.arange(n + 1)
+    m = np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
+    return (np.tril(m, -1).sum(), np.trace(m), np.triu(m, 1).sum(), m[np.add.outer(g, g) >= 3].sum())
+
+
+def piyasa_lambda(adil, ilk):
+    """Piyasanın (1-X-2 ve varsa alt/üst 2.5) adil olasılıklarını veren maç sonu gol beklentileri."""
+    ms, ou = adil["MS"], adil.get("OU")
+
+    def kayip(x):
+        lh, la = np.exp(x)
+        p1, px, p2, po = ft_olasilik(lh, la)
+        k = (p1 - ms["MS 1"]) ** 2 + (px - ms["MS X"]) ** 2 + (p2 - ms["MS 2"]) ** 2
+        if ou:
+            k += (po - ou["Üst 2.5"]) ** 2
+        return k + 1e-4 * (np.log(lh / ilk[0]) ** 2 + np.log(la / ilk[1]) ** 2)
+
+    r = minimize(kayip, np.log(ilk), method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-10})
+    return np.exp(r.x)
+
+
+def tahmin_satirlari(maclar, ort, guc, gecmis):
+    """Geçmiş veriden öğrenilen model, güncel kitapçı oranlarına göre ayarlanır."""
+    taban = {}
+    if gecmis:
+        for x in gecmis["lig"]:
+            taban[x["Lig"]] = x
+    out = []
+    for m in maclar:
+        tam = {}
+        for grup, secs in GRUP.items():
+            t = {k: o for k, o in m["kitap"].items() if all(sn in o for sn in secs)}
+            if len(t) >= MIN_KITAP:
+                tam[grup] = ref_hesapla(t, secs)[0]
+        if "MS" not in tam:
+            continue
+        hist = None
+        if m["Ev"] in guc and m["Dep"] in guc:
+            hl = hist_lambda(m["Ev"], m["Dep"], ort, guc)
+            hist = olasilik_l(hl)
+            ilk = (hl["h1"] + hl["h2"], hl["a1"] + hl["a2"])
+            sh, sa = hl["h1"] / (hl["h1"] + hl["h2"]), hl["a1"] / (hl["a1"] + hl["a2"])
+        else:
+            ilk = (1.4, 1.1)
+            sh, sa = ort["h1"] / (ort["h1"] + ort["h2"]), ort["a1"] / (ort["a1"] + ort["a2"])
+        lh, la = piyasa_lambda(tam, ilk)
+        p = olasilik_l({"h1": lh * sh, "h2": lh * (1 - sh), "a1": la * sa, "a2": la * (1 - sa)})
+        tb = taban.get(m["Lig"]) or taban.get("Tümü")
+        for k, ad in PAZAR_AD.items():
+            if p[k] <= 0:
+                continue
+            tbv = tb[k] if tb else None
+            out.append({"Tarih": m["Tarih"], "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"], "Pazar": ad,
+                        "P": round(float(p[k]) * 100, 2), "Adil": round(1 / float(p[k]), 2),
+                        "PHist": None if hist is None else round(float(hist[k]) * 100, 2),
+                        "Taban": tbv, "Kat": round(float(p[k]) * 100 / tbv, 2) if tbv else None,
+                        "Beklenti": f"{lh:.2f}-{la:.2f}"})
+    if any(x["Kat"] is not None for x in out):
+        out = [x for x in out if x["Kat"] is not None and x["Kat"] >= LIFT_ESIK]
+        out.sort(key=lambda x: x["Kat"], reverse=True)
+    else:
+        out.sort(key=lambda x: x["P"], reverse=True)
+    return out[:60]
 
 
 OG = DATA / "oran_gecmisi.csv"
@@ -410,7 +495,7 @@ def hareket(tum, bugun=None):
     return out[:100]
 
 
-def oran_analizi(fd_list):
+def oran_analizi(fd_list, ort, guc, gecmis):
     api, api_durum = api_maclar()
     maclar = birlestir(fd_list, api)
     tum, uzun, kitaplar = [], [], set()
@@ -424,7 +509,7 @@ def oran_analizi(fd_list):
     pd.DataFrame(uzun).to_csv(DOCS / "oranlar.csv", index=False, encoding="utf-8-sig")
     isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
     isaretli.sort(key=lambda x: x["Deger"], reverse=True)
-    return {"hareket": hareket(tum), "satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
+    return {"tahmin": tahmin_satirlari(maclar, ort, guc, gecmis), "hareket": hareket(tum), "satir": isaretli[:300], "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
 
 
@@ -572,11 +657,11 @@ def main():
                                  "Ev": r["HomeTeam"], "Dep": r["AwayTeam"],
                                  **{k: round(float(v), 5) for k, v in p.items()}})
                 fx_rows.append((r, p))
-    oran = oran_analizi(fd_list)
+    gecmis = gecmis_oran_analizi(d)
+    oran = oran_analizi(fd_list, ort, guc, gecmis)
     canli, kayit, degerlendirilen = takip(satirlar, d)
     perf = {"canli": canli, "kayit": kayit, "degerlendirilen": degerlendirilen,
             "geri": geriye_test(d), "test_gun": TEST_GUN}
-    gecmis = gecmis_oran_analizi(d)
     pd.DataFrame(satirlar).to_csv(DOCS / "tahminler.csv", index=False, encoding="utf-8-sig")
     guncelleme = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     html = SABLON.replace("__VERI__", json.dumps(satirlar, ensure_ascii=False)) \
@@ -627,6 +712,8 @@ function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
  let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
  h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
+ h+="<h3>Tahmin: oranlara göre ayarlanmış sonuç</h3><p class=m>Geçmiş verilerden öğrenilen model, kitapçıların güncel adil olasılıklarına (1-X-2 ve alt/üst 2.5) göre ayarlandı. Dört pazar için olasılık, son 3 yıllık gerçek sıklığın en az 1.25 katı olan maçlar listelenir (kat büyüdükçe oranlar o pazarın normalden olası olduğunu söylüyor).</p>";
+ h+=O.tahmin.length?"<ul>"+O.tahmin.map(x=>`<li><b>${e(x.Ev)} - ${e(x.Dep)}</b> (${e(x.Tarih)}): ${e(x.Pazar)} olasılığı oranlara göre %${x.P} (adil oran ${x.Adil})${x.Taban==null?"":", normalde %"+x.Taban+" (yani "+x.Kat+" kat)"}${x.PHist==null?"":"; yalnızca geçmiş veriye bakan model %"+x.PHist}. Beklenen gol: ${e(x.Beklenti)}.</li>`).join("")+"</ul>":"<p class=m>Şu an taban sıklığın belirgin üstünde çıkan maç yok.</p>";
  h+="<h2>Oran hareketi (para akışı göstergesi)</h2><p class=m>Sistem oranları her gün kaydeder. Burada ilk kayıttan bu yana %5 ve fazla değişen seçenekler var. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Bu gerçek bahis tutarı değildir, sadece oran değişimidir. İlk günlerde boş görünür.</p>";
  h+=O.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+O.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
  document.getElementById("o").innerHTML=h;}

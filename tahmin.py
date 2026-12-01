@@ -427,6 +427,25 @@ def piyasa_lambda(adil, ilk):
     return np.exp(r.x)
 
 
+def kupon_sec(tum, n):
+    """Her maçtan en güçlü tek pazarı seçip, en güçlü n maçlık kupon listesi kurar."""
+    en = {}
+    for x in tum:
+        skor = x["Kat"] if x["Kat"] is not None else x["P"]
+        k = (x["Tarih"], x["Ev"], x["Dep"])
+        if k not in en or skor > en[k][0]:
+            en[k] = (skor, x)
+    secim = [x for _, x in sorted(en.values(), key=lambda t: t[0], reverse=True)[:n]]
+    secim.sort(key=lambda x: (gun_str(x["Tarih"]), x["Ev"]))
+    prod = 1.0
+    for x in secim:
+        prod *= x["P"] / 100
+    return {"n": n, "maclar": [{"Ev": x["Ev"], "Dep": x["Dep"], "Tarih": x["Tarih"], "Lig": x["Lig"],
+                               "Pazar": x["Pazar"],
+                               "Zayif": x["Kat"] is not None and x["Kat"] < LIFT_ESIK} for x in secim],
+            "Bir": round(1 / prod) if secim and prod > 0 else None}
+
+
 def tahmin_satirlari(maclar, ort, guc, gecmis):
     """Geçmiş veriden öğrenilen model, güncel kitapçı oranlarına göre ayarlanır."""
     taban = {}
@@ -463,6 +482,7 @@ def tahmin_satirlari(maclar, ort, guc, gecmis):
                         "PHist": None if hist is None else round(float(hist[k]) * 100, 2),
                         "Taban": tbv, "Kat": round(float(p[k]) * 100 / tbv, 2) if tbv else None,
                         "Beklenti": f"{lh:.2f}-{la:.2f}"})
+    tum = list(out)
     if any(x["Kat"] is not None for x in out):
         out = [x for x in out if x["Kat"] is not None and x["Kat"] >= LIFT_ESIK]
         out.sort(key=lambda x: x["Kat"], reverse=True)
@@ -474,7 +494,7 @@ def tahmin_satirlari(maclar, ort, guc, gecmis):
         for x in sec:
             x["Guc"] = "Güçlü" if (x["Kat"] or 0) >= 1.6 else "Orta"
             son.append(x)
-    return son
+    return son, {"k6": kupon_sec(tum, 6), "k7": kupon_sec(tum, 7)}
 
 
 OG = DATA / "oran_gecmisi.csv"
@@ -526,7 +546,8 @@ def oran_analizi(fd_list, ort, guc, gecmis):
     isaretli = [x for x in tum if x["Fark"] >= FARK_ESIK or x["Deger"] >= DEGER_ESIK]
     isaretli.sort(key=lambda x: x["Deger"], reverse=True)
     isaretli = sorted(isaretli[:300], key=lambda x: (gun_str(x["Tarih"]), x["Ev"], x["Secenek"]))
-    return {"tahmin": tahmin_satirlari(maclar, ort, guc, gecmis), "hareket": hareket(tum), "satir": isaretli, "mac": len(maclar), "kitaplar": sorted(kitaplar),
+    tah, kup = tahmin_satirlari(maclar, ort, guc, gecmis)
+    return {"tahmin": tah, "kupon": kup, "hareket": hareket(tum), "satir": isaretli, "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
 
 
@@ -710,6 +731,8 @@ function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
  let h="<h2>Kitapçılar arasında bariz fark</h2><p class=m>"+O.mac+" maçta "+O.kitaplar.length+" kitapçının oranı karşılaştırıldı ("+e(O.kitaplar.join(", "))+"). The Odds API: "+e(O.api)+". Bir seçenekte en yüksek oran ortancadan en az %8 yüksekse ya da en yüksek oran × adil olasılık 1.04 ve üstündeyse listelenir. Tüm oranlar için <a href=oranlar.csv>oranlar.csv</a>.</p>";
  h+=O.satir.length?"<div class=w><table><tr><th>Tarih</th><th>Lig</th><th>Maç</th><th>Seçenek</th><th>En yüksek</th><th>Ortanca</th><th>En düşük</th><th>Fark</th><th>Değer</th><th>Referans</th><th>Kitapçı</th><th>Piyasa max</th></tr>"+O.satir.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Lig)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.EnYuksek} <span class=m>(${e(x.EnYuksekKitap)})</span></td><td>${x.Ortanca}</td><td>${x.EnDusuk} <span class=m>(${e(x.EnDusukKitap)})</span></td><td>${pc(x.Fark)}</td><td>${x.Deger}</td><td>${e(x.Referans)} %${x.AdilYuzde}</td><td>${x.KitapSayisi}</td><td>${f(x.PiyasaMax)}</td></tr>`).join("")+"</table></div>":"<p class=m>Şu an bariz fark yok veya karşılaştırılacak maç yok.</p>";
+ const kp=(ad,l)=>"<h3>"+ad+"</h3>"+(l.maclar.length?"<ol>"+l.maclar.map(x=>`<li>${e(x.Ev)} - ${e(x.Dep)} <span class=m>(${e(x.Tarih)}, ${e(x.Lig)})</span>: <b>${e(x.Pazar)}</b>${x.Zayif?" <span class=m>· zayıf aday</span>":""}</li>`).join("")+"</ol><p class=m>"+(l.maclar.length<l.n?"Fikstürde yeterli maç olmadığı için "+l.maclar.length+" maçlık. ":"")+(l.maclar.some(x=>x.Zayif)?"“Zayıf aday”, olasılığı normal sıklığın belirgin üstünde olmayan, listeyi tamamlamak için eklenen maçtır. ":"")+"Hepsinin birlikte tutma ihtimali modele göre yaklaşık 1/"+(l.Bir?l.Bir.toLocaleString("tr-TR"):"-")+".</p>":"<p class=m>Bugün yeterince uygun maç yok.</p>");
+ h+="<h2>Günün kupon listeleri</h2><p class=m>Her maçtan modelin en güçlü bulduğu tek pazar seçilir. 6 maçlık liste en güçlü 6 maçtır, 7 maçlık liste ona bir maç ekler. Her gün güncellenir.</p>"+kp("6 maçlık liste",O.kupon.k6)+kp("7 maçlık liste",O.kupon.k7);
  h+="<h3>Tahmin edilen maçlar</h3><p class=m>Kitapçı oranlarına ve geçmiş verilere göre bu dört pazarda normalden daha olası görünen maçlar. Bunlar kesin sonuç değil en olası adaylardır, bu pazarlar nadir olduğu için çoğu tutmaz.</p>";
  const PZ=["İki yarıda da KG","İY Ev / MS Deplasman","İY Deplasman / MS Ev","Toplam 6+ gol"];
  PZ.forEach(p=>{const l=O.tahmin.filter(x=>x.Pazar==p);

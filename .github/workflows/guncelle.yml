@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 6 * * *"   # her gün 06:00 UTC (Türkiye saati 09:00)
+    - cron: "17 6 * * *"    # her gün 06:17 UTC (Türkiye saati 09:17)
+    - cron: "37 14 * * 2"   # salı: orta hafta oranları geldikten sonra (TR 17:37)
+    - cron: "37 17 * * 5"   # cuma: hafta sonu oranları geldikten sonra (TR 20:37)
   workflow_dispatch:       # elle çalıştırma düğmesi
 
 permissions:

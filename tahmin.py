@@ -7,7 +7,6 @@ Günlük çalışan tahmin motoru.
 4) docs/index.html ve docs/tahminler.csv dosyalarını yazar
 """
 import datetime as dt
-import collections
 import difflib
 import io
 import json
@@ -53,8 +52,10 @@ def indir(url, hedef):
             raise ValueError("boş dosya")
         hedef.write_bytes(r.content)
         print(f"indirildi: {hedef.name}")
+        return True
     except Exception as e:
         print(f"indirilemedi: {hedef.name} ({e})" + (" - eski kopya kullanılacak" if hedef.exists() else ""))
+        return False
 
 
 def csv_oku(yol):
@@ -301,8 +302,6 @@ API = "https://api.the-odds-api.com/v4"
 API_CACHE = DATA / "api_cache.json"
 API_TTL_SAAT = 20      # API verisi bu süreden eskiyse yenilenir (ücretsiz kredi korunur)
 API_MIN_KREDI = 30     # kalan kredi bunun altına düşerse API çağrılmaz
-BASKET_MAX_LIG = 4     # en fazla kaç basketbol ligi çekilsin (EuroLeague ve NBA öncelikli)
-BASKET_DEGER = 1.03    # basketbolda öneri için: en yüksek oran x adil olasılık en az bu kadar
 _TR_SAAT = dt.timedelta(hours=3)
 
 
@@ -351,50 +350,11 @@ def _futbol_cek(anahtar):
     return out, hata, kalan
 
 
-def _basket_cek(anahtar):
-    """Aktif basketbol liglerinin maç toplamı (alt/üst) oranları. Liste isteği kredi harcamaz."""
-    out, hata, kalan = [], 0, None
-    try:
-        r = requests.get(f"{API}/sports/", params={"apiKey": anahtar}, timeout=30)
-        r.raise_for_status()
-        sporlar = [x for x in r.json() if x.get("group") == "Basketball" and x.get("active")]
-    except Exception as e:
-        print(f"The Odds API basketbol listesi hatası: {e}")
-        return out, 1, kalan
-    sporlar.sort(key=lambda x: 0 if ("euroleague" in x["key"] or "nba" in x["key"]) else 1)
-    for sp in sporlar[:BASKET_MAX_LIG]:
-        try:
-            r = requests.get(f"{API}/sports/{sp['key']}/odds/",
-                             params={"apiKey": anahtar, "regions": "eu", "markets": "totals",
-                                     "oddsFormat": "decimal"}, timeout=30)
-            r.raise_for_status()
-            kalan = _kalan(r, kalan)
-            for ev in r.json():
-                kit = {}
-                for b in ev.get("bookmakers", []):
-                    for mk in b.get("markets", []):
-                        if mk["key"] != "totals":
-                            continue
-                        o = {x["name"]: x for x in mk.get("outcomes", [])}
-                        if "Over" in o and "Under" in o and o["Over"].get("point") is not None:
-                            kit[b["title"]] = {"line": float(o["Over"]["point"]),
-                                               "over": o["Over"]["price"], "under": o["Under"]["price"]}
-                if kit:
-                    tr = dt.datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")) + _TR_SAAT
-                    out.append({"Sport": sp["title"], "Ev": ev["home_team"], "Dep": ev["away_team"],
-                                "Gun": tr.strftime("%Y-%m-%d"), "Tarih": tr.strftime("%d/%m/%Y %H:%M"),
-                                "kitap": kit})
-        except Exception as e:
-            hata += 1
-            print(f"The Odds API basketbol hatası ({sp['key']}): {e}")
-    return out, hata, kalan
-
-
 def api_veri():
-    """İsteğe bağlı: The Odds API'den ek futbol kitapçıları ve basketbol. Önbellekli, krediyi korur."""
+    """İsteğe bağlı: The Odds API'den ek futbol kitapçıları. Önbellekli, krediyi korur."""
     anahtar = os.environ.get("ODDS_API_KEY", "").strip()
     if not anahtar:
-        return [], [], "kapalı (ODDS_API_KEY tanımlı değil)"
+        return [], "kapalı (ODDS_API_KEY tanımlı değil)"
     eski = None
     if API_CACHE.exists():
         try:
@@ -404,51 +364,15 @@ def api_veri():
     if eski:
         yas = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(eski["zaman"])).total_seconds() / 3600
         if yas < API_TTL_SAAT:
-            return eski["futbol"], eski["basket"], f"açık (önbellekten, {yas:.0f} saat önceki veri)"
+            return eski["futbol"], f"açık (önbellekten, {yas:.0f} saat önceki veri)"
         if eski.get("kalan") is not None and eski["kalan"] < API_MIN_KREDI:
-            return eski["futbol"], eski["basket"], f"kredi azaldığı için önbellekten (kalan {eski['kalan']})"
-    fut, h1, k1 = _futbol_cek(anahtar)
-    bas, h2, k2 = _basket_cek(anahtar)
-    kalan = k2 if k2 is not None else k1
-    if not fut and not bas and eski:
-        return eski["futbol"], eski["basket"], "çekilemedi, önbellekten"
+            return eski["futbol"], f"kredi azaldığı için önbellekten (kalan {eski['kalan']})"
+    fut, hata, kalan = _futbol_cek(anahtar)
+    if not fut and eski:
+        return eski["futbol"], "çekilemedi, önbellekten"
     API_CACHE.write_text(json.dumps({"zaman": dt.datetime.now(dt.timezone.utc).isoformat(), "kalan": kalan,
-                                     "futbol": fut, "basket": bas}, ensure_ascii=False), encoding="utf-8")
-    hata = h1 + h2
-    return fut, bas, (f"açık (futbol {len(fut)} maç, basketbol {len(bas)} maç, kalan kredi {kalan}"
-                      + (f", {hata} hata" if hata else "") + ")")
-
-
-def basket_analiz(m):
-    """Bir basketbol maçında kitapçıların alt/üst oranlarını ortak çizgide karşılaştırır."""
-    kit = m["kitap"]
-    if len(kit) < MIN_KITAP:
-        return None
-    ana = collections.Counter(v["line"] for v in kit.values()).most_common(1)[0][0]
-    ayni = {k: v for k, v in kit.items() if v["line"] == ana}
-    if len(ayni) < MIN_KITAP:
-        return None
-
-    def adil(v):
-        return (1 / v["over"]) / (1 / v["over"] + 1 / v["under"])
-
-    if "Pinnacle" in ayni:
-        po, ref = adil(ayni["Pinnacle"]), "Pinnacle"
-    else:
-        po, ref = statistics.median(adil(v) for v in ayni.values()), "Piyasa ortancası"
-    ko, ku = max(ayni, key=lambda k: ayni[k]["over"]), max(ayni, key=lambda k: ayni[k]["under"])
-    dg_o, dg_u = ayni[ko]["over"] * po, ayni[ku]["under"] * (1 - po)
-    oneri = oneri_kitap = oneri_oran = None
-    if max(dg_o, dg_u) >= BASKET_DEGER:
-        if dg_o >= dg_u:
-            oneri, oneri_kitap, oneri_oran = "Üst", ko, ayni[ko]["over"]
-        else:
-            oneri, oneri_kitap, oneri_oran = "Alt", ku, ayni[ku]["under"]
-    lines = [v["line"] for v in kit.values()]
-    return {"Sport": m["Sport"], "Ev": m["Ev"], "Dep": m["Dep"], "Gun": m["Gun"], "Tarih": m["Tarih"],
-            "Cizgi": ana, "CizgiMin": min(lines), "CizgiMax": max(lines), "KitapSayisi": len(kit),
-            "PUst": round(po * 100, 1), "Egilim": "Üst" if po >= 0.52 else ("Alt" if po <= 0.48 else "Dengeli"),
-            "Oneri": oneri, "OneriKitap": oneri_kitap, "OneriOran": oneri_oran, "Referans": ref}
+                                     "futbol": fut}, ensure_ascii=False), encoding="utf-8")
+    return fut, f"açık (futbol {len(fut)} maç, kalan kredi {kalan}" + (f", {hata} hata" if hata else "") + ")"
 
 
 def gun_fark(a, b):
@@ -699,7 +623,7 @@ def arsiv_guncelle(paket, bugun=None):
 
 
 def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=()):
-    api, basket_ev, api_durum = api_veri()
+    api, api_durum = api_veri()
     maclar = birlestir(fd_list, api)
     tum, uzun, kitaplar = [], [], set()
     for m in maclar:
@@ -725,11 +649,6 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=()):
             k = f"{g}|{x['Ev']}|{x['Dep']}"
             if k in paket:
                 paket[k][alan].append(x)
-    for ev in basket_ev:
-        b = basket_analiz(ev)
-        if b:
-            paket[f"B|{b['Gun']}|{b['Ev']}|{b['Dep']}"] = {"gun": b["Gun"], "satir": [], "aday": [], "hareket": [],
-                                                           "model": [], "ozel": [], "basket": [b]}
     arsiv = arsiv_guncelle(paket)
 
     oneri = {}   # öneriler yalnızca EN SON güncellemedeki oranlardan gelir
@@ -742,8 +661,8 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=()):
     donemler = {}
     for v in arsiv.values():
         bas, bit, ad = pencere(v["gun"])
-        w = donemler.setdefault(bas, {"bas": bas, "bit": bit, "ad": ad, "aday": [], "hareket": [], "ozel": [], "basket": []})
-        for alan in ("aday", "hareket", "ozel", "basket"):
+        w = donemler.setdefault(bas, {"bas": bas, "bit": bit, "ad": ad, "aday": [], "hareket": [], "ozel": []})
+        for alan in ("aday", "hareket", "ozel"):
             w[alan] += v.get(alan, [])
     liste = []
     for bas in sorted(donemler):
@@ -757,7 +676,6 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=()):
         skor_ref = sorted(w["ozel"], key=lambda x: x["SkorAdil"])[:3]
         kg = sirala([x for x in w["ozel"] if x["KgFark"] <= KG_FARK])
         liste.append({"bas": bas, "bit": w["bit"], "ad": w["ad"], "oneri": sat, "hareket": hr, "skor": skor, "skor_ref": skor_ref, "kg": kg,
-                      "basket": sorted(w["basket"], key=lambda x: (x["Gun"], x["Tarih"]))[:60],
                       "tahmin": tah, "kupon": kup})
     model.sort(key=lambda x: (x.get("Gun", ""), x["Ev"]))
     return {"model": model, "pencere": liste, "mac": len(maclar), "kitaplar": sorted(kitaplar),
@@ -893,13 +811,21 @@ def main():
         print("Veri indirilemedi, geçici sayfa yazıldı.")
         return
     ort, guc = guc_hesapla(d)
-    indir(FIXTURES, DATA / "fixtures.csv")
+    fx_ok = indir(FIXTURES, DATA / "fixtures.csv")
+    tani = {"indirme": "başarılı" if fx_ok else "başarısız (eski kopya kullanıldı)", "toplam": 0, "lig_icinde": 0,
+            "tarih_min": "", "tarih_max": "", "model": 0, "atlanan": []}
     satirlar, fx_rows, fd_list = [], [], []
     fx = DATA / "fixtures.csv"
     if fx.exists():
         f = csv_oku(fx).dropna(subset=["HomeTeam", "AwayTeam"])
+        tani["toplam"] = int(len(f))
         if "Div" in f:
             f = f[f["Div"].isin(LIGLER)]
+        tani["lig_icinde"] = int(len(f))
+        gunler = sorted(g for g in (gun_str(x) for x in f.get("Date", [])) if g)
+        if gunler:
+            tani["tarih_min"], tani["tarih_max"] = gunler[0], gunler[-1]
+        tani["atlanan"] = sorted({t for t in list(f["HomeTeam"]) + list(f["AwayTeam"]) if t not in guc})[:10]
         fd_list = [fd_mac(r) for _, r in f.iterrows()]
         for _, r in f.iterrows():
             if r["HomeTeam"] in guc and r["AwayTeam"] in guc:
@@ -910,10 +836,12 @@ def main():
                 fx_rows.append((r, p))
     gecmis = gecmis_oran_analizi(d)
     oran = oran_analizi(fd_list, ort, guc, gecmis, satirlar)
+    tani["model"] = len(satirlar)
     pd.DataFrame(satirlar).to_csv(DOCS / "tahminler.csv", index=False, encoding="utf-8-sig")
     guncelleme = dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
     html = SABLON.replace("__VERI__", json.dumps(oran["model"], ensure_ascii=False)) \
                  .replace("__ORAN__", json.dumps(oran, ensure_ascii=False)) \
+                 .replace("__TANI__", json.dumps(tani, ensure_ascii=False)) \
                  .replace("__ZAMAN__", guncelleme).replace("__MAC__", str(len(d)))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print(f"{len(satirlar)} maç için tahmin yazıldı.")
@@ -935,10 +863,11 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);white-sp
 </style></head><body><main>
 <h1>Yarı bazlı maç tahminleri</h1>
 <p class="m">Son güncelleme: __ZAMAN__ · modelde __MAC__ geçmiş maç var</p>
-<div id="b"></div><div class="w"><table id="t"></table></div>
+<div id="b"></div><div class="w"><table id="t"></table></div><p class="m" id="tani"></p>
 <div id="o"></div><p class="m">Bu sayfa olasılık tahmini üretir, kazanç garantisi vermez. Model sakatlık, kadro ve motivasyon bilmez. Bu pazarlar nadir olaylardır ve bahis şirketlerinin marjı yüksektir.</p>
 </main><script>
 const D=__VERI__,K=[["KG","İki yarıda da KG var"],["P12","İY Ev / MS Dep"],["P21","İY Dep / MS Ev"],["U6","Toplam 6+ gol"]];
+const TANI=__TANI__;
 const O=__ORAN__;
 function ot(){
  const f=x=>x==null?"-":x, pc=x=>x==null?"-":(x*100).toFixed(1)+"%";
@@ -955,8 +884,6 @@ function ot(){
   h+=w.skor.length?"<ul>"+w.skor.map(sk).join("")+"</ul>":"<p class=m>Bu dönemde adil oranı 12'nin altında kalan maç yok."+(w.skor_ref.length?" En düşük adil oranlar:</p><ul>"+w.skor_ref.map(sk).join("")+"</ul>":"</p>");
   h+="<h3>İlk yarı KG var ile (İlk yarı KG yok + ikinci yarı KG var) arasında en çok 0.1 fark</h3><p class=m>Adil oranlar modelden hesaplanır. İlk yarı KG var oranı ile ilk yarı KG yok ve ikinci yarı KG var oranı birbirine bu kadar yakın olan maçlar.</p>";
   h+=w.kg.length?"<ul>"+w.kg.map(x=>`<li><b>${e(x.Ev)} - ${e(x.Dep)}</b> <span class=m>(${e(x.Tarih)}, ${e(x.Lig)})</span>: İY KG var ${x.Kg1Adil}, İY KG yok + 2Y KG var ${x.Kg1Yok2Adil} <span class=m>(fark ${x.KgFark})</span></li>`).join("")+"</ul>":"<p class=m>Bu dönemde bu şartı sağlayan maç yok.</p>";
-  h+="<h3>Basketbol: maç toplamı alt/üst</h3><p class=m>Kitapçıların aynı çizgideki alt/üst oranları karşılaştırılır. “Eğilim”, marjsız adil olasılığa göre hangi tarafın biraz daha olası olduğudur (çoğu maçta dengeli çıkar). “Öneri” yalnızca bir kitapçının oranı belirgin yüksekse görünür. Çeyrek ve yarı alt/üst oranları ücretsiz kaynakta olmadığı için yoktur.</p>";
-  h+=w.basket.length?"<ul>"+w.basket.map(x=>`<li><b>${e(x.Ev)} - ${e(x.Dep)}</b> <span class=m>(${e(x.Sport)}, ${e(x.Tarih)})</span>: çizgi ${x.Cizgi}, eğilim <b>${e(x.Egilim)}</b> (üst %${x.PUst})${x.Oneri?", öneri: <b>"+e(x.Oneri)+" "+x.Cizgi+"</b>, "+e(x.OneriKitap)+" kitapçısında "+x.OneriOran:""} <span class=m>(çizgiler ${x.CizgiMin}-${x.CizgiMax}, ${x.KitapSayisi} kitapçı)</span></li>`).join("")+"</ul>":"<p class=m>"+(O.api.startsWith("kapalı")?"Basketbol için depoda ODDS_API_KEY tanımlı olmalı.":"Bu dönemde basketbol maçı yok.")+"</p>";
   h+="<h3>Oran hareketi (para akışı göstergesi)</h3><p class=m>İlk kayıttan bu yana %5 ve fazla değişen seçenekler. Oran düştüyse o seçeneğe para veya haber geldiği düşünülür. Gerçek bahis tutarı değildir.</p>";
   h+=w.hareket.length?"<div class=w><table><tr><th>Tarih</th><th>Maç</th><th>Seçenek</th><th>İlk oran</th><th>Şimdiki</th><th>Değişim</th></tr>"+w.hareket.map(x=>`<tr><td>${e(x.Tarih)}</td><td>${e(x.Ev)} - ${e(x.Dep)}</td><td>${e(x.Secenek)}</td><td>${x.Ilk} <span class=m>(${e(x.IlkGun)})</span></td><td>${x.Son}</td><td>${x.Degisim<0?"▼ ":"▲ "}${pc(Math.abs(x.Degisim))}</td></tr>`).join("")+"</table></div>":"<p class=m>Henüz kayda değer hareket yok.</p>";
   return h;}
@@ -987,7 +914,8 @@ function r(){
  const L=D.filter(m=>(m.Gun||"")>=c.bas&&(m.Gun||"")<=c.bit);
  const x=L.slice().sort((a,b)=>s=="T"?(a.Gun||"").localeCompare(b.Gun||"")||a.Ev.localeCompare(b.Ev):b[s]-a[s]);
  document.getElementById("t").innerHTML=L.length?"<tr><th>Tarih</th><th>Lig</th><th>Ev</th><th>Deplasman</th>"+K.map(([k,n])=>`<th>${n}</th>`).join("")+"</tr>"+
- x.map(m=>`<tr><td>${e(m.Tarih)}</td><td>${e(m.Lig)}</td><td>${e(m.Ev)}</td><td>${e(m.Dep)}</td>`+K.map(([k])=>`<td>${(m[k]*100).toFixed(2)}% <span class="m">(${m[k]>0?(1/m[k]).toFixed(2):"-"})</span></td>`).join("")+"</tr>").join(""):"<tr><td>Bu dönem için kayıtlı maç yok. Kaynak fikstür dosyası henüz güncellenmemiş olabilir.</td></tr>";
+ x.map(m=>`<tr><td>${e(m.Tarih)}</td><td>${e(m.Lig)}</td><td>${e(m.Ev)}</td><td>${e(m.Dep)}</td>`+K.map(([k])=>`<td>${(m[k]*100).toFixed(2)}% <span class="m">(${m[k]>0?(1/m[k]).toFixed(2):"-"})</span></td>`).join("")+"</tr>").join(""):"<tr><td>Bu dönem için kayıtlı maç yok. "+(TANI.lig_icinde?"Fikstür dosyasında "+TANI.lig_icinde+" maç var ("+(TANI.tarih_min?fm(TANI.tarih_min)+" - "+fm(TANI.tarih_max):"tarihsiz")+"), bu dönemin tarihleri bunun dışında. Hafta sonu maçları genelde Cuma öğleden sonra, hafta içi maçları Salı günü kaynağa eklenir.":"Fikstür dosyasında seçili liglere ait maç bulunamadı.")+"</td></tr>";
+ document.getElementById("tani").textContent="Fikstür kaynağı: "+TANI.indirme+"; dosyada "+TANI.toplam+" maç, seçili liglerde "+TANI.lig_icinde+", modele uygun "+TANI.model+(TANI.atlanan.length?"; geçmiş verisi olmadığı için atlanan takımlar: "+TANI.atlanan.join(", "):"")+".";
 }
 r();ot();
 </script></body></html>"""

@@ -9091,11 +9091,6 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-17,2027-01-03,RC Lens,Paris Saint Germain,MS 1,4.63
 2026-12-17,2027-01-03,RC Lens,Paris Saint Germain,MS X,4.47
 2026-12-17,2027-01-03,RC Lens,Paris Saint Germain,MS 2,1.63
-2026-12-18,2026-12-18,Amed SK,Goztepe,MS 1,2.4
-2026-12-18,2026-12-18,Amed SK,Goztepe,MS X,3.56
-2026-12-18,2026-12-18,Amed SK,Goztepe,MS 2,3.01
-2026-12-18,2026-12-18,Amed SK,Goztepe,Üst 2.5,1.88
-2026-12-18,2026-12-18,Amed SK,Goztepe,Alt 2.5,2.02
 2026-12-18,2026-12-18,Kasimpasa SK,Fenerbahce,MS 1,7.11
 2026-12-18,2026-12-18,Kasimpasa SK,Fenerbahce,MS X,5.08
 2026-12-18,2026-12-18,Kasimpasa SK,Fenerbahce,MS 2,1.43
@@ -9106,11 +9101,6 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2026-12-19,Torku Konyaspor,Eyüpspor,MS 2,10.21
 2026-12-18,2026-12-19,Torku Konyaspor,Eyüpspor,Üst 2.5,1.85
 2026-12-18,2026-12-19,Torku Konyaspor,Eyüpspor,Alt 2.5,2.01
-2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS 1,1.58
-2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS X,4.25
-2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS 2,5.38
-2026-12-18,2026-12-19,Basaksehir,Erzurum BB,Üst 2.5,1.66
-2026-12-18,2026-12-19,Basaksehir,Erzurum BB,Alt 2.5,2.14
 2026-12-18,2026-12-19,Galatasaray,Alanyaspor,MS 1,1.18
 2026-12-18,2026-12-19,Galatasaray,Alanyaspor,MS X,7.79
 2026-12-18,2026-12-19,Galatasaray,Alanyaspor,MS 2,12.43
@@ -9145,9 +9135,6 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2026-12-19,Leeds United,Fulham,MS 2,4.49
 2026-12-18,2026-12-19,Leeds United,Fulham,Üst 2.5,2.05
 2026-12-18,2026-12-19,Leeds United,Fulham,Alt 2.5,1.85
-2026-12-18,2026-12-19,Manchester City,Hull City,MS 1,1.24
-2026-12-18,2026-12-19,Manchester City,Hull City,MS X,7.23
-2026-12-18,2026-12-19,Manchester City,Hull City,MS 2,10.26
 2026-12-18,2026-12-19,Liverpool,Tottenham Hotspur,MS 1,1.88
 2026-12-18,2026-12-19,Liverpool,Tottenham Hotspur,MS X,3.95
 2026-12-18,2026-12-19,Liverpool,Tottenham Hotspur,MS 2,4.03
@@ -9174,6 +9161,353 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2026-12-21,Chelsea,Aston Villa,MS 2,3.54
 2026-12-18,2026-12-21,Chelsea,Aston Villa,Üst 2.5,1.55
 2026-12-18,2026-12-21,Chelsea,Aston Villa,Alt 2.5,2.38
+2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS 1,1.34
+2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS X,6.22
+2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS 2,7.9
+2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS 1,2.0
+2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS X,3.92
+2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS 2,3.63
+2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,Üst 2.5,1.55
+2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,Alt 2.5,2.4
+2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS 1,1.65
+2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS X,4.62
+2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS 2,4.72
+2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS 1,1.48
+2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS X,5.52
+2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS 2,5.67
+2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS 1,1.76
+2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS X,4.27
+2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS 2,4.33
+2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS 1,2.04
+2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS X,4.37
+2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS 2,3.21
+2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS 1,1.94
+2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS X,3.86
+2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS 2,3.89
+2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS 1,3.89
+2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS X,4.5
+2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS 2,1.81
+2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS 1,1.56
+2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS X,4.88
+2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS 2,5.25
+2026-12-18,2026-12-19,Valencia,Espanyol,MS 1,2.19
+2026-12-18,2026-12-19,Valencia,Espanyol,MS X,3.41
+2026-12-18,2026-12-19,Valencia,Espanyol,MS 2,3.55
+2026-12-18,2026-12-19,Valencia,Espanyol,Üst 2.5,2.07
+2026-12-18,2026-12-19,Valencia,Espanyol,Alt 2.5,1.73
+2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS 1,3.23
+2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS X,3.67
+2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS 2,2.23
+2026-12-18,2026-12-19,CA Osasuna,Villarreal,Üst 2.5,1.71
+2026-12-18,2026-12-19,CA Osasuna,Villarreal,Alt 2.5,2.095
+2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS 1,1.13
+2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS X,10.85
+2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS 2,17.64
+2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS 1,1.6
+2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS X,4.4
+2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS 2,5.55
+2026-12-18,2026-12-20,Rayo Vallecano,Málaga,Üst 2.5,1.69
+2026-12-18,2026-12-20,Rayo Vallecano,Málaga,Alt 2.5,2.195
+2026-12-18,2026-12-20,Alavés,Elche CF,MS 1,1.82
+2026-12-18,2026-12-20,Alavés,Elche CF,MS X,3.67
+2026-12-18,2026-12-20,Alavés,Elche CF,MS 2,4.74
+2026-12-18,2026-12-20,Alavés,Elche CF,Üst 2.5,1.91
+2026-12-18,2026-12-20,Alavés,Elche CF,Alt 2.5,1.98
+2026-12-18,2026-12-20,Getafe,Levante,MS 1,2.5
+2026-12-18,2026-12-20,Getafe,Levante,MS X,3.15
+2026-12-18,2026-12-20,Getafe,Levante,MS 2,3.21
+2026-12-18,2026-12-20,Getafe,Levante,Üst 2.5,2.22
+2026-12-18,2026-12-20,Getafe,Levante,Alt 2.5,1.65
+2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS 1,1.96
+2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS X,3.91
+2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS 2,3.74
+2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,Üst 2.5,1.675
+2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,Alt 2.5,2.16
+2026-12-18,2026-12-18,Frosinone,Lazio,MS 1,3.23
+2026-12-18,2026-12-18,Frosinone,Lazio,MS X,4.02
+2026-12-18,2026-12-18,Frosinone,Lazio,MS 2,2.11
+2026-12-18,2026-12-18,Lecce,Inter Milan,MS 1,9.59
+2026-12-18,2026-12-18,Lecce,Inter Milan,MS X,6.03
+2026-12-18,2026-12-18,Lecce,Inter Milan,MS 2,1.31
+2026-12-18,2026-12-19,Sassuolo,Parma,MS 1,1.92
+2026-12-18,2026-12-19,Sassuolo,Parma,MS X,3.74
+2026-12-18,2026-12-19,Sassuolo,Parma,MS 2,4.11
+2026-12-18,2026-12-19,Sassuolo,Parma,Üst 2.5,1.825
+2026-12-18,2026-12-19,Sassuolo,Parma,Alt 2.5,1.98
+2026-12-18,2026-12-19,AC Milan,Como,MS 1,2.63
+2026-12-18,2026-12-19,AC Milan,Como,MS X,3.54
+2026-12-18,2026-12-19,AC Milan,Como,MS 2,2.72
+2026-12-18,2026-12-19,AC Milan,Como,Üst 2.5,1.755
+2026-12-18,2026-12-19,AC Milan,Como,Alt 2.5,2.055
+2026-12-18,2026-12-19,AS Roma,Juventus,MS 1,1.96
+2026-12-18,2026-12-19,AS Roma,Juventus,MS X,3.61
+2026-12-18,2026-12-19,AS Roma,Juventus,MS 2,4.1
+2026-12-18,2026-12-19,AS Roma,Juventus,Üst 2.5,1.7
+2026-12-18,2026-12-19,AS Roma,Juventus,Alt 2.5,2.12
+2026-12-18,2026-12-20,Fiorentina,Bologna,MS 1,2.29
+2026-12-18,2026-12-20,Fiorentina,Bologna,MS X,3.4
+2026-12-18,2026-12-20,Fiorentina,Bologna,MS 2,3.33
+2026-12-18,2026-12-20,Fiorentina,Bologna,Üst 2.5,1.98
+2026-12-18,2026-12-20,Fiorentina,Bologna,Alt 2.5,1.91
+2026-12-18,2026-12-20,Torino,Cagliari,MS 1,2.07
+2026-12-18,2026-12-20,Torino,Cagliari,MS X,3.22
+2026-12-18,2026-12-20,Torino,Cagliari,MS 2,4.2
+2026-12-18,2026-12-20,Torino,Cagliari,Üst 2.5,2.07
+2026-12-18,2026-12-20,Torino,Cagliari,Alt 2.5,1.73
+2026-12-18,2026-12-20,Venezia,Monza,MS 1,2.32
+2026-12-18,2026-12-20,Venezia,Monza,MS X,3.47
+2026-12-18,2026-12-20,Venezia,Monza,MS 2,3.21
+2026-12-18,2026-12-20,Venezia,Monza,Üst 2.5,1.795
+2026-12-18,2026-12-20,Venezia,Monza,Alt 2.5,2.0
+2026-12-18,2026-12-20,Genoa,Udinese,MS 1,2.35
+2026-12-18,2026-12-20,Genoa,Udinese,MS X,3.06
+2026-12-18,2026-12-20,Genoa,Udinese,MS 2,3.58
+2026-12-18,2026-12-20,Genoa,Udinese,Üst 2.5,2.3
+2026-12-18,2026-12-20,Genoa,Udinese,Alt 2.5,1.61
+2026-12-18,2026-12-20,Atalanta BC,Napoli,MS 1,2.58
+2026-12-18,2026-12-20,Atalanta BC,Napoli,MS X,3.98
+2026-12-18,2026-12-20,Atalanta BC,Napoli,MS 2,2.55
+2026-12-18,18/12/2026,Bayern Munich,Werder Bremen,MS 1,1.34
+2026-12-18,18/12/2026,Bayern Munich,Werder Bremen,MS X,6.22
+2026-12-18,18/12/2026,Bayern Munich,Werder Bremen,MS 2,7.9
+2026-12-18,18/12/2026,Bayern Munich,Werder Bremen,Üst 2.5,1.265
+2026-12-18,18/12/2026,Bayern Munich,Werder Bremen,Alt 2.5,3.925
+2026-12-18,19/12/2026,Augsburg,Paderborn,MS 1,1.65
+2026-12-18,19/12/2026,Augsburg,Paderborn,MS X,4.62
+2026-12-18,19/12/2026,Augsburg,Paderborn,MS 2,4.72
+2026-12-18,19/12/2026,Augsburg,Paderborn,Üst 2.5,1.365
+2026-12-18,19/12/2026,Augsburg,Paderborn,Alt 2.5,3.175
+2026-12-18,19/12/2026,Elversberg,Hamburg,MS 1,1.76
+2026-12-18,19/12/2026,Elversberg,Hamburg,MS X,4.27
+2026-12-18,19/12/2026,Elversberg,Hamburg,MS 2,4.33
+2026-12-18,19/12/2026,Elversberg,Hamburg,Üst 2.5,1.525
+2026-12-18,19/12/2026,Elversberg,Hamburg,Alt 2.5,2.54
+2026-12-18,19/12/2026,Leverkusen,Ein Frankfurt,MS 1,1.48
+2026-12-18,19/12/2026,Leverkusen,Ein Frankfurt,MS X,5.52
+2026-12-18,19/12/2026,Leverkusen,Ein Frankfurt,MS 2,5.67
+2026-12-18,19/12/2026,Leverkusen,Ein Frankfurt,Üst 2.5,1.235
+2026-12-18,19/12/2026,Leverkusen,Ein Frankfurt,Alt 2.5,4.24
+2026-12-18,19/12/2026,Mainz,FC Koln,MS 1,2.0
+2026-12-18,19/12/2026,Mainz,FC Koln,MS X,3.92
+2026-12-18,19/12/2026,Mainz,FC Koln,MS 2,3.63
+2026-12-18,19/12/2026,Mainz,FC Koln,Üst 2.5,1.57
+2026-12-18,19/12/2026,Mainz,FC Koln,Alt 2.5,2.4
+2026-12-18,19/12/2026,RB Leipzig,Dortmund,MS 1,2.04
+2026-12-18,19/12/2026,RB Leipzig,Dortmund,MS X,4.37
+2026-12-18,19/12/2026,RB Leipzig,Dortmund,MS 2,3.21
+2026-12-18,19/12/2026,RB Leipzig,Dortmund,Üst 2.5,1.325
+2026-12-18,19/12/2026,RB Leipzig,Dortmund,Alt 2.5,3.425
+2026-12-18,20/12/2026,Freiburg,Stuttgart,MS 1,1.94
+2026-12-18,20/12/2026,Freiburg,Stuttgart,MS X,3.86
+2026-12-18,20/12/2026,Freiburg,Stuttgart,MS 2,3.89
+2026-12-18,20/12/2026,Freiburg,Stuttgart,Üst 2.5,1.55
+2026-12-18,20/12/2026,Freiburg,Stuttgart,Alt 2.5,2.495
+2026-12-18,20/12/2026,Union Berlin,Hoffenheim,MS 1,3.89
+2026-12-18,20/12/2026,Union Berlin,Hoffenheim,MS X,4.5
+2026-12-18,20/12/2026,Union Berlin,Hoffenheim,MS 2,1.81
+2026-12-18,20/12/2026,Union Berlin,Hoffenheim,Üst 2.5,1.455
+2026-12-18,20/12/2026,Union Berlin,Hoffenheim,Alt 2.5,2.755
+2026-12-18,20/12/2026,Schalke 04,M'gladbach,MS 1,2.1
+2026-12-18,20/12/2026,Schalke 04,M'gladbach,MS X,3.75
+2026-12-18,20/12/2026,Schalke 04,M'gladbach,MS 2,3.1
+2026-12-18,19/12/2026,Brentford,Newcastle,MS 1,1.97
+2026-12-18,19/12/2026,Brentford,Newcastle,MS X,3.94
+2026-12-18,19/12/2026,Brentford,Newcastle,MS 2,3.71
+2026-12-18,19/12/2026,Brentford,Newcastle,Üst 2.5,1.61
+2026-12-18,19/12/2026,Brentford,Newcastle,Alt 2.5,2.3
+2026-12-18,19/12/2026,Bournemouth,Coventry,MS 1,1.4
+2026-12-18,19/12/2026,Bournemouth,Coventry,MS X,5.02
+2026-12-18,19/12/2026,Bournemouth,Coventry,MS 2,8.1
+2026-12-18,19/12/2026,Bournemouth,Coventry,Üst 2.5,1.545
+2026-12-18,19/12/2026,Bournemouth,Coventry,Alt 2.5,2.505
+2026-12-18,19/12/2026,Leeds,Fulham,MS 1,1.83
+2026-12-18,19/12/2026,Leeds,Fulham,MS X,3.78
+2026-12-18,19/12/2026,Leeds,Fulham,MS 2,4.49
+2026-12-18,19/12/2026,Leeds,Fulham,Üst 2.5,2.05
+2026-12-18,19/12/2026,Leeds,Fulham,Alt 2.5,1.85
+2026-12-18,19/12/2026,Man City,Hull,MS 1,1.25
+2026-12-18,19/12/2026,Man City,Hull,MS X,6.5
+2026-12-18,19/12/2026,Man City,Hull,MS 2,10.0
+2026-12-18,19/12/2026,Liverpool,Tottenham,MS 1,1.88
+2026-12-18,19/12/2026,Liverpool,Tottenham,MS X,3.95
+2026-12-18,19/12/2026,Liverpool,Tottenham,MS 2,4.03
+2026-12-18,19/12/2026,Liverpool,Tottenham,Üst 2.5,1.64
+2026-12-18,19/12/2026,Liverpool,Tottenham,Alt 2.5,2.23
+2026-12-18,20/12/2026,Brighton,Ipswich,MS 1,1.32
+2026-12-18,20/12/2026,Brighton,Ipswich,MS X,5.8
+2026-12-18,20/12/2026,Brighton,Ipswich,MS 2,9.49
+2026-12-18,20/12/2026,Brighton,Ipswich,Üst 2.5,1.535
+2026-12-18,20/12/2026,Brighton,Ipswich,Alt 2.5,2.51
+2026-12-18,20/12/2026,Nott'm Forest,Everton,MS 1,2.2
+2026-12-18,20/12/2026,Nott'm Forest,Everton,MS X,3.4
+2026-12-18,20/12/2026,Nott'm Forest,Everton,MS 2,3.55
+2026-12-18,20/12/2026,Nott'm Forest,Everton,Üst 2.5,2.07
+2026-12-18,20/12/2026,Nott'm Forest,Everton,Alt 2.5,1.77
+2026-12-18,20/12/2026,Sunderland,Crystal Palace,MS 1,2.36
+2026-12-18,20/12/2026,Sunderland,Crystal Palace,MS X,3.4
+2026-12-18,20/12/2026,Sunderland,Crystal Palace,MS 2,3.19
+2026-12-18,20/12/2026,Sunderland,Crystal Palace,Üst 2.5,2.03
+2026-12-18,20/12/2026,Sunderland,Crystal Palace,Alt 2.5,1.86
+2026-12-18,20/12/2026,Arsenal,Man United,MS 1,1.38
+2026-12-18,20/12/2026,Arsenal,Man United,MS X,5.52
+2026-12-18,20/12/2026,Arsenal,Man United,MS 2,7.77
+2026-12-18,20/12/2026,Arsenal,Man United,Üst 2.5,1.44
+2026-12-18,20/12/2026,Arsenal,Man United,Alt 2.5,2.825
+2026-12-18,21/12/2026,Chelsea,Aston Villa,MS 1,2.03
+2026-12-18,21/12/2026,Chelsea,Aston Villa,MS X,3.9
+2026-12-18,21/12/2026,Chelsea,Aston Villa,MS 2,3.54
+2026-12-18,21/12/2026,Chelsea,Aston Villa,Üst 2.5,1.555
+2026-12-18,21/12/2026,Chelsea,Aston Villa,Alt 2.5,2.415
+2026-12-18,18/12/2026,Frosinone,Lazio,MS 1,3.23
+2026-12-18,18/12/2026,Frosinone,Lazio,MS X,4.02
+2026-12-18,18/12/2026,Frosinone,Lazio,MS 2,2.11
+2026-12-18,18/12/2026,Frosinone,Lazio,Üst 2.5,1.35
+2026-12-18,18/12/2026,Frosinone,Lazio,Alt 2.5,3.28
+2026-12-18,18/12/2026,Lecce,Inter,MS 1,9.59
+2026-12-18,18/12/2026,Lecce,Inter,MS X,6.03
+2026-12-18,18/12/2026,Lecce,Inter,MS 2,1.31
+2026-12-18,18/12/2026,Lecce,Inter,Üst 2.5,1.455
+2026-12-18,18/12/2026,Lecce,Inter,Alt 2.5,2.755
+2026-12-18,19/12/2026,Sassuolo,Parma,MS 1,1.92
+2026-12-18,19/12/2026,Sassuolo,Parma,MS X,3.74
+2026-12-18,19/12/2026,Sassuolo,Parma,MS 2,4.11
+2026-12-18,19/12/2026,Sassuolo,Parma,Üst 2.5,1.83
+2026-12-18,19/12/2026,Sassuolo,Parma,Alt 2.5,1.98
+2026-12-18,19/12/2026,Milan,Como,MS 1,2.63
+2026-12-18,19/12/2026,Milan,Como,MS X,3.54
+2026-12-18,19/12/2026,Milan,Como,MS 2,2.72
+2026-12-18,19/12/2026,Milan,Como,Üst 2.5,1.76
+2026-12-18,19/12/2026,Milan,Como,Alt 2.5,2.055
+2026-12-18,19/12/2026,Roma,Juventus,MS 1,1.96
+2026-12-18,19/12/2026,Roma,Juventus,MS X,3.61
+2026-12-18,19/12/2026,Roma,Juventus,MS 2,4.1
+2026-12-18,19/12/2026,Roma,Juventus,Üst 2.5,1.7
+2026-12-18,19/12/2026,Roma,Juventus,Alt 2.5,2.12
+2026-12-18,20/12/2026,Fiorentina,Bologna,MS 1,2.29
+2026-12-18,20/12/2026,Fiorentina,Bologna,MS X,3.4
+2026-12-18,20/12/2026,Fiorentina,Bologna,MS 2,3.33
+2026-12-18,20/12/2026,Fiorentina,Bologna,Üst 2.5,1.98
+2026-12-18,20/12/2026,Fiorentina,Bologna,Alt 2.5,1.91
+2026-12-18,20/12/2026,Torino,Cagliari,MS 1,2.07
+2026-12-18,20/12/2026,Torino,Cagliari,MS X,3.22
+2026-12-18,20/12/2026,Torino,Cagliari,MS 2,4.2
+2026-12-18,20/12/2026,Torino,Cagliari,Üst 2.5,2.07
+2026-12-18,20/12/2026,Torino,Cagliari,Alt 2.5,1.73
+2026-12-18,20/12/2026,Venezia,Monza,MS 1,2.32
+2026-12-18,20/12/2026,Venezia,Monza,MS X,3.47
+2026-12-18,20/12/2026,Venezia,Monza,MS 2,3.21
+2026-12-18,20/12/2026,Venezia,Monza,Üst 2.5,1.8
+2026-12-18,20/12/2026,Venezia,Monza,Alt 2.5,2.0
+2026-12-18,20/12/2026,Genoa,Udinese,MS 1,2.35
+2026-12-18,20/12/2026,Genoa,Udinese,MS X,3.06
+2026-12-18,20/12/2026,Genoa,Udinese,MS 2,3.58
+2026-12-18,20/12/2026,Genoa,Udinese,Üst 2.5,2.3
+2026-12-18,20/12/2026,Genoa,Udinese,Alt 2.5,1.61
+2026-12-18,20/12/2026,Atalanta,Napoli,MS 1,2.58
+2026-12-18,20/12/2026,Atalanta,Napoli,MS X,3.98
+2026-12-18,20/12/2026,Atalanta,Napoli,MS 2,2.55
+2026-12-18,20/12/2026,Atalanta,Napoli,Üst 2.5,1.465
+2026-12-18,20/12/2026,Atalanta,Napoli,Alt 2.5,2.735
+2026-12-18,19/12/2026,Sevilla,Santander,MS 1,1.56
+2026-12-18,19/12/2026,Sevilla,Santander,MS X,4.88
+2026-12-18,19/12/2026,Sevilla,Santander,MS 2,5.25
+2026-12-18,19/12/2026,Sevilla,Santander,Üst 2.5,1.445
+2026-12-18,19/12/2026,Sevilla,Santander,Alt 2.5,2.77
+2026-12-18,19/12/2026,Valencia,Espanol,MS 1,2.19
+2026-12-18,19/12/2026,Valencia,Espanol,MS X,3.41
+2026-12-18,19/12/2026,Valencia,Espanol,MS 2,3.55
+2026-12-18,19/12/2026,Valencia,Espanol,Üst 2.5,2.09
+2026-12-18,19/12/2026,Valencia,Espanol,Alt 2.5,1.73
+2026-12-18,19/12/2026,Osasuna,Villarreal,MS 1,3.23
+2026-12-18,19/12/2026,Osasuna,Villarreal,MS X,3.67
+2026-12-18,19/12/2026,Osasuna,Villarreal,MS 2,2.23
+2026-12-18,19/12/2026,Osasuna,Villarreal,Üst 2.5,1.725
+2026-12-18,19/12/2026,Osasuna,Villarreal,Alt 2.5,2.1
+2026-12-18,19/12/2026,Barcelona,Sociedad,MS 1,1.13
+2026-12-18,19/12/2026,Barcelona,Sociedad,MS X,10.85
+2026-12-18,19/12/2026,Barcelona,Sociedad,MS 2,17.64
+2026-12-18,19/12/2026,Barcelona,Sociedad,Üst 2.5,1.14
+2026-12-18,19/12/2026,Barcelona,Sociedad,Alt 2.5,5.765
+2026-12-18,20/12/2026,Vallecano,Malaga,MS 1,1.6
+2026-12-18,20/12/2026,Vallecano,Malaga,MS X,4.4
+2026-12-18,20/12/2026,Vallecano,Malaga,MS 2,5.55
+2026-12-18,20/12/2026,Vallecano,Malaga,Üst 2.5,1.69
+2026-12-18,20/12/2026,Vallecano,Malaga,Alt 2.5,2.205
+2026-12-18,20/12/2026,Celta,Ath Madrid,MS 1,4.0
+2026-12-18,20/12/2026,Celta,Ath Madrid,MS X,3.5
+2026-12-18,20/12/2026,Celta,Ath Madrid,MS 2,1.9
+2026-12-18,20/12/2026,Alaves,Elche,MS 1,1.82
+2026-12-18,20/12/2026,Alaves,Elche,MS X,3.67
+2026-12-18,20/12/2026,Alaves,Elche,MS 2,4.74
+2026-12-18,20/12/2026,Alaves,Elche,Üst 2.5,1.91
+2026-12-18,20/12/2026,Alaves,Elche,Alt 2.5,1.98
+2026-12-18,20/12/2026,Getafe,Levante,MS 1,2.5
+2026-12-18,20/12/2026,Getafe,Levante,MS X,3.15
+2026-12-18,20/12/2026,Getafe,Levante,MS 2,3.21
+2026-12-18,20/12/2026,Getafe,Levante,Üst 2.5,2.22
+2026-12-18,20/12/2026,Getafe,Levante,Alt 2.5,1.66
+2026-12-18,20/12/2026,La Coruna,Real Madrid,MS 1,10.5
+2026-12-18,20/12/2026,La Coruna,Real Madrid,MS X,6.5
+2026-12-18,20/12/2026,La Coruna,Real Madrid,MS 2,1.22
+2026-12-18,21/12/2026,Ath Bilbao,Betis,MS 1,1.96
+2026-12-18,21/12/2026,Ath Bilbao,Betis,MS X,3.91
+2026-12-18,21/12/2026,Ath Bilbao,Betis,MS 2,3.74
+2026-12-18,21/12/2026,Ath Bilbao,Betis,Üst 2.5,1.675
+2026-12-18,21/12/2026,Ath Bilbao,Betis,Alt 2.5,2.16
+2026-12-18,18/12/2026,Amedspor,Goztep,MS 1,2.25
+2026-12-18,18/12/2026,Amedspor,Goztep,MS X,3.3
+2026-12-18,18/12/2026,Amedspor,Goztep,MS 2,2.87
+2026-12-18,18/12/2026,Kasimpasa,Fenerbahce,MS 1,7.11
+2026-12-18,18/12/2026,Kasimpasa,Fenerbahce,MS X,5.08
+2026-12-18,18/12/2026,Kasimpasa,Fenerbahce,MS 2,1.43
+2026-12-18,18/12/2026,Kasimpasa,Fenerbahce,Üst 2.5,1.505
+2026-12-18,18/12/2026,Kasimpasa,Fenerbahce,Alt 2.5,2.41
+2026-12-18,19/12/2026,Konyaspor,Eyupspor,MS 1,1.31
+2026-12-18,19/12/2026,Konyaspor,Eyupspor,MS X,5.21
+2026-12-18,19/12/2026,Konyaspor,Eyupspor,MS 2,10.21
+2026-12-18,19/12/2026,Konyaspor,Eyupspor,Üst 2.5,1.85
+2026-12-18,19/12/2026,Konyaspor,Eyupspor,Alt 2.5,2.01
+2026-12-18,19/12/2026,Buyuksehyr,Erzurumspor,MS 1,1.53
+2026-12-18,19/12/2026,Buyuksehyr,Erzurumspor,MS X,4.0
+2026-12-18,19/12/2026,Buyuksehyr,Erzurumspor,MS 2,5.0
+2026-12-18,19/12/2026,Galatasaray,Alanyaspor,MS 1,1.18
+2026-12-18,19/12/2026,Galatasaray,Alanyaspor,MS X,7.79
+2026-12-18,19/12/2026,Galatasaray,Alanyaspor,MS 2,12.43
+2026-12-18,19/12/2026,Galatasaray,Alanyaspor,Üst 2.5,1.345
+2026-12-18,19/12/2026,Galatasaray,Alanyaspor,Alt 2.5,3.1
+2026-12-18,20/12/2026,Genclerbirligi,Corum,MS 1,2.71
+2026-12-18,20/12/2026,Genclerbirligi,Corum,MS X,3.29
+2026-12-18,20/12/2026,Genclerbirligi,Corum,MS 2,2.68
+2026-12-18,20/12/2026,Genclerbirligi,Corum,Üst 2.5,1.91
+2026-12-18,20/12/2026,Genclerbirligi,Corum,Alt 2.5,1.93
+2026-12-18,20/12/2026,Samsunspor,Gaziantep,MS 1,2.01
+2026-12-18,20/12/2026,Samsunspor,Gaziantep,MS X,3.67
+2026-12-18,20/12/2026,Samsunspor,Gaziantep,MS 2,3.59
+2026-12-18,20/12/2026,Samsunspor,Gaziantep,Üst 2.5,1.7
+2026-12-18,20/12/2026,Samsunspor,Gaziantep,Alt 2.5,2.08
+2026-12-18,20/12/2026,Besiktas,Rizespor,MS 1,1.38
+2026-12-18,20/12/2026,Besiktas,Rizespor,MS X,5.48
+2026-12-18,20/12/2026,Besiktas,Rizespor,MS 2,6.74
+2026-12-18,20/12/2026,Besiktas,Rizespor,Üst 2.5,1.345
+2026-12-18,20/12/2026,Besiktas,Rizespor,Alt 2.5,3.085
+2026-12-18,21/12/2026,Trabzonspor,Kocaelispor,MS 1,1.48
+2026-12-18,21/12/2026,Trabzonspor,Kocaelispor,MS X,4.67
+2026-12-18,21/12/2026,Trabzonspor,Kocaelispor,MS 2,6.1
+2026-12-18,21/12/2026,Trabzonspor,Kocaelispor,Üst 2.5,1.57
+2026-12-18,21/12/2026,Trabzonspor,Kocaelispor,Alt 2.5,2.29
+2026-12-18,2026-12-18,Amed SK,Goztepe,MS 1,2.4
+2026-12-18,2026-12-18,Amed SK,Goztepe,MS X,3.56
+2026-12-18,2026-12-18,Amed SK,Goztepe,MS 2,3.01
+2026-12-18,2026-12-18,Amed SK,Goztepe,Üst 2.5,1.88
+2026-12-18,2026-12-18,Amed SK,Goztepe,Alt 2.5,2.02
+2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS 1,1.58
+2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS X,4.25
+2026-12-18,2026-12-19,Basaksehir,Erzurum BB,MS 2,5.38
+2026-12-18,2026-12-19,Basaksehir,Erzurum BB,Üst 2.5,1.66
+2026-12-18,2026-12-19,Basaksehir,Erzurum BB,Alt 2.5,2.14
+2026-12-18,2026-12-19,Manchester City,Hull City,MS 1,1.24
+2026-12-18,2026-12-19,Manchester City,Hull City,MS X,7.23
+2026-12-18,2026-12-19,Manchester City,Hull City,MS 2,10.26
 2026-12-18,2026-12-26,Aston Villa,Leeds United,MS 1,2.31
 2026-12-18,2026-12-26,Aston Villa,Leeds United,MS X,3.47
 2026-12-18,2026-12-26,Aston Villa,Leeds United,MS 2,3.07
@@ -9220,32 +9554,6 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2026-12-27,Crystal Palace,Arsenal,MS 2,1.44
 2026-12-18,2026-12-27,Crystal Palace,Arsenal,Üst 2.5,1.56
 2026-12-18,2026-12-27,Crystal Palace,Arsenal,Alt 2.5,2.35
-2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS 1,1.34
-2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS X,6.22
-2026-12-18,2026-12-18,Bayern Munich,Werder Bremen,MS 2,7.9
-2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS 1,2.0
-2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS X,3.92
-2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,MS 2,3.63
-2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,Üst 2.5,1.55
-2026-12-18,2026-12-19,FSV Mainz 05,1. FC Köln,Alt 2.5,2.4
-2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS 1,1.65
-2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS X,4.62
-2026-12-18,2026-12-19,Augsburg,SC Paderborn,MS 2,4.72
-2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS 1,1.48
-2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS X,5.52
-2026-12-18,2026-12-19,Bayer Leverkusen,Eintracht Frankfurt,MS 2,5.67
-2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS 1,1.76
-2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS X,4.27
-2026-12-18,2026-12-19,Elversberg,Hamburger SV,MS 2,4.33
-2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS 1,2.04
-2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS X,4.37
-2026-12-18,2026-12-19,RB Leipzig,Borussia Dortmund,MS 2,3.21
-2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS 1,1.94
-2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS X,3.86
-2026-12-18,2026-12-20,SC Freiburg,VfB Stuttgart,MS 2,3.89
-2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS 1,3.89
-2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS X,4.5
-2026-12-18,2026-12-20,Union Berlin,TSG Hoffenheim,MS 2,1.81
 2026-12-18,2026-12-20,FC Schalke 04,Borussia Monchengladbach,MS 1,2.16
 2026-12-18,2026-12-20,FC Schalke 04,Borussia Monchengladbach,MS X,3.94
 2026-12-18,2026-12-20,FC Schalke 04,Borussia Monchengladbach,MS 2,3.17
@@ -9278,50 +9586,14 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2027-01-10,Hamburger SV,Bayer Leverkusen,MS 1,5.13
 2026-12-18,2027-01-10,Hamburger SV,Bayer Leverkusen,MS X,4.77
 2026-12-18,2027-01-10,Hamburger SV,Bayer Leverkusen,MS 2,1.54
-2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS 1,1.56
-2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS X,4.88
-2026-12-18,2026-12-19,Sevilla,Real Racing Club de Santander,MS 2,5.25
-2026-12-18,2026-12-19,Valencia,Espanyol,MS 1,2.19
-2026-12-18,2026-12-19,Valencia,Espanyol,MS X,3.41
-2026-12-18,2026-12-19,Valencia,Espanyol,MS 2,3.55
-2026-12-18,2026-12-19,Valencia,Espanyol,Üst 2.5,2.07
-2026-12-18,2026-12-19,Valencia,Espanyol,Alt 2.5,1.73
-2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS 1,3.23
-2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS X,3.67
-2026-12-18,2026-12-19,CA Osasuna,Villarreal,MS 2,2.23
-2026-12-18,2026-12-19,CA Osasuna,Villarreal,Üst 2.5,1.71
-2026-12-18,2026-12-19,CA Osasuna,Villarreal,Alt 2.5,2.095
-2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS 1,1.13
-2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS X,10.85
-2026-12-18,2026-12-19,Barcelona,Real Sociedad,MS 2,17.64
-2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS 1,1.6
-2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS X,4.4
-2026-12-18,2026-12-20,Rayo Vallecano,Málaga,MS 2,5.55
-2026-12-18,2026-12-20,Rayo Vallecano,Málaga,Üst 2.5,1.69
-2026-12-18,2026-12-20,Rayo Vallecano,Málaga,Alt 2.5,2.195
 2026-12-18,2026-12-20,Celta Vigo,Atlético Madrid,MS 1,4.27
 2026-12-18,2026-12-20,Celta Vigo,Atlético Madrid,MS X,3.64
 2026-12-18,2026-12-20,Celta Vigo,Atlético Madrid,MS 2,1.91
 2026-12-18,2026-12-20,Celta Vigo,Atlético Madrid,Üst 2.5,1.99
 2026-12-18,2026-12-20,Celta Vigo,Atlético Madrid,Alt 2.5,1.9
-2026-12-18,2026-12-20,Alavés,Elche CF,MS 1,1.82
-2026-12-18,2026-12-20,Alavés,Elche CF,MS X,3.67
-2026-12-18,2026-12-20,Alavés,Elche CF,MS 2,4.74
-2026-12-18,2026-12-20,Alavés,Elche CF,Üst 2.5,1.91
-2026-12-18,2026-12-20,Alavés,Elche CF,Alt 2.5,1.98
-2026-12-18,2026-12-20,Getafe,Levante,MS 1,2.5
-2026-12-18,2026-12-20,Getafe,Levante,MS X,3.15
-2026-12-18,2026-12-20,Getafe,Levante,MS 2,3.21
-2026-12-18,2026-12-20,Getafe,Levante,Üst 2.5,2.22
-2026-12-18,2026-12-20,Getafe,Levante,Alt 2.5,1.65
 2026-12-18,2026-12-20,Deportivo La Coruña,Real Madrid,MS 1,11.55
 2026-12-18,2026-12-20,Deportivo La Coruña,Real Madrid,MS X,7.04
 2026-12-18,2026-12-20,Deportivo La Coruña,Real Madrid,MS 2,1.23
-2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS 1,1.96
-2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS X,3.91
-2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,MS 2,3.74
-2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,Üst 2.5,1.675
-2026-12-18,2026-12-21,Athletic Bilbao,Real Betis,Alt 2.5,2.16
 2026-12-18,2027-01-02,Rayo Vallecano,Atlético Madrid,MS 1,4.41
 2026-12-18,2027-01-02,Rayo Vallecano,Atlético Madrid,MS X,3.93
 2026-12-18,2027-01-02,Rayo Vallecano,Atlético Madrid,MS 2,1.76
@@ -9366,50 +9638,6 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2026-12-18,2027-01-04,Real Betis,Alavés,MS 2,4.51
 2026-12-18,2027-01-04,Real Betis,Alavés,Üst 2.5,1.65
 2026-12-18,2027-01-04,Real Betis,Alavés,Alt 2.5,2.235
-2026-12-18,2026-12-18,Frosinone,Lazio,MS 1,3.23
-2026-12-18,2026-12-18,Frosinone,Lazio,MS X,4.02
-2026-12-18,2026-12-18,Frosinone,Lazio,MS 2,2.11
-2026-12-18,2026-12-18,Lecce,Inter Milan,MS 1,9.59
-2026-12-18,2026-12-18,Lecce,Inter Milan,MS X,6.03
-2026-12-18,2026-12-18,Lecce,Inter Milan,MS 2,1.31
-2026-12-18,2026-12-19,Sassuolo,Parma,MS 1,1.92
-2026-12-18,2026-12-19,Sassuolo,Parma,MS X,3.74
-2026-12-18,2026-12-19,Sassuolo,Parma,MS 2,4.11
-2026-12-18,2026-12-19,Sassuolo,Parma,Üst 2.5,1.825
-2026-12-18,2026-12-19,Sassuolo,Parma,Alt 2.5,1.98
-2026-12-18,2026-12-19,AC Milan,Como,MS 1,2.63
-2026-12-18,2026-12-19,AC Milan,Como,MS X,3.54
-2026-12-18,2026-12-19,AC Milan,Como,MS 2,2.72
-2026-12-18,2026-12-19,AC Milan,Como,Üst 2.5,1.755
-2026-12-18,2026-12-19,AC Milan,Como,Alt 2.5,2.055
-2026-12-18,2026-12-19,AS Roma,Juventus,MS 1,1.96
-2026-12-18,2026-12-19,AS Roma,Juventus,MS X,3.61
-2026-12-18,2026-12-19,AS Roma,Juventus,MS 2,4.1
-2026-12-18,2026-12-19,AS Roma,Juventus,Üst 2.5,1.7
-2026-12-18,2026-12-19,AS Roma,Juventus,Alt 2.5,2.12
-2026-12-18,2026-12-20,Fiorentina,Bologna,MS 1,2.29
-2026-12-18,2026-12-20,Fiorentina,Bologna,MS X,3.4
-2026-12-18,2026-12-20,Fiorentina,Bologna,MS 2,3.33
-2026-12-18,2026-12-20,Fiorentina,Bologna,Üst 2.5,1.98
-2026-12-18,2026-12-20,Fiorentina,Bologna,Alt 2.5,1.91
-2026-12-18,2026-12-20,Torino,Cagliari,MS 1,2.07
-2026-12-18,2026-12-20,Torino,Cagliari,MS X,3.22
-2026-12-18,2026-12-20,Torino,Cagliari,MS 2,4.2
-2026-12-18,2026-12-20,Torino,Cagliari,Üst 2.5,2.07
-2026-12-18,2026-12-20,Torino,Cagliari,Alt 2.5,1.73
-2026-12-18,2026-12-20,Venezia,Monza,MS 1,2.32
-2026-12-18,2026-12-20,Venezia,Monza,MS X,3.47
-2026-12-18,2026-12-20,Venezia,Monza,MS 2,3.21
-2026-12-18,2026-12-20,Venezia,Monza,Üst 2.5,1.795
-2026-12-18,2026-12-20,Venezia,Monza,Alt 2.5,2.0
-2026-12-18,2026-12-20,Genoa,Udinese,MS 1,2.35
-2026-12-18,2026-12-20,Genoa,Udinese,MS X,3.06
-2026-12-18,2026-12-20,Genoa,Udinese,MS 2,3.58
-2026-12-18,2026-12-20,Genoa,Udinese,Üst 2.5,2.3
-2026-12-18,2026-12-20,Genoa,Udinese,Alt 2.5,1.61
-2026-12-18,2026-12-20,Atalanta BC,Napoli,MS 1,2.58
-2026-12-18,2026-12-20,Atalanta BC,Napoli,MS X,3.98
-2026-12-18,2026-12-20,Atalanta BC,Napoli,MS 2,2.55
 2026-12-18,2027-01-02,Cagliari,Genoa,MS 1,2.76
 2026-12-18,2027-01-02,Cagliari,Genoa,MS X,2.99
 2026-12-18,2027-01-02,Cagliari,Genoa,MS 2,2.86

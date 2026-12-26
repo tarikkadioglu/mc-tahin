@@ -1065,11 +1065,12 @@ const alt=x=>`<span class="m">${kisa(gun(x.Gun||x.Tarih))} · ${e(LIG[x.Lig]||x.
 const uy=x=>(O.uyari||{})[gun(x.Gun||x.Tarih)+"|"+x.Ev+"|"+x.Dep]?`<br><span class="u">Oranı olağandışı değişti</span>`:"";
 const sat=(x,v,k)=>`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b><br>${alt(x)}${uy(x)}</div><div class="v">${v}</div>${k?gec(x,k):""}</div>`;
 const GK=["U35","KG","P12","P21","U6"],bul=x=>(O.bilgi||{})[gun(x.Gun||x.Tarih)+"|"+x.Ev+"|"+x.Dep];
-function gec(x,k){const b=bul(x),i=GK.indexOf(k)+1;if(!b)return '<div class="h">Takım geçmişi bu lig için yok.</div>';
- return `<div class="h">Aralarında (son 5 sezon): ${b.a[0]?`<b>${b.a[0]} maçta ${b.a[i]} kez</b>`:"maç yok"}<br>Bu sezon: ${e(x.Ev)} <b>${b.e[0]} maçta ${b.e[i]}</b>, ${e(x.Dep)} <b>${b.d[0]} maçta ${b.d[i]}</b></div>`}
+const NE={U35:"3,5 Üst (en az 4 gol)",KG:"iki yarıda da karşılıklı gol",P12:"ilk yarı ev, maç sonu deplasman (1/2)",P21:"ilk yarı deplasman, maç sonu ev (2/1)",U6:"6 ve üzeri gol"};
+function gec(x,k){const b=bul(x),i=GK.indexOf(k)+1,kac=c=>`${c[0]} maçta ${c[i]} kez`;if(!b)return '<div class="h">Takım geçmişi bu lig için yok.</div>';
+ return `<div class="h"><b>Kaç kez ${NE[k]} oldu?</b><br>Aralarında, son 5 sezon: ${b.a[0]?`<b>${kac(b.a)}</b>`:"maç yok"}<br>${e(x.Ev)}, bu sezon: <b>${kac(b.e)}</b><br>${e(x.Dep)}, bu sezon: <b>${kac(b.d)}</b></div>`}
 const oldu=(m,k)=>{const[,,,h,a,i,j]=m;return k=="U35"?h+a>3:k=="U6"?h+a>5:k=="KG"?i>0&&j>0&&h>i&&a>j:k=="P12"?i>j&&h<a:i<j&&h>a};
 function detay(x){const b=bul(x);if(!b)return "";const sr=(ad,c)=>`<tr><td>${ad}</td>${K.map(([k])=>{const v=c[GK.indexOf(k)+1];return `<td class="${v?"y":""}">${c[0]?v+" / "+c[0]:"–"}</td>`}).join("")}</tr>`;
- return `<details><summary>Takımların geçmişi</summary><div class="tb"><table><tr><th></th>${K.map(z=>`<th>${z[1]}</th>`).join("")}</tr><tr><td>Orana göre ihtimal</td>${K.map(([k])=>`<td>%${n((x[k]||0)*100,1)}</td>`).join("")}</tr>${sr("Aralarında, son 5 sezon",b.a)}${sr(e(x.Ev)+", "+e(O.sezon),b.e)}${sr(e(x.Dep)+", "+e(O.sezon),b.d)}</table></div>${b.m.length?`<ol>${b.m.map(m=>{const t=K.filter(([k])=>oldu(m,k)).map(z=>z[1]);return `<li>${m[0].split("-").reverse().join(".")} ${e(m[1])} <b>${m[3]}-${m[4]}</b> ${e(m[2])} <span class="m">(ilk yarı ${m[5]}-${m[6]})${t.length?" · "+t.join(", "):""}</span></li>`}).join("")}</ol>`:yok("Son 5 sezonda aralarında lig maçı yok.")}</details>`}
+ return `<details><summary>Takımların geçmişi</summary><div class="tb"><table><tr><th>Kaç maçta oldu?</th>${K.map(z=>`<th>${z[1]}</th>`).join("")}</tr><tr><td>Orana göre ihtimal</td>${K.map(([k])=>`<td>%${n((x[k]||0)*100,1)}</td>`).join("")}</tr>${sr("Aralarında, son 5 sezon",b.a)}${sr(e(x.Ev)+", "+e(O.sezon),b.e)}${sr(e(x.Dep)+", "+e(O.sezon),b.d)}</table></div>${b.m.length?`<ol>${b.m.map(m=>{const t=K.filter(([k])=>oldu(m,k)).map(z=>z[1]);return `<li>${m[0].split("-").reverse().join(".")} ${e(m[1])} <b>${m[3]}-${m[4]}</b> ${e(m[2])} <span class="m">(ilk yarı ${m[5]}-${m[6]})${t.length?" · "+t.join(", "):""}</span></li>`}).join("")}</ol>`:yok("Son 5 sezonda aralarında lig maçı yok.")}</details>`}
 
 const yok=t=>`<p class="m">${t}</p>`;
 const HED=20,MARJ=1.18;

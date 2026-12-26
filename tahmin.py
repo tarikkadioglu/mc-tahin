@@ -628,15 +628,20 @@ def pencere(gun_iso):
     return bas.isoformat(), (bas + dt.timedelta(days=3)).isoformat(), "Cuma-Cumartesi-Pazar-Pazartesi"
 
 
+def bugun_tr():
+    """Türkiye saatiyle bugünün tarihi."""
+    return (dt.datetime.now(dt.timezone.utc) + _TR_SAAT).date()
+
+
 def arsiv_guncelle(paket, bugun=None):
-    """Maç başına son analizi saklar. Oynanıp fikstürden çıkan maçlar, dönemin listesinde kalsın diye arşivde durur."""
-    bugun = bugun or dt.date.today()
+    """Maç başına son analizi saklar. Günü geçen maçlar listelerden silinir; bugünün maçları gün bitene kadar kalır."""
+    bugun = bugun or bugun_tr()
     try:
         eski = json.loads(ARSIV.read_text(encoding="utf-8")) if ARSIV.exists() else {}
     except Exception:
         eski = {}
     eski.update(paket)
-    sinir = (bugun - dt.timedelta(days=10)).isoformat()
+    sinir = bugun.isoformat()
     eski = {k: v for k, v in eski.items() if v.get("gun", "") >= sinir}
     ARSIV.write_text(json.dumps(eski, ensure_ascii=False), encoding="utf-8")
     return eski
@@ -661,7 +666,7 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=()):
     paket = {}
     for m in maclar:
         g = gun_str(m["Tarih"])
-        if g:
+        if g and g >= bugun_tr().isoformat():   # günü geçen maçlar alınmaz
             paket[f"{g}|{m['Ev']}|{m['Dep']}"] = {"gun": g, "satir": [], "aday": [], "hareket": [], "model": [], "ozel": []}
     for kaynak, alan in ((isaretli, "satir"), (aday, "aday"), (har, "hareket"), (list(model_satirlar), "model"), (ozel, "ozel")):
         for x in kaynak:

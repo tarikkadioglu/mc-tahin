@@ -33,6 +33,9 @@ jobs:
       - name: Veriyi indir ve tahminleri üret
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # isteğe bağlı
+          BZZOIRO_KEY: ${{ secrets.BZZOIRO_KEY }}   # isteğe bağlı
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}   # isteğe bağlı
+          DINO_KEY: ${{ secrets.DINO_KEY }}   # isteğe bağlı
         run: python tahmin.py
       - name: Veriyi depoya kaydet
         run: |

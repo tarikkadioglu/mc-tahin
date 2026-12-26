@@ -427,8 +427,7 @@ KAYNAKLAR = [
     ("Bzzoiro", "BZZOIRO_KEY", "3,5 Üst, KG ve 60'tan fazla lig", "Token", [
         ("ligler", "https://sports.bzzoiro.com/api/v2/leagues/", {}),
         ("maclar", "https://sports.bzzoiro.com/api/v2/events/", {"date_from": "{bugun}", "date_to": "{yarin}"}),
-        ("oranlar", "https://sports.bzzoiro.com/api/v2/odds/", {"date_from": "{bugun}", "date_to": "{yarin}"}),
-        ("ust35", "https://sports.bzzoiro.com/api/v2/odds/", {"market": "over_under_35"})]),
+        ("oranlar", "https://sports.bzzoiro.com/api/v2/odds/", {"market": "over_under_35"})]),
     ("OddsPapi", "ODDSPAPI_KEY", "Özel bahisler (İY/MS ve 6+ gol denenecek)", "apiKey", [
         ("ligler", "https://api.oddspapi.io/v4/tournaments", {"sportId": 10}),
         ("bahisler", "https://api.oddspapi.io/v4/markets", {"sportId": 10}),
@@ -504,6 +503,161 @@ def kaynak_dene():
     return durum
 
 
+BZ = "https://sports.bzzoiro.com/api/v2"
+BZ_CACHE = DATA / "bzzoiro.json"
+BZ_MIN_SITE = 5       # 3,5 Üst ortalaması en az kaç siteden gelsin
+BZ_LIG = [            # Bzzoiro lig adı -> veri dosyasındaki lig kodu (ülke, ad kalıbı, kod)
+    ("england", r"premier league", "E0"), ("england", r"championship", "E1"), ("england", r"league one", "E2"),
+    ("england", r"league two", "E3"), ("england", r"national league", "EC"), ("spain", r"la ?liga( ea sports)?", "SP1"),
+    ("spain", r"(la ?liga 2|la ?liga hypermotion|segunda.*)", "SP2"), ("germany", r"bundesliga", "D1"),
+    ("germany", r"2\. ?bundesliga", "D2"), ("italy", r"serie a", "I1"), ("italy", r"serie b", "I2"),
+    ("france", r"ligue 1", "F1"), ("france", r"ligue 2", "F2"), ("netherlands", r"eredivisie", "N1"),
+    ("belgium", r"pro league", "B1"), ("portugal", r"(liga portugal|primeira liga)( betclic)?", "P1"),
+    ("t[uü]rk.*", r".*s[uü]per lig.*", "T1"), ("greece", r"(greek )?super league( 1)?", "G1"),
+    ("scotland", r"premiership", "SC0"), ("scotland", r"championship", "SC1"), ("scotland", r"league one", "SC2"),
+    ("scotland", r"league two", "SC3")]
+
+
+def _bz_sayfalar(yol, par, anahtar, en_cok=60):
+    out, url = [], f"{BZ}/{yol}/"
+    for _ in range(en_cok):
+        r = requests.get(url, params=par, headers={"Authorization": f"Token {anahtar}"}, timeout=60)
+        if r.status_code == 400 and par and par.get("limit", 0) > 50:    # sayfa boyu sınırı aşılmışsa küçült
+            par = {**par, "limit": 50}
+            continue
+        r.raise_for_status()
+        j = r.json()
+        out += j.get("results", [])
+        url, par = j.get("next"), None
+        if not url or not url.startswith(BZ):
+            break
+        time.sleep(0.2)
+    return out
+
+
+def bzzoiro_veri(takimlar):
+    """Önümüzdeki 7 günün maçları için, sitelerin ortalama 3,5 Üst / Alt oranı. Ulaşılamazsa son kayıt kullanılır."""
+    anahtar = os.environ.get("BZZOIRO_KEY", "").strip()
+    if not anahtar:
+        return []
+    try:
+        ligler = {}
+        for x in _bz_sayfalar("leagues", {"limit": 200}, anahtar):
+            ulke, ad = str(x.get("country") or "").lower(), str(x.get("name") or "")
+            kod = next((k for u, a, k in BZ_LIG if re.fullmatch(u, ulke) and re.fullmatch(a, ad.lower())), None)
+            ligler[x["id"]] = kod or f"{x.get('country') or ''} {ad}".strip()
+        b = bugun_tr()
+        mac = {x["id"]: x for x in _bz_sayfalar("events", {"date_from": b.isoformat(), "limit": 200,
+                                                         "date_to": (b + dt.timedelta(days=7)).isoformat()}, anahtar)
+               if x.get("status") == "notstarted"}
+        oran = {}
+        for x in _bz_sayfalar("odds", {"market": "over_under_35", "limit": 200}, anahtar):
+            if x.get("event_id") in mac and x.get("line") == 3.5 and (x.get("bookmaker_count") or 0) >= BZ_MIN_SITE:
+                oran.setdefault(x["event_id"], {})[x["outcome"]] = (float(x["decimal_odds"]), x["bookmaker_count"])
+        out = []
+        for i, o in oran.items():
+            if not {"over", "under"} <= set(o) or min(o["over"][0], o["under"][0]) <= 1:
+                continue
+            m, u, a = mac[i], o["over"][0], o["under"][0]
+            t = dt.datetime.fromisoformat(m["event_date"]).astimezone(dt.timezone.utc)
+            out.append({"Gun": (t + _TR_SAAT).date().isoformat(), "Bas": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "Lig": ligler.get(m["league_id"], ""), "EvO": m["home_team"], "DepO": m["away_team"],
+                        "O35": round(u, 2), "U35": round(1 / u / (1 / u + 1 / a) * 100, 2), "Site": o["over"][1]})
+        BZ_CACHE.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+        print(f"Bzzoiro: {len(mac)} maç, {len(out)} maçta gerçek 3,5 Üst oranı")
+    except Exception as e:
+        print(f"Bzzoiro okunamadı ({type(e).__name__}), son kayıt kullanılacak")
+        try:
+            out = json.loads(BZ_CACHE.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+    for x in out:
+        t = takimlar.get(x["Lig"], set())
+        x["Ev"], x["Dep"] = takim_esle(x["EvO"], t, 0.7, False), takim_esle(x["DepO"], t, 0.7, False)
+        if x["Ev"] == x["Dep"]:
+            x["Ev"], x["Dep"] = x["EvO"], x["DepO"]
+    return out
+
+
+DINO_CACHE = DATA / "dino.json"
+DINO_TTL_SAAT = 20    # günde bir çekilir; ücretsiz hak ayda 2.500 kredi, her maç 1 kredi
+DINO_GUN = 3          # kaç gün sonrasına kadar
+DINO_LIG = {"T1": "turkey_super_league", "TFF1": "turkey_1_lig", "B1": "belgium_first_div", "P1": "portugal_primeira_liga",
+            "N1": "netherlands_eredivisie", "SC0": "spl", "E1": "efl_champ", "I2": "italy_serie_b",
+            "SP2": "spain_segunda_division", "D2": "germany_bundesliga2", "F2": "france_ligue_two",
+            "G1": "greece_super_league"}
+
+
+def dino_veri(takimlar):
+    """Süper Lig ve ek ligler için tek tek sitelerin MS ve 2,5 Alt/Üst oranları (The Odds API biçiminde)."""
+    anahtar = os.environ.get("DINO_KEY", "").strip()
+    if not anahtar:
+        return []
+    simdi = dt.datetime.now(dt.timezone.utc)
+    try:
+        eski = json.loads(DINO_CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        eski = {"zaman": "2000-01-01T00:00:00+00:00", "mac": []}
+    if (simdi - dt.datetime.fromisoformat(eski["zaman"])).total_seconds() / 3600 >= DINO_TTL_SAAT:
+        out, iyi = [], 0
+        for lig, ad in DINO_LIG.items():
+            try:
+                r = requests.get("https://api.dino.markets/v2/odds", headers={"Authorization": f"Bearer {anahtar}"}, timeout=60,
+                                 params={"league": ad, "markets": "moneyline_3way,total", "limit": 25,
+                                         "start_before": (simdi + dt.timedelta(days=DINO_GUN)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+                r.raise_for_status()
+                iyi += 1
+                for e in r.json().get("events", []):
+                    if e.get("live") or e.get("status") != "scheduled":
+                        continue
+                    kit, gorulen = {}, set()
+                    for b in e.get("books", []):
+                        o = {}
+                        for mk in b.get("markets", []):
+                            if mk.get("period") != "game" or mk.get("paused"):
+                                continue
+                            f = {x["side"]: float(x["price"]) for x in mk.get("outcomes", []) if x.get("price") and x.get("side")}
+                            if mk["key"] == "moneyline_3way" and {"home", "draw", "away"} <= set(f):
+                                o.update({"MS 1": f["home"], "MS X": f["draw"], "MS 2": f["away"]})
+                            elif mk["key"] == "total" and mk.get("line") == "2.5" and {"over", "under"} <= set(f):
+                                o.update({"Üst 2.5": f["over"], "Alt 2.5": f["under"]})
+                        iz = (o.get("MS 1"), o.get("MS X"), o.get("MS 2"))
+                        if None in iz or iz in gorulen:     # aynı oranı kopyalayan kardeş siteler bir kez sayılır
+                            continue
+                        gorulen.add(iz)
+                        kit[b.get("name") or b["key"]] = o
+                    if kit:
+                        t = dt.datetime.fromisoformat(e["start_time"].replace("Z", "+00:00"))
+                        out.append({"Gun": (t + _TR_SAAT).date().isoformat(), "Tarih": (t + _TR_SAAT).date().isoformat(), "Lig": lig,
+                                    "Ev": e["home"]["name"], "Dep": e["away"]["name"], "kitap": kit,
+                                    "piyasa": {"Max": {}, "Avg": {}}, "Bas": t.strftime("%Y-%m-%dT%H:%M:%SZ")})
+            except Exception as h:
+                print(f"dino.markets hatası ({lig}): {type(h).__name__} {getattr(getattr(h, 'response', None), 'status_code', '')}")
+            time.sleep(0.7)
+        print(f"dino.markets: {len(out)} maç, {iyi}/{len(DINO_LIG)} lig")
+        if iyi:
+            eski = {"zaman": simdi.isoformat(), "mac": out}
+            DINO_CACHE.write_text(json.dumps(eski, ensure_ascii=False), encoding="utf-8")
+    for x in eski["mac"]:
+        t = takimlar.get(x["Lig"], set())
+        x["Ev"], x["Dep"] = takim_esle(x["Ev"], t, 0.65, False), takim_esle(x["Dep"], t, 0.65, False)
+    return [x for x in eski["mac"] if x["Ev"] != x["Dep"]]
+
+
+def u35_gercek(ozel, bz):
+    """Modelin 3,5 Üst tahmininin yerine, varsa sitelerin gerçek oranını koyar; listede olmayan maçları ekler."""
+    var = {}
+    for x in ozel:
+        var.setdefault((x["Ev"], x["Dep"]), []).append(x)
+    for y in bz:
+        x = next((x for x in var.get((y["Ev"], y["Dep"]), []) if gun_fark(x["Gun"], y["Gun"]) <= 1), None)
+        if x is None:
+            ozel.append({k: y[k] for k in ("Gun", "Lig", "Ev", "Dep", "Bas", "U35", "O35", "Site")})
+        else:
+            x.update({"U35": y["U35"], "O35": y["O35"], "Site": y["Site"], "Bas": x.get("Bas") or y["Bas"]})
+    return ozel
+
+
 def gun_fark(a, b):
     try:
         return abs((pd.Timestamp(a) - pd.Timestamp(b)).days)
@@ -568,13 +722,12 @@ def karsilastir(m):
 
 
 TERS_PUAN = 0.01     # bir sitede ev, başka sitede deplasman en az 1 puan öndeyse "ters favori"
-AYRI_ORAN = 0.20     # aynı seçimin en yüksek oranı en düşüğünden %20 ve daha fazla yüksekse listele
 
 
 def ters_oranlar(maclar):
-    """Sitelerin aynı maç için birbirine zıt veya çok farklı oran verdiği, henüz başlamamış maçlar.
+    """Sitelerin farklı takımı favori gösterdiği, henüz başlamamış maçlar.
     Her sitenin kendi bahis payı ayıklanarak karşılaştırılır."""
-    ters, ayri, sec = [], [], list(SEC_1X2)
+    ters, sec = [], list(SEC_1X2)
     for m in maclar:
         g = gun_str(m["Tarih"])
         if not g or g < bugun_tr().isoformat() or basladi(m.get("Bas")):
@@ -594,18 +747,7 @@ def ters_oranlar(maclar):
             a, b = max(ev, key=f.get), min(dep, key=f.get)
             ters.append({**ort_, "EvN": len(ev), "DepN": len(dep), "A": a, "B": b, "Fark": round((f[a] - f[b]) * 100, 1),
                          "AO": [m["kitap"][a][x] for x in sec], "BO": [m["kitap"][b][x] for x in sec]})
-        # aynı seçimin sitelerde yazan en düşük ve en yüksek oranı (çok yüksek sürpriz oranlar hep dağınıktır, alınmaz)
-        en = None
-        for x in sec:
-            o = {k: m["kitap"][k][x] for k in p}
-            a, b = min(o, key=o.get), max(o, key=o.get)
-            if o[a] <= 4 and (en is None or o[b] / o[a] > en[3]):
-                en = (x, a, b, o[b] / o[a])
-        if en and en[3] - 1 >= AYRI_ORAN:
-            ayri.append({**ort_, "Secenek": en[0], "Dus": en[1], "DusO": m["kitap"][en[1]][en[0]], "Yuk": en[2],
-                         "YukO": m["kitap"][en[2]][en[0]], "Fark": round((en[3] - 1) * 100, 0)})
-    sirala = lambda l: sorted(l, key=lambda x: x["Fark"], reverse=True)[:40]
-    return {"ters": sirala(ters), "ayri": sirala(ayri)}
+    return {"ters": sorted(ters, key=lambda x: x["Fark"], reverse=True)[:40]}
 
 
 def favori_degisen(bugun=None):
@@ -881,6 +1023,11 @@ def tahmini_oran(p, kod):
     return round(max(1.05, 100 / p / MARJ[kod]), 2)
 
 
+def oran35(x):
+    """Sitelerin gerçek ortalama oranı; yoksa tahmin."""
+    return x.get("O35") or tahmini_oran(x["U35"], "U35")
+
+
 def kupon35(liste, alt, ust, adet=None):
     """Toplam tahmini oranı alt-ust arasında kalan, en zayıf maçı en güçlü olan 3,5 Üst kuponu."""
     a, en, sec = [x for x in liste if x["U35"] >= 20][:12], None, []
@@ -888,7 +1035,7 @@ def kupon35(liste, alt, ust, adet=None):
         for v in itertools.combinations(a, n):
             o = p = 1.0
             for x in v:
-                o *= tahmini_oran(x["U35"], "U35")
+                o *= oran35(x)
                 p *= x["U35"] / 100
             puan = (min(x["U35"] for x in v), p)
             if alt <= o <= ust and (en is None or puan > en):
@@ -896,7 +1043,7 @@ def kupon35(liste, alt, ust, adet=None):
     if not sec:
         sec = a[:adet or 8] if len(a) >= (adet or 1) else []
     return [{"Gun": x["Gun"], "Lig": x["Lig"], "Ev": x["Ev"], "Dep": x["Dep"], "Bas": x["Bas"], "Pazar": "U35",
-             "P": x["U35"], "Oran": tahmini_oran(x["U35"], "U35")} for x in sec]
+             "P": x["U35"], "Oran": oran35(x), "Site": x.get("Site") or 0} for x in sec]
 
 
 def karne_guncelle(kuponlar, tum, bugun=None):
@@ -942,8 +1089,8 @@ def u35_listesi(ozel, uyari=()):
     for x in ozel:
         if x["Gun"] >= bugun_tr().isoformat() and f"{x['Gun']}|{x['Ev']}|{x['Dep']}" not in uyari \
                 and not basladi(x.get("Bas")):
-            out.setdefault(pencere(x["Gun"])[0], []).append({k: x.get(k, "") for k in ("Gun", "Lig", "Ev", "Dep", "U35", "Bas")})
-    return {b: sorted(l, key=lambda x: x["U35"], reverse=True)[:20] for b, l in out.items()}
+            out.setdefault(pencere(x["Gun"])[0], []).append({k: x.get(k, "") for k in ("Gun", "Lig", "Ev", "Dep", "U35", "Bas", "O35", "Site")})
+    return {b: sorted(l, key=lambda x: x["U35"], reverse=True)[:30] for b, l in out.items()}
 
 
 ESAD = {"paris saint germain": "Paris SG", "inter milan": "Inter", "ac milan": "Milan", "as roma": "Roma",
@@ -955,24 +1102,29 @@ ESAD = {"paris saint germain": "Paris SG", "inter milan": "Inter", "ac milan": "
         "eintracht frankfurt": "Ein Frankfurt", "fsv mainz 05": "Mainz", "1. fc koln": "FC Koln",
         "1. fc cologne": "FC Koln", "istanbul basaksehir": "Buyuksehyr", "basaksehir": "Buyuksehyr",
         "goztepe": "Goztep", "as saint etienne": "St Etienne", "hellas verona": "Verona", "ca osasuna": "Osasuna",
-        "deportivo la coruna": "La Coruna", "real racing club de santander": "Santander", "hamburger sv": "Hamburg"}
+        "deportivo la coruna": "La Coruna", "real racing club de santander": "Santander", "hamburger sv": "Hamburg", "sporting cp": "Sp Lisbon", "sporting": "Sp Lisbon", "sc braga": "Sp Braga",
+        "sporting braga": "Sp Braga", "vitoria sc": "Guimaraes", "vitoria guimaraes": "Guimaraes",
+        "psv": "PSV Eindhoven", "union saint-gilloise": "St. Gilloise", "royale union saint-gilloise": "St. Gilloise",
+        "sint-truidense": "St Truiden", "standard liege": "Standard", "olympiacos": "Olympiakos",
+        "olympiacos fc": "Olympiakos", "queens park rangers": "QPR", "sheffield wednesday": "Sheffield Weds",
+        "west bromwich albion": "West Brom", "wolverhampton": "Wolves", "psg": "Paris SG"}
 AD_DEGISEN = {}   # The Odds API adı -> veri dosyasındaki ad (Manchester City -> Man City)
 
 
-def takim_esle(ad, takimlar):
+def takim_esle(ad, takimlar, esik=0.6, kaydet=True):
     """The Odds API'deki takım adını veri dosyalarındaki ada çevirir; bulamazsa aynen bırakır."""
     if ad in takimlar:
         return ad
     a = "".join(c for c in unicodedata.normalize("NFKD", ad.replace("ı", "i")) if not unicodedata.combining(c)).lower()
     yeni = ESAD.get(a)
     if yeni not in takimlar:
-        yeni, en = None, 0.6
+        yeni, en = None, esik
         for t in sorted(takimlar):
             x, y = norm(a), norm(t)
             v = 0.9 + len(y) / 1000 if len(y) > 3 and y in x else difflib.SequenceMatcher(None, x, y).ratio()
             if v > en:
                 yeni, en = t, v
-    if yeni:
+    if yeni and kaydet:
         AD_DEGISEN[ad] = yeni
     return yeni or ad
 
@@ -1015,6 +1167,10 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=(), diger=(), gecmis_
         takimlar = {l: set(g["HomeTeam"]) for l, g in gecmis_tum.groupby("Lig")}
         for e in api:
             e["Ev"], e["Dep"] = (takim_esle(e[x], takimlar.get(e["Lig"], set())) for x in ("Ev", "Dep"))
+    if gecmis_tum is not None:
+        dino = dino_veri(takimlar)
+        api = api + [x for x in dino if x["Lig"] in LIGLER]
+        diger = birlestir(list(diger), [x for x in dino if x["Lig"] not in LIGLER])
     maclar = birlestir(fd_list, api)
     tum, uzun, kitaplar = [], [], set()
     for m in maclar:
@@ -1029,7 +1185,8 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=(), diger=(), gecmis_
     aday, ozel = adaylar(maclar, ort, guc, gecmis)
     har = hareket(tum + [x for m in diger for x in karsilastir(m)])
     uyari = olagandisi()
-    u35 = u35_listesi(ozel + adaylar(diger, ort, guc, gecmis)[1], uyari)   # diğer ligler yalnızca bu kupona girer
+    bz = [] if gecmis_tum is None else bzzoiro_veri(takimlar)
+    u35 = u35_listesi(u35_gercek(ozel + adaylar(diger, ort, guc, gecmis)[1], bz), uyari)   # diğer ligler yalnızca bu kupona girer
 
     # "Tüm maçlar" listesi: oranı olan maçta orana göre ayarlanmış ihtimal, yoksa yalnızca geçmişe dayalı ihtimal
     kod = {ad: k for k, ad in PAZAR_AD.items()}
@@ -1300,7 +1457,7 @@ ol{padding-left:24px;margin:6px 0}li{padding:4px 0}a{color:inherit}
 const D=__VERI__,TANI=__TANI__,O=__ORAN__;
 const K=[["U35","3,5 Üst"],["KG","İki yarıda KG"],["P12","İY 1 / MS 2"],["P21","İY 2 / MS 1"],["U6","6+ gol"]];
 const PAZ=[["İki yarıda da KG","İki yarıda da karşılıklı gol"],["İY Ev / MS Deplasman","İlk yarı ev, maç sonu deplasman"],["İY Deplasman / MS Ev","İlk yarı deplasman, maç sonu ev"],["Toplam 6+ gol","6 ve üzeri gol"]];
-const LIG={T1:"Süper Lig",E0:"Premier Lig",D1:"Bundesliga",SP1:"La Liga",I1:"Serie A",F1:"Ligue 1",E1:"Championship",E2:"League One",E3:"League Two",EC:"National League",SC0:"İskoçya Premiership",SC1:"İskoçya Championship",SC2:"İskoçya League One",SC3:"İskoçya League Two",D2:"Bundesliga 2",SP2:"La Liga 2",I2:"Serie B",F2:"Ligue 2",N1:"Hollanda Eredivisie",B1:"Belçika Pro Lig",P1:"Portekiz Premier Lig",G1:"Yunanistan Süper Lig"};
+const LIG={T1:"Süper Lig",TFF1:"TFF 1. Lig",E0:"Premier Lig",D1:"Bundesliga",SP1:"La Liga",I1:"Serie A",F1:"Ligue 1",E1:"Championship",E2:"League One",E3:"League Two",EC:"National League",SC0:"İskoçya Premiership",SC1:"İskoçya Championship",SC2:"İskoçya League One",SC3:"İskoçya League Two",D2:"Bundesliga 2",SP2:"La Liga 2",I2:"Serie B",F2:"Ligue 2",N1:"Hollanda Eredivisie",B1:"Belçika Pro Lig",P1:"Portekiz Premier Lig",G1:"Yunanistan Süper Lig"};
 const $=x=>document.getElementById(x),e=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const n=(x,k)=>Number(x).toLocaleString("tr-TR",{minimumFractionDigits:k,maximumFractionDigits:k});
@@ -1322,23 +1479,22 @@ function detay(x){const b=bul(x);if(!b)return "";const sr=(ad,c)=>`<tr><td>${ad}
  return `<details><summary>Takımların geçmişi</summary><div class="tb"><table><tr><th>Kaç maçta oldu?</th>${K.map(z=>`<th>${z[1]}</th>`).join("")}</tr><tr><td>Orana göre ihtimal</td>${K.map(([k])=>`<td>%${n((x[k]||0)*100,1)}</td>`).join("")}</tr>${sr("Aralarında, son 5 sezon",b.a)}${sr(e(x.Ev)+", "+e(O.sezon),b.e)}${sr(e(x.Dep)+", "+e(O.sezon),b.d)}</table></div>${b.m.length?`<ol>${b.m.map(m=>{const t=K.filter(([k])=>oldu(m,k)).map(z=>z[1]);return `<li>${m[0].split("-").reverse().join(".")} ${e(m[1])} <b>${m[3]}-${m[4]}</b> ${e(m[2])} <span class="m">(ilk yarı ${m[5]}-${m[6]})${t.length?" · "+t.join(", "):""}</span></li>`}).join("")}</ol>`:yok("Son 5 sezonda aralarında lig maçı yok.")}</details>`}
 
 const yok=t=>`<p class="m">${t}</p>`;
-const tor=x=>Math.max(1.05,100/x.U35/1.18),saat=x=>x.Bas?" · "+new Date(x.Bas).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
-const ust1=(x,p,o)=>sat(x,`%${n(p,0)}<br><span class="m">tahmini oran ${n(o,2)}</span><br><span class="s2">en az ${n(100/p,2)} ise oyna</span>`,"U35");
+const tor=x=>x.O35||Math.max(1.05,100/x.U35/1.18),saat=x=>x.Bas?" · "+new Date(x.Bas).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
+const ust1=(x,p,o)=>sat(x,`%${n(p,0)}<br><span class="m">${x.Site?x.Site+" site ortalaması":"tahmini oran"} ${n(o,2)}</span><br><span class="s2">en az ${n(100/p,2)} ise oyna</span>`,"U35");
 function kpn(ad,ac,l){if(!l||!l.length)return `<h2>${ad}</h2>`+yok("Bu dönem için uygun maç yok.");
  if(l.some(x=>x.Bas?new Date(x.Bas)<=new Date():x.Gun<bugun))return `<h2>${ad}</h2>`+yok("Bu kuponun maçları başladı. Yeni kupon bir sonraki güncellemede gelir; sonucu Karne sekmesinde görünür.");
  const o=l.reduce((k,x)=>k*x.Oran,1),p=l.reduce((k,x)=>k*x.P/100,1);
  return `<h2>${ad}</h2><p>${ac}</p>`+l.map(x=>ust1(x,x.P,x.Oran)).join("")+`<p style="margin-top:12px">Toplam oran <b>≈${n(o,1)}</b>. Tutma ihtimali <b>%${n(p*100,1)}</b>, yani yaklaşık <b>${n(Math.max(1,Math.round(1/p)),0)} denemede 1</b>.</p>`}
 function ust(c){const w=(O.k35||{})[c.bas]||{},l=taze((O.u35||{})[c.bas]).filter(x=>x.U35>=20),v=[...(w.k2||[]),...(w.k20||[])],y=l.filter(x=>!v.some(z=>z.Ev==x.Ev&&z.Dep==x.Dep)).slice(0,5);
- return `<p class="m">“En az … ise oyna”: iddaa bundan düşük veriyorsa o seçim, hesaba göre uzun vadede kaybettirir. iddaa oranları çoğu zaman bu sınırın altında kalır. Garanti kupon yoktur.</p>`
+ return `<p class="m">“En az … ise oyna”: iddaa bundan düşük veriyorsa o seçim, hesaba göre uzun vadede kaybettirir. iddaa oranları çoğu zaman bu sınırın altında kalır. “Site ortalaması” yabancı kitapçıların gerçek 3,5 Üst oranıdır. Garanti kupon yoktur.</p>`
  +kpn("2 maçlık kupon","Toplam oranı 4–5 civarında, daha sık tutması beklenen kupon.",w.k2)+kpn("20 oranlı kupon","En az 4 gol beklenen güçlü maçlardan, toplam oranı 20 civarında.",w.k20)+(y.length?"<h2>Yedek maçlar</h2>"+y.map(x=>ust1(x,x.U35,tor(x))).join(""):"")}
 function kar(){const K0=O.karne||[],T=O.karne_tur||{},orn=v=>v.ayak.reduce((k,x)=>x.s=="v"?k:k*x.Oran,1),D={w:"Tuttu",l:"Yattı",v:"İptal","":"Bekliyor"};
  const oz=Object.keys(T).map(t=>{const l=K0.filter(v=>v.tur==t),b=l.filter(v=>v.durum=="w"||v.durum=="l"),w=b.filter(v=>v.durum=="w"),f=w.reduce((k,v)=>k+100*orn(v),0)-100*b.length;return `<tr><td>${T[t]}</td><td>${b.length}</td><td>${w.length}</td><td>${l.filter(v=>!v.durum).length}</td><td class="${f>0?"y":""}">${b.length?(f>0?"+":"")+n(f,0)+" TL":"–"}</td></tr>`}).join("");
- return `<p>Her kupon ilk maçının günü, maçlar başlamadan kaydedilir ve sonradan değiştirilmez. Kâr ve zarar, her kupona 100 TL yatırılmış gibi tahmini oranlarla hesaplanır.</p><div class="tb"><table><tr><th>Kupon</th><th>Sonuçlanan</th><th>Tutan</th><th>Bekleyen</th><th>Kâr / zarar</th></tr>${oz}</table></div>`+(K0.length?K0.slice(0,60).map(v=>`<h2>${uzun(v.gun)}</h2><p><b>${T[v.tur]||v.tur}</b> · oran ≈${n(orn(v),1)} · <span class="${v.durum=="w"?"u":"m"}">${D[v.durum]}</span></p><ol>${v.ayak.map(x=>`<li>${e(x.Ev)} – ${e(x.Dep)} <span class="m">${(K.find(z=>z[0]==x.Pazar)||[0,""])[1]}${x.skor?", "+x.skor:""} · ${D[x.s]}</span></li>`).join("")}</ol>`).join(""):yok("Henüz kayıtlı kupon yok."))+'<p class="m">Sonuçlar kaynağa genelde pazar ve çarşamba geceleri eklenir, bu yüzden karne birkaç gün geriden gelebilir.</p>'}
-function ter(){const T=O.ters||{},b=l=>(l||[]).filter(x=>x.Bas?new Date(x.Bas)>new Date():x.Gun>=bugun),o3=o=>o.map(z=>n(z,2)).join(" / "),t=b(T.ters),a=b(T.ayri),d=b(T.degisen);
- return `<p>Sitelerin aynı maç için birbirine zıt veya çok farklı oran verdiği maçlar, farkı en büyük olandan başlayarak. Dönem seçimi bu sekmeyi değiştirmez.</p><h2>Favorisi siteye göre değişen maçlar</h2>`
+ return `<p>Her kupon ilk maçının günü, maçlar başlamadan kaydedilir ve sonradan değiştirilmez. Kâr ve zarar, her kupona 100 TL yatırılmış gibi, yabancı sitelerin ortalama oranıyla (yoksa tahminle) hesaplanır; iddaa oranı genelde daha düşüktür.</p><div class="tb"><table><tr><th>Kupon</th><th>Sonuçlanan</th><th>Tutan</th><th>Bekleyen</th><th>Kâr / zarar</th></tr>${oz}</table></div>`+(K0.length?K0.slice(0,60).map(v=>`<h2>${uzun(v.gun)}</h2><p><b>${T[v.tur]||v.tur}</b> · oran ≈${n(orn(v),1)} · <span class="${v.durum=="w"?"u":"m"}">${D[v.durum]}</span></p><ol>${v.ayak.map(x=>`<li>${e(x.Ev)} – ${e(x.Dep)} <span class="m">${(K.find(z=>z[0]==x.Pazar)||[0,""])[1]}${x.skor?", "+x.skor:""} · ${D[x.s]}</span></li>`).join("")}</ol>`).join(""):yok("Henüz kayıtlı kupon yok."))+'<p class="m">Sonuçlar kaynağa genelde pazar ve çarşamba geceleri eklenir, bu yüzden karne birkaç gün geriden gelebilir.</p>'}
+function ter(){const T=O.ters||{},b=l=>(l||[]).filter(x=>x.Bas?new Date(x.Bas)>new Date():x.Gun>=bugun),o3=o=>o.map(z=>n(z,2)).join(" / "),t=b(T.ters),d=b(T.degisen);
+ return `<p>Sitelerin farklı takımı favori gösterdiği maçlar, farkı en büyük olandan başlayarak. Dönem seçimi bu sekmeyi değiştirmez.</p><h2>Favorisi siteye göre değişen maçlar</h2>`
  +(t.map(x=>`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b><br>${alt(x)}</div><div class="v">${n(x.Fark,1)} puan fark</div><div class="h"><b>${x.EvN} site ${e(x.Ev)}</b>, <b>${x.DepN} site ${e(x.Dep)}</b> favori diyor.<br>${e(x.A)}: ${o3(x.AO)}<br>${e(x.B)}: ${o3(x.BO)}</div></div>`).join("")||yok("Şu an siteler hiçbir maçta zıt favori göstermiyor."))
  +"<h2>Zamanla favorisi değişen maçlar</h2>"+(d.map(x=>sat(x,`${n(x.Ilk[0],2)} / ${n(x.Ilk[1],2)} → ${n(x.Son[0],2)} / ${n(x.Son[1],2)}<br><span class="m">MS 1 / MS 2, ilk kayıt ${kisa(x.IlkGun)}</span>`)).join("")||yok("Favorisi değişen maç yok."))
- +"<h2>Siteler arasında en büyük oran farkı</h2><p class='m'>Aynı seçime bir sitenin verdiği en düşük, ötekinin verdiği en yüksek oran.</p>"+(a.map(x=>sat(x,`${e(x.Secenek)}: ${n(x.DusO,2)} ile ${n(x.YukO,2)}<br><span class="m">${e(x.Dus)} ile ${e(x.Yuk)}, %${n(x.Fark,0)} fark</span>`)).join("")||yok("Belirgin fark yok."))
  +'<p class="m">Zıt oran, sitelerin emin olmadığı dengeli bir maç, geç güncellenen bir oran veya bir haber demektir; kolay kazanç göstergesi değildir. Oranlar yabancı sitelerindir, iddaa oranı değildir.</p>'}
 function kay(){const D={yok:"Anahtar eklenmedi",calisiyor:"Bağlı",hata:"Çalışmadı"},H={401:"anahtar yanlış",403:"yetki yok",404:"adres değişmiş",429:"sorgu hakkı doldu",0:"siteye ulaşılamadı"};
  return `<p>Oranların alındığı ve alınabileceği siteler. “Bağlı”, anahtarın çalıştığını gösterir. Yeni kaynak eklemek için anahtarı GitHub'da, aşağıdaki adla gizli anahtar olarak kaydet.</p>`+(O.kaynak||[]).map(k=>`<div class="r"><div><b>${e(k.ad)}</b><br><span class="m">${e(k.ne)}</span><br><span class="m">Anahtar adı: <code>${e(k.gizli)}</code></span></div><div class="v">${k.durum=="calisiyor"?'<span class="u">Bağlı</span>':D[k.durum]}${k.durum=="hata"?`<br><span class="m">${H[k.kod]||"kod "+k.kod}</span>`:""}</div></div>`).join("")+'<p class="m">Bunlar yabancı kitapçı oranlarıdır, iddaa oranı değildir. Anahtarını bu sayfaya veya koda yazma.</p>'}

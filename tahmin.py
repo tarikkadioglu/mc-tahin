@@ -50,6 +50,8 @@ def indir(url, hedef):
         r.raise_for_status()
         if len(r.content) < 200:
             raise ValueError("boş dosya")
+        if b"HomeTeam" not in r.content.split(b"\n", 1)[0]:
+            raise ValueError("CSV değil, hata sayfası olabilir")
         hedef.write_bytes(r.content)
         print(f"indirildi: {hedef.name}")
         return True
@@ -73,6 +75,9 @@ def gecmis_yukle():
             indir(BASE.format(sezon=s, lig=lig), yol)
             if yol.exists():
                 d = csv_oku(yol)
+                if "HomeTeam" not in d or "FTHG" not in d:
+                    print(f"bozuk dosya atlandı: {yol.name}")
+                    continue
                 d["Lig"] = lig
                 parcalar.append(d)
     if not parcalar:
@@ -346,8 +351,20 @@ def _futbol_cek(anahtar):
                             "Lig": lig, "Ev": ev_, "Dep": dep_, "kitap": kit, "piyasa": {"Max": {}, "Avg": {}}})
         except Exception as e:
             hata += 1
-            print(f"The Odds API futbol hatası ({lig}): {e}")
+            kod = getattr(getattr(e, "response", None), "status_code", "")
+            print(f"The Odds API futbol hatası ({lig}): {type(e).__name__} {kod}")   # e yazılmaz, adresinde anahtar var
     return out, hata, kalan
+
+
+def _kredi_sor(anahtar):
+    """Kalan krediyi, kredi harcamayan /sports adresinden öğrenir. Öğrenilemezse None."""
+    try:
+        r = requests.get(f"{API}/sports/", params={"apiKey": anahtar}, timeout=30)
+        r.raise_for_status()
+        return _kalan(r, None)
+    except Exception as e:
+        print(f"The Odds API kredi sorgusu başarısız: {type(e).__name__}")   # adres yazılmaz, içinde anahtar var
+        return None
 
 
 def api_veri():
@@ -366,7 +383,10 @@ def api_veri():
         if yas < API_TTL_SAAT:
             return eski["futbol"], f"açık (önbellekten, {yas:.0f} saat önceki veri)"
         if eski.get("kalan") is not None and eski["kalan"] < API_MIN_KREDI:
-            return eski["futbol"], f"kredi azaldığı için önbellekten (kalan {eski['kalan']})"
+            simdi = _kredi_sor(anahtar)   # kredi ay başında yenilenmiş olabilir
+            if simdi is None or simdi < API_MIN_KREDI:
+                k = eski["kalan"] if simdi is None else simdi
+                return eski["futbol"], f"kredi azaldığı için önbellekten (kalan {k})"
     fut, hata, kalan = _futbol_cek(anahtar)
     if not fut and eski:
         return eski["futbol"], "çekilemedi, önbellekten"

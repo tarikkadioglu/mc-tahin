@@ -1202,6 +1202,29 @@ def tavsiye(maclar, uyari=()):
     return {b: sorted(l.values(), key=lambda x: x["P"], reverse=True)[:10] for b, l in out.items()}
 
 
+def adil_liste(maclar, hepsi):
+    """iddaa bülteniyle karşılaştırmak için, önümüzdeki 8 günün maçlarında sitelerin payı düşülmüş ihtimaller (yüzde)."""
+    bas, son, out = bugun_tr().isoformat(), (bugun_tr() + dt.timedelta(days=8)).isoformat(), {}
+    for m in maclar:
+        g = gun_str(m["Tarih"])
+        if not g or not bas <= g <= son or basladi(m.get("Bas")):
+            continue
+        a = {}
+        for grup, ad in (("MS", {"MS 1": "MS1", "MS X": "MSX", "MS 2": "MS2"}), ("OU", {"Üst 2.5": "U25", "Alt 2.5": "A25"})):
+            tam = {k: o for k, o in m["kitap"].items() if all(x in o for x in GRUP[grup])}
+            if len(tam) >= MIN_KITAP:
+                a.update({ad[k]: round(v * 100, 1) for k, v in ref_hesapla(tam, GRUP[grup])[0].items()})
+        if a:
+            out[(g, m["Ev"], m["Dep"])] = {"Gun": g, "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"], "Bas": m.get("Bas", ""), "a": a}
+    for x in hepsi:
+        if x.get("O35") and bas <= x["Gun"] <= son and not basladi(x.get("Bas")):
+            y = out.setdefault((x["Gun"], x["Ev"], x["Dep"]),
+                               {**{k: x.get(k, "") for k in ("Gun", "Lig", "Ev", "Dep", "Bas")}, "a": {}})
+            y["Bas"] = y["Bas"] or x.get("Bas", "")
+            y["a"].update({"U35": round(x["U35"], 1), "A35": round(100 - x["U35"], 1)})
+    return list(out.values())
+
+
 def tavsiye_deneme(tum):
     """Aynı kuralın son iki sezondaki sonucu: tek tek seçimler, dönemin en güçlü 3'lü kuponu ve uzun oranlar."""
     kol = ["AvgH", "AvgD", "AvgA", "Avg>2.5", "Avg<2.5"]
@@ -1423,7 +1446,7 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=(), diger=(), gecmis_
     karne = karne_guncelle(kuponlar, gecmis_tum)
     dogruluk = {} if gecmis_tum is None else dogruluk_guncelle(hepsi, model_satirlar, gecmis_tum)
     bilgi = {} if gecmis_tum is None else gecmis_bilgi(sorted(anahtar), gecmis_tum)
-    return {"model": model, "u35": u35, "k35": k35, "karne": karne, "karne_tur": KARNE_TUR, "gunluk": gunluk, "tav": tav, "tav_test": {} if gecmis_tum is None else tavsiye_deneme(gecmis_tum), "dogruluk": dogruluk, "kaynak": kaynak_dene(),
+    return {"model": model, "u35": u35, "k35": k35, "karne": karne, "karne_tur": KARNE_TUR, "gunluk": gunluk, "adil": adil_liste(maclar + list(diger), hepsi), "tav": tav, "tav_test": {} if gecmis_tum is None else tavsiye_deneme(gecmis_tum), "dogruluk": dogruluk, "kaynak": kaynak_dene(),
             "ters": {**ters_oranlar(maclar + list(diger)), "degisen": favori_degisen()}, "uyari": uyari, "bilgi": bilgi, "sezon": "20{}/{}".format(sezon_kodlari()[0][:2], sezon_kodlari()[0][2:]),
             "pencere": liste, "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
@@ -1608,7 +1631,7 @@ h1{font-size:28px;line-height:1.15;margin:0 0 4px}h2{font-size:21px;margin:26px 
 .r{border-bottom:1px solid var(--bd);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}.r b{font-size:17px}.v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .p{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.p span{border:1px solid var(--bd);border-radius:6px;padding:5px 6px;text-align:center;font-size:13px;line-height:1.3;color:var(--mut)}.p i{display:block;font-style:normal;font-weight:600;font-size:16px;color:var(--fg)}.p .g{background:var(--hi);border-color:var(--hi);color:#240811}.p .g i{color:#240811}
 .h{grid-column:1/-1;font-size:14px;color:var(--mut)}.h b{font-size:14px;color:var(--fg)}details{grid-column:1/-1}summary{cursor:pointer;padding:6px 0;font-weight:600;font-size:15px}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 5px;text-align:center;border-bottom:1px solid var(--bd)}th{font-weight:500;font-size:13px;color:var(--mut)}td:first-child,th:first-child{text-align:left}.s2{font-size:13px;color:var(--fg);font-weight:600}.u{display:inline-block;background:var(--hi);color:#240811;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600}.y{background:var(--hi);color:#240811;font-weight:600}
-.io{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}.io input{font:inherit;font-size:16px;width:84px;min-height:40px;padding:6px 8px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--fg)}:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.io{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}.yb{display:inline-block;background:var(--ac);color:#fff;font-weight:600;border-radius:6px;padding:12px 18px;cursor:pointer}.yb input{position:absolute;opacity:0;width:1px;height:1px}.yb:focus-within{outline:2px solid var(--fg);outline-offset:2px}.io input{font:inherit;font-size:16px;width:84px;min-height:40px;padding:6px 8px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--fg)}:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 ol{padding-left:24px;margin:6px 0}li{padding:4px 0}a{color:inherit}
 @media(max-width:480px){.p{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -1626,7 +1649,7 @@ const n=(x,k)=>Number(x).toLocaleString("tr-TR",{minimumFractionDigits:k,maximum
 const gun=t=>{t=String(t||"");const m=t.split("/");return m.length==3?(m[2].length==2?"20"+m[2]:m[2])+"-"+m[1].padStart(2,"0")+"-"+m[0].padStart(2,"0"):t.slice(0,10)};
 const uzun=g=>new Date(g+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"}),kisa=g=>new Date(g+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
 function pen(g){const d=new Date(g+"T12:00:00"),w=(d.getDay()+6)%7,s=w>=1&&w<=3,a=new Date(d);a.setDate(d.getDate()-(s?w-1:(w+3)%7));const b=new Date(a);b.setDate(a.getDate()+(s?2:3));const c=new Date(b);c.setDate(b.getDate()+1);return{bas:iso(a),bit:iso(b),son:iso(c)}}
-const bugun=iso(new Date()),c1=pen(bugun),DN=[c1,pen(c1.son)],TB=[["bug","Bugün"],["tav","Tavsiyem"],["ust","3,5 Üst kuponu"],["one","Öne çıkanlar"],["tum","Tüm maçlar"],["kup","Kupon listeleri"],["sko","Skor ve KG"],["ora","Oranlar"],["ter","Ters oranlar"],["kar","Karne"],["kay","Kaynaklar"]];
+const bugun=iso(new Date()),c1=pen(bugun),DN=[c1,pen(c1.son)],TB=[["bug","Bugün"],["tav","Tavsiyem"],["idd","iddaa bülteni"],["ust","3,5 Üst kuponu"],["one","Öne çıkanlar"],["tum","Tüm maçlar"],["kup","Kupon listeleri"],["sko","Skor ve KG"],["ora","Oranlar"],["ter","Ters oranlar"],["kar","Karne"],["kay","Kaynaklar"]];
 let wi=0,tb="bug",sr="Gun";
 const taze=l=>(l||[]).filter(x=>gun(x.Gun||x.Tarih)>=bugun);
 const alt=x=>`<span class="m">${kisa(gun(x.Gun||x.Tarih))}${x.Bas?saat(x):""} · ${e(LIG[x.Lig]||x.Lig||"")}</span>`;
@@ -1645,10 +1668,48 @@ const tor=x=>x.O35||Math.max(1.05,100/x.U35/1.18),saat=x=>x.Bas?" · "+new Date(
 const ust1=(x,p,o)=>sat(x,`%${n(p,0)}<br><span class="m">${x.Site?x.Site+" site ortalaması":"tahmini oran"} ${n(o,2)}</span><br><span class="s2">en az ${n(100/p,2)} ise oyna</span>`,"U35").replace(/<.div>$/,ioran(x,p)+"</div>");
 let IO={},KT=[];try{IO=JSON.parse(localStorage.getItem("iddaa")||"{}")||{}}catch(h){}
 for(const k in IO)if(k.slice(0,10)<bugun)delete IO[k];
-const ik=x=>gun(x.Gun)+"|"+x.Ev+"|"+x.Dep+(x.Pazar&&x.Pazar!="U35"?"|"+x.Pazar:""),io=k=>{const v=parseFloat(String(IO[k]||"").replace(",","."));return v>1?v:0};
-const ioran=(x,p)=>`<div class="io"><label>iddaa oranı <input data-i="${e(ik(x))}" data-p="${p}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="örn. ${n(100/p,2)}" value="${e(IO[ik(x)]||"")}"></label><span role="status"></span></div>`;
+const ik=x=>gun(x.Gun)+"|"+x.Ev+"|"+x.Dep+(x.Pazar&&x.Pazar!="U35"?"|"+x.Pazar:""),BO={},io=k=>{const v=parseFloat(String(IO[k]||BO[k]||"").replace(",","."));return v>1?v:0};
+const ioran=(x,p)=>{const b=bbul(x),o=b&&b.o[x.Pazar||"U35"];if(o)BO[ik(x)]=n(o,2);return `<div class="io"><label>iddaa oranı <input data-i="${e(ik(x))}" data-p="${p}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="örn. ${n(100/p,2)}" value="${e(IO[ik(x)]||BO[ik(x)]||"")}"></label><span role="status"></span>${mbs(b)}</div>`};
+const mbs=b=>b?`<span class="m">${b.m>1?`MBS ${b.m}: tek oynanmaz, kuponda en az ${b.m} maç olmalı`:"MBS 1: tek oynanabilir"}</span>`:"";
+let BL={mac:[]};try{BL=JSON.parse(localStorage.getItem("bulten")||"null")||BL}catch(h){}
+const BLIG={"İNP":"E0","İNCH":"E1","İN1":"E2","İN2":"E3","İNUL":"EC","BELÇ":"B1","PORP":"P1","İSKOP":"SC0","İSKCH":"SC1","İSKO1":"SC2","İSKO2":"SC3","İTSB":"I2"};
+const BAD={buyuksehyr:"basaksehir","nottm forest":"nottingham forest","sp lisbon":"sporting","sp braga":"braga","ath madrid":"atletico madrid","ath bilbao":"athletic bilbao","ein frankfurt":"eintracht frankfurt",mgladbach:"monchengladbach",qpr:"queens park rangers",wolves:"wolverhampton","paris sg":"paris saint germain",vallecano:"rayo vallecano",verona:"hellas verona","man united":"manchester united","man city":"manchester city","sheffield weds":"sheffield wednesday",sociedad:"real sociedad",goztep:"goztepe",peterboro:"peterborough"};
+const GEN=["united","city","town","county","rovers","athletic","real","sporting","club","albion"];
+const sade=t=>{t=String(t).replace(/İ/g,"i").replace(/I/g,"i").toLowerCase().normalize("NFD").replace(/[^a-z0-9 .&-]/g,"").replace(/ı/g,"i").replace(/[.&-]/g," ").split(" ").filter(w=>w&&!["fc","sc","afc","cf","ac","as","us","kv","krc","kaa","rsc","sv","cd","ss","lr","sk"].includes(w)).join(" ");return BAD[t]||t};
+function benz(a,b){a=sade(a);b=sade(b);if(!a||!b)return 0;if(a==b)return 1;const g=t=>{t=t.replace(/ /g,"");const l=[];for(let i=0;i<t.length-1;i++)l.push(t.slice(i,i+2));return l},x=g(a),y=g(b);let c=0;const z=[...y];x.forEach(q=>{const i=z.indexOf(q);if(i>=0){c++;z.splice(i,1)}});
+ const d=2*c/(x.length+y.length||1),k=a.split(" ").some(w=>w.length>3&&!GEN.includes(w)&&b.split(" ").includes(w));return Math.max(d,k?.9:0)}
+let BM={};
+function bbul(x){if(!BL.mac.length)return null;const g=gun(x.Gun||x.Tarih),k=g+"|"+x.Ev+"|"+x.Dep;if(k in BM)return BM[k];
+ const t=x.Bas?new Date(x.Bas):null,sa=t?t.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Istanbul"}):"";let en=null,ep=0;
+ for(const m of BL.mac){if(m.g!=g||sa&&m.s!=sa)continue;const l=BLIG[m.l];if(l&&l!=x.Lig)continue;const p=(benz(x.Ev,m.e)+benz(x.Dep,m.d))/2;if(p>ep){ep=p;en=m}}
+ return BM[k]=ep>=(sa?.5:.65)?en:null}
+const SUT={181:"MS1",199:"MSX",216:"MS2",446:"A25",464:"U25",482:"A35",500:"U35",626:"U6",767:"P12",831:"P21"},AYL=["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+const PJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/";
+function pdfjs(){return window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const q=document.createElement("script");q.src=PJS+"pdf.min.js";q.integrity="sha384-OemFRmhjDZwhIKuUld0HJozkF2YErsgDaCL41trxGQZt4/WgnopJQqQl2DvDZ07Z";q.crossOrigin="anonymous";q.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJS+"pdf.worker.min.js";ok()};q.onerror=()=>no(new Error("PDF okuyucu indirilemedi. İnternet bağlantını kontrol et."));document.head.append(q)})}
+async function boku(f){await pdfjs();const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,verbosity:0}).promise,mac=[];let gn="",ref=new Date(),kot=0;
+ try{const c=(await d.getMetadata()).info.CreationDate||"";if(/^D:20[0-9]{6}/.test(c))ref=new Date(c.slice(2,6)+"-"+c.slice(6,8)+"-"+c.slice(8,10)+"T12:00:00")}catch(h){}
+ const bas=ref;for(let i=1;i<=d.numPages;i++){const pg=await d.getPage(i),W=pg.getViewport({scale:1}).width,it=(await pg.getTextContent()).items.filter(z=>z.str.trim()).map(z=>({x:(z.transform[4]+z.width/2)/W*878.74,y:z.transform[5],t:z.str.trim()})).sort((a,b)=>b.y-a.y);
+  const R=[];for(const z of it){const u=R[R.length-1];if(u&&u.y-z.y<4)u.h.push(z);else R.push({y:z.y,h:[z]})}
+  for(const{h}of R){h.sort((a,b)=>a.x-b.x);const w=h.map(z=>z.t).join(" ").split(" "),ay=AYL.indexOf(w[1]);
+   if(w.length==3&&ay>=0&&/^[0-9]+$/.test(w[0])){let v=new Date(bas.getFullYear(),ay,+w[0],12);if(v-bas<-6e9)v=new Date(bas.getFullYear()+1,ay,+w[0],12);gn=iso(v);continue}
+   const al=(a,b)=>h.filter(z=>z.x>=a&&z.x<b).map(z=>z.t).join(" ");if(al(0,14)!="F"||!gn)continue;const s=al(26,41),ev=al(66,113),dp=al(113,160);if(!/^[0-9]{2}:[0-9]{2}$/.test(s)||!ev||!dp||(ev+dp).includes("(K)"))continue;
+   const o={};for(const z of h){const v=/^[0-9]+,[0-9]{2}$/.test(z.t)?parseFloat(z.t.replace(",",".")):0;if(v<=1)continue;for(const c in SUT)if(Math.abs(z.x-c)<6)o[SUT[c]]=v}
+   const pay=l=>l.every(c=>o[c])?l.reduce((q,c)=>q+1/o[c],0):0;let bz=0;for(const l of[["MS1","MSX","MS2"],["A25","U25"],["A35","U35"]]){const v=pay(l);if(v&&(v<1||v>1.45)){l.forEach(c=>delete o[c]);bz=1}}
+   kot+=bz;if(!Object.keys(o).length)continue;let g=gn;if(s<"06:00"){const v=new Date(gn+"T12:00:00");v.setDate(v.getDate()+1);g=iso(v)}
+   mac.push({g,s,l:al(14,26),m:+al(46,55)||1,e:ev,d:dp,o})}}
+ if(mac.length<5||kot>mac.length*.2)throw new Error("Bu dosya beklenen iddaa bülteni biçiminde değil.");return mac}
+let BMSG="";
+document.onchange=async ev=>{const q=ev.target;if(q.id!="bf"||!q.files[0])return;BMSG="Bülten okunuyor…";ciz();try{const mac=await boku(q.files[0]);BL={ad:q.files[0].name,mac};BM={};for(const k in BO)delete BO[k];BMSG="";try{localStorage.setItem("bulten",JSON.stringify(BL))}catch(h){BMSG="Bülten okundu ama bu cihaza kaydedilemedi; sayfa kapanınca silinir."}}catch(h){BMSG="Okunamadı: "+(h&&/InvalidPDF|Password|Missing/.test(h.name)?"bu dosya açılabilir bir PDF değil.":h&&h.message||"dosya açılamadı.")}ciz()};
+const PA={MS1:x=>`Maç sonu 1 (${x.Ev})`,MSX:()=>"Beraberlik",MS2:x=>`Maç sonu 2 (${x.Dep})`,U25:()=>"2,5 Üst",A25:()=>"2,5 Alt",U35:()=>"3,5 Üst",A35:()=>"3,5 Alt"};
+function idd(){const B=BL.mac,f=`<p><label class="yb"><input id="bf" type="file" accept="application/pdf,.pdf">${B.length?"Yeni bülten seç":"Bülten PDF'sini seç"}</label></p>`+(BMSG?`<p role="status"><b>${e(BMSG)}</b></p>`:"");
+ if(!B.length)return `<p>iddaa'nın haftalık bülten PDF'sini seç, oranlar bütün kutulara kendiliğinden dolsun.</p>${f}<p class="m">Dosya yalnızca bu cihazda okunur ve saklanır, hiçbir yere gönderilmez.</p>`;
+ const G=B.map(m=>m.g).sort(),L=[];let es=0;for(const x of kalan(O.adil)){const b=bbul(x);if(!b)continue;es++;for(const k in x.a)if(b.o[k])L.push({x,b,k,p:x.a[k],r:x.a[k]*b.o[k]})}
+ const or=L.length?L.reduce((a,z)=>a+z.r,0)/L.length:0,S=L.filter(z=>z.p>=40).sort((a,b)=>b.r-a.r),iyi=S.filter(z=>z.r>=100);
+ return `<p>Yüklü bülten: <b>${kisa(G[0])} – ${kisa(G[G.length-1])}</b>, ${B.length} futbol maçı. Sitelerin oranıyla karşılaştırılabilen: <b>${es} maç</b>.</p>${f}`
+ +(G[G.length-1]<bugun?yok("Bu bültenin süresi geçmiş, yenisini seç."):L.length?`<h2>iddaa'da en az kaybettiren seçimler</h2><p>${iyi.length?`<b>${iyi.length} seçimin</b> oranı sınırın üstünde görünüyor. Bülten basıldıktan sonra oran değişmiş olabilir, oynamadan önce güncel orana bak.`:"<b>Oranı sınırın üstünde olan seçim yok.</b> Hesaba göre hepsi uzun vadede kaybettirir; aşağıdakiler en az kaybettirenler."} Karşılaştırılan bütün iddaa oranlarının ortalaması, 100 TL'den <b>${n(or,0)} TL</b> geri döndürüyor.</p>`
+ +S.slice(0,15).map(z=>`<div class="r"><div><b>${e(z.x.Ev)} – ${e(z.x.Dep)}</b><br>${alt(z.x)}<br><b>${e(PA[z.k](z.x))}</b></div><div class="v">iddaa ${n(z.b.o[z.k],2)}<br><span class="m">ihtimal %${n(z.p,0)}, sınır ${n(100/z.p,2)}</span><br>${z.r>=100?'<span class="u">Oynanır</span>':`<span class="s2">100 TL'den ${n(z.r,0)} TL döner</span>`}</div><div class="io">${mbs(z.b)}</div></div>`).join("")+'<p class="m">Yalnızca ihtimali en az %40 olan seçimler listelenir. İhtimaller yabancı sitelerin son güncellemedeki oranlarından, iddaa oranları seçtiğin bültenden gelir.</p>':yok("Bültendeki maçlarla karşılaştırılabilen oran yok."))}
 const kt=l=>`<p data-k="${KT.push(l)-1}"></p>`;
-function iyaz(){document.querySelectorAll("[data-i]").forEach(q=>{const o=io(q.dataset.i),a=100/q.dataset.p;q.closest(".io").lastElementChild.innerHTML=!o?"":o>a*1.25?"Oran beklenenden çok yüksek, doğru seçeneğe baktığını kontrol et.":o>=a?'<span class="u">Oynanır</span> oran sınırın üstünde':`<b>Oran düşük, geç</b> (sınır ${n(a,2)})`});
+function iyaz(){document.querySelectorAll("[data-i]").forEach(q=>{const o=io(q.dataset.i),a=100/q.dataset.p;q.closest(".io").querySelector("[role=status]").innerHTML=!o?"":o>a*1.25?"Oran beklenenden çok yüksek, doğru seçeneğe baktığını kontrol et.":o>=a?'<span class="u">Oynanır</span> oran sınırın üstünde':`<b>Oran düşük, geç</b> (sınır ${n(a,2)})`});
  document.querySelectorAll("[data-k]").forEach(q=>{const l=KT[q.dataset.k],d=l.filter(x=>io(ik(x))).length;if(!d){q.innerHTML="";return}if(d<l.length){q.textContent=`iddaa toplamı için ${l.length-d} maçın oranı daha gerekli.`;return}
   if(l.some(x=>io(ik(x))>125/x.P)){q.textContent="Bir maçın oranı çok yüksek görünüyor. Kontrol etmeden toplam hesaplanmaz.";return}
   const o=l.reduce((k,x)=>k*io(ik(x)),1),p=l.reduce((k,x)=>k*x.P/100,1);q.innerHTML=`iddaa ile toplam oran <b>${n(o,2)}</b>, tutma ihtimali <b>%${n(p*100,1)}</b>. Hesaba göre yatırılan her 100 TL'nin uzun vadede ortalama <b>${n(o*p*100,0)} TL</b>'si geri döner. ${o*p>=1?"Oran yeterli, ama kuponun tutacağı anlamına gelmez.":"<b>Bu oranlarla uzun vadede kaybettirir.</b>"}`})}
@@ -1658,7 +1719,7 @@ const tvr=x=>`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b><br>${alt(x)}
 const kalan=l=>(l||[]).filter(x=>x.Bas?new Date(x.Bas)>new Date():x.Gun>=bugun);
 function tav(c){const h=(O.tav||{})[c.bas]||[],l=kalan(h),k=h.slice(0,3),T=O.tav_test||{},s=(ad,z)=>z?`<tr><td>${ad}</td><td>${n(z[0],0)}</td><td>%${n(z[1],0)}</td><td>${n(z[2],2)}</td><td>${n(z[3],0)} TL</td></tr>`:"";
  let q="";if(k.length==3&&!basl(k)){const o=k.reduce((a,x)=>a*x.Oran,1),p=k.reduce((a,x)=>a*x.P/100,1);q=`<h2>Tavsiye kuponu</h2><p>Listenin en güçlü 3 seçimi birlikte. Tek tek oynamaya göre daha risklidir, çünkü bir maç yatınca hepsi yatar ve sitelerin payı üst üste biner.</p><ol>${k.map(x=>`<li><b>${e(x.Ev)} – ${e(x.Dep)}</b>: ${sec(x)}</li>`).join("")}</ol><p>Toplam oran <b>≈${n(o,2)}</b>. Tutma ihtimali <b>%${n(p*100,0)}</b>.</p>`+kt(k)}
- return `<p>Tutma ihtimali en az %60, oranı en az 1,25 olan seçimler: maç sonucu ve 2,5 Üst. Her maçtan yalnızca en güçlü seçim alınır, oranı olağandışı değişen maçlar alınmaz.</p><h2>Seçtiğim maçlar</h2>`+(l.map(tvr).join("")||yok("Bu dönem için şarta uyan maç kalmadı. Uygun maç yoksa zorlamıyorum."))+q
+ return `<p>Tutma ihtimali en az %60, oranı en az 1,25 olan seçimler: maç sonucu ve 2,5 Üst. Her maçtan yalnızca en güçlü seçim alınır, oranı olağandışı değişen maçlar alınmaz.</p><h2>Seçtiğim maçlar</h2>${BL.mac.length?"":`<p class="m">iddaa oranlarını tek tek yazmamak için “iddaa bülteni” sekmesinden PDF yükleyebilirsin.</p>`}`+(l.map(tvr).join("")||yok("Bu dönem için şarta uyan maç kalmadı. Uygun maç yoksa zorlamıyorum."))+q
  +(T.tek?`<h2>Bu kural geçmişte ne yaptı?</h2><div class="tb"><table><tr><th>Son iki sezon</th><th>Seçim</th><th>Tutan</th><th>Ortalama oran</th><th>100 TL'den dönen</th></tr>${s("Tavsiyeler, tek tek",T.tek)}${s("3 maçlık tavsiye kuponu",T.kupon)}${s("İhtimali %30 altı seçimler",T.uzak)}</table></div><p class="m">100 TL'nin altı zarar demektir. Yabancı sitelerin ortalama oranıyla hesaplandı, iddaa oranı daha düşükse sonuç daha kötü olur. Geçmiş sonuç gelecek için güvence değildir.</p>`:"")}
 const basl=l=>l.some(x=>x.Bas?new Date(x.Bas)<=new Date():x.Gun<bugun);
 function bug(){const w=(O.k35||{})[c1.bas]||{},T=O.karne_tur||{},G=((O.gunluk||{})[bugun]||[]).filter(x=>!x.Bas||new Date(x.Bas)>new Date()).sort((a,b)=>b.U35-a.U35),za=(a,b)=>(a.Bas||"z").localeCompare(b.Bas||"z"),kis=x=>sat(x,`3,5 Üst %${n(x.U35,0)}<br><span class="s2">en az ${n(100/x.U35,2)} ise oyna</span>`);
@@ -1691,7 +1752,8 @@ function ter(){const T=O.ters||{},b=l=>(l||[]).filter(x=>x.Bas?new Date(x.Bas)>n
 function kay(){const D={yok:"Anahtar eklenmedi",calisiyor:"Bağlı",hata:"Çalışmadı"},H={401:"anahtar yanlış",403:"yetki yok",404:"adres değişmiş",429:"sorgu hakkı doldu",0:"siteye ulaşılamadı"};
  return `<p>Oranların alındığı ve alınabileceği siteler. “Bağlı”, anahtarın çalıştığını gösterir. Yeni kaynak eklemek için anahtarı GitHub'da, aşağıdaki adla gizli anahtar olarak kaydet.</p>`+(O.kaynak||[]).map(k=>`<div class="r"><div><b>${e(k.ad)}</b><br><span class="m">${e(k.ne)}</span><br><span class="m">Anahtar adı: <code>${e(k.gizli)}</code></span></div><div class="v">${k.durum=="calisiyor"?'<span class="u">Bağlı</span>':D[k.durum]}${k.durum=="hata"?`<br><span class="m">${H[k.kod]||"kod "+k.kod}</span>`:""}</div></div>`).join("")+'<p class="m">Bunlar yabancı kitapçı oranlarıdır, iddaa oranı değildir. Anahtarını bu sayfaya veya koda yazma.</p>'}
 const PK={"İki yarıda da KG":"KG","İY Ev / MS Deplasman":"P12","İY Deplasman / MS Ev":"P21","Toplam 6+ gol":"U6"};
-function one(w){const l=taze(w.tahmin);return "<p>Her bahis türünde ihtimali normalden yüksek en güçlü 3 maç.</p>"+PAZ.map(([k,ad])=>{const s=l.filter(x=>x.Pazar==k).sort((a,b)=>b.P-a.P).slice(0,3);return `<h2>${ad}</h2>`+(s.length?s.map(x=>sat(x,`%${n(x.P,1)}<br><span class="s2">en az ${n(x.Adil,1)} ise oyna</span>`,PK[k])).join(""):yok("Öne çıkan maç yok."))}).join("")}
+const idk=(x,k)=>{const b=bbul(x),o=b&&b.o[k];return o?`<br><span class="m">iddaa ${n(o,2)}: ${o<x.Adil?"düşük":k=="U6"?"sınırın üstünde":"sınırın üstünde, ama bu türde hesap güvenilir değil"}, MBS ${b.m}</span>`:""};
+function one(w){const l=taze(w.tahmin);return "<p>Her bahis türünde ihtimali normalden yüksek en güçlü 3 maç.</p>"+PAZ.map(([k,ad])=>{const s=l.filter(x=>x.Pazar==k).sort((a,b)=>b.P-a.P).slice(0,3);return `<h2>${ad}</h2>`+(s.length?s.map(x=>sat(x,`%${n(x.P,1)}<br><span class="s2">en az ${n(x.Adil,1)} ise oyna</span>${idk(x,PK[k])}`,PK[k])).join(""):yok("Öne çıkan maç yok."))}).join("")}
 function tum(c){const L=D.filter(x=>x.Gun>=c.bas&&x.Gun<=c.bit&&x.Gun>=bugun).sort((a,b)=>sr=="Gun"?a.Gun.localeCompare(b.Gun)||a.Ev.localeCompare(b.Ev,"tr"):(b[sr]||0)-(a[sr]||0));if(!L.length)return yok("Bu dönem için henüz maç yok. Hafta sonu maçları genelde cuma, hafta içi maçları salı günü eklenir.");
  const en={};K.forEach(([k])=>en[k]=[...L].sort((a,b)=>(b[k]||0)-(a[k]||0))[Math.min(2,Math.floor((L.length-1)/4))][k]);let g="";
  return `<p class="m">Sarı kutular, o bahis türünde ihtimali en yüksek maçları gösterir.</p><div class="s">${[["Gun","Tarihe göre"],...K].map(([k,a])=>`<button data-s="${k}" class="${sr==k?"on":""}">${a}</button>`).join("")}</div>`+L.map(x=>{const h=sr=="Gun"&&x.Gun!=g?`<h2>${uzun(g=x.Gun)}</h2>`:"";return h+`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b>${uy(x)}</div><span class="m">${sr=="Gun"?"":kisa(x.Gun)+" · "}${e(LIG[x.Lig]||x.Lig)}</span><div class="p">${K.map(([k,a])=>`<span class="${x[k]>=en[k]?"g":""}"><i>%${n((x[k]||0)*100,1)}</i>${a}</span>`).join("")}</div>${detay(x)}</div>`}).join("")}
@@ -1702,8 +1764,8 @@ function ora(w){const a=taze(w.oneri).sort((x,y)=>y.Deger-x.Deger),h=taze(w.hare
 function ciz(){const c=DN[wi],w=O.pencere.find(x=>x.bas==c.bas);
  $("d").innerHTML=DN.map((q,i)=>`<button data-d="${i}" class="${i==wi?"on":""}">${kisa(q.bas)} – ${kisa(q.bit)}</button>`).join("");
  $("t").innerHTML=TB.map(([k,a])=>`<button data-t="${k}" class="${k==tb?"on":""}">${a}</button>`).join("");
- $("d").style.display=["bug","ter","kar","kay"].includes(tb)?"none":"";KT=[];
- $("i").innerHTML=tb=="bug"?bug():tb=="tav"?tav(c):tb=="ust"?ust(c):tb=="kar"?kar():tb=="kay"?kay():tb=="ter"?ter():tb=="tum"?tum(c):!w?yok("Bu dönem için kayıtlı maç yok."):({one,kup,sko,ora})[tb](w);iyaz()}
+ $("d").style.display=["bug","idd","ter","kar","kay"].includes(tb)?"none":"";KT=[];
+ $("i").innerHTML=tb=="bug"?bug():tb=="idd"?idd():tb=="tav"?tav(c):tb=="ust"?ust(c):tb=="kar"?kar():tb=="kay"?kay():tb=="ter"?ter():tb=="tum"?tum(c):!w?yok("Bu dönem için kayıtlı maç yok."):({one,kup,sko,ora})[tb](w);iyaz()}
 document.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.d)wi=+b.dataset.d;if(b.dataset.t)tb=b.dataset.t;if(b.dataset.s)sr=b.dataset.s;ciz()};
 ciz();
 </script></body></html>"""

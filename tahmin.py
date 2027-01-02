@@ -721,53 +721,6 @@ def karsilastir(m):
     return sonuc
 
 
-TERS_PUAN = 0.01     # bir sitede ev, başka sitede deplasman en az 1 puan öndeyse "ters favori"
-
-
-def ters_oranlar(maclar):
-    """Sitelerin farklı takımı favori gösterdiği, henüz başlamamış maçlar.
-    Her sitenin kendi bahis payı ayıklanarak karşılaştırılır."""
-    ters, sec = [], list(SEC_1X2)
-    for m in maclar:
-        g = gun_str(m["Tarih"])
-        if not g or g < bugun_tr().isoformat() or basladi(m.get("Bas")):
-            continue
-        p = {}
-        for k, o in m["kitap"].items():
-            if all(o.get(x, 0) > 1 for x in sec):
-                t = sum(1 / o[x] for x in sec)
-                if 0.97 <= t <= 1.3:      # hatalı veya eksik oranlar alınmaz
-                    p[k] = {x: 1 / o[x] / t for x in sec}
-        if len(p) < MIN_KITAP:
-            continue
-        ort_ = {"Gun": g, "Lig": m["Lig"], "Ev": m["Ev"], "Dep": m["Dep"], "Bas": m.get("Bas", ""), "Site": len(p)}
-        f = {k: v["MS 1"] - v["MS 2"] for k, v in p.items()}
-        ev, dep = [k for k in f if f[k] >= TERS_PUAN], [k for k in f if f[k] <= -TERS_PUAN]
-        if ev and dep:
-            a, b = max(ev, key=f.get), min(dep, key=f.get)
-            ters.append({**ort_, "EvN": len(ev), "DepN": len(dep), "A": a, "B": b, "Fark": round((f[a] - f[b]) * 100, 1),
-                         "AO": [m["kitap"][a][x] for x in sec], "BO": [m["kitap"][b][x] for x in sec]})
-    return {"ters": sorted(ters, key=lambda x: x["Fark"], reverse=True)[:40]}
-
-
-def favori_degisen(bugun=None):
-    """İlk kayıttan bu yana favorisi değişen, oynanmamış maçlar."""
-    if not OG.exists():
-        return []
-    h = pd.read_csv(OG)
-    t = h[h["Secenek"].isin(["MS 1", "MS 2"])].pivot_table(index=["Gun", "Ev", "Dep", "Kayit"], columns="Secenek",
-                                                           values="Oran", aggfunc="last").dropna().reset_index()
-    out, b = [], (bugun or bugun_tr()).isoformat()
-    if not {"MS 1", "MS 2"} <= set(t.columns):
-        return out
-    for (g, ev, dep), x in t.groupby(["Gun", "Ev", "Dep"]):
-        g = gun_str(g)
-        x = x.sort_values("Kayit")
-        i, z = x.iloc[0], x.iloc[-1]
-        if g >= b and i["Kayit"] != z["Kayit"] and (i["MS 1"] - i["MS 2"]) * (z["MS 1"] - z["MS 2"]) < 0:
-            out.append({"Gun": g, "Lig": "", "Ev": ev, "Dep": dep, "IlkGun": i["Kayit"], "Ilk": [float(i["MS 1"]), float(i["MS 2"])],
-                        "Son": [float(z["MS 1"]), float(z["MS 2"])]})
-    return sorted(out, key=lambda x: abs(x["Son"][0] - x["Son"][1]), reverse=True)
 
 
 SKOR_ESIK = 12      # favorinin 4-1 skoru için adil oran bu değerin altındaysa listele
@@ -936,6 +889,37 @@ def olagandisi(bugun=None):
     return out
 
 
+OYNA_PUAN = 0.05     # bir takımın kazanma ihtimali ilk kayda göre en az 5 puan arttıysa "oynanabilir"
+
+
+def oynanabilir(adil, bugun=None):
+    """Oranı belirgin düşen (kazanma ihtimali artan) takımlar; yalnızca oynanmamış ve oranı güncel maçlar.
+    34.551 maçlık denemede bu takımlar yeni oranın gösterdiğinden de sık kazandı (beklenen %51,5, gerçek %54,9)."""
+    if not OG.exists():
+        return []
+    bugun, sec, out = bugun or bugun_tr(), list(SEC_1X2), []
+    mac = {(z["Gun"], z["Ev"], z["Dep"]): z for z in adil if not basladi(z.get("Bas"))}
+    h = pd.read_csv(OG)
+    t = h[h["Secenek"].isin(sec)].pivot_table(index=["Gun", "Ev", "Dep", "Kayit"], columns="Secenek", values="Oran", aggfunc="last")
+    if t.empty or not set(sec) <= set(t.columns):
+        return []
+    t = 1 / t[sec].dropna()
+    t = t.div(t.sum(axis=1), axis=0).reset_index()
+    for (g, ev, dep), x in t.groupby(["Gun", "Ev", "Dep"]):
+        z = mac.get((gun_str(g), ev, dep))
+        if not z:
+            continue
+        x = x.sort_values("Kayit")
+        ilk, son = x.iloc[0], x.iloc[-1]
+        if gun_fark(son["Kayit"], bugun) > 3:
+            continue
+        for s, kod in (("MS 1", "MS1"), ("MS 2", "MS2")):
+            if son[s] - ilk[s] >= OYNA_PUAN and son[s] >= 0.30:   # %30 altında işaret çalışmıyor
+                out.append({**{k: z.get(k, "") for k in ("Gun", "Lig", "Ev", "Dep", "Bas")}, "Pazar": kod, "Ilk": round(float(ilk[s]) * 100, 1),
+                            "P": round(float(son[s]) * 100, 2), "Oran": round(0.94 / float(son[s]), 2), "IlkGun": ilk["Kayit"]})
+    return sorted(out, key=lambda q: (q["Gun"], q["Bas"] or "z"))
+
+
 def hareket(tum, bugun=None):
     """Her gün oranları kaydeder; ilk kayda göre en çok düşen/yükselen seçenekleri bulur.
     Oranın düşmesi o seçeneğe para geldiğinin (veya haber gelmesinin) göstergesidir.
@@ -1011,7 +995,7 @@ def arsiv_guncelle(paket, bugun=None):
 
 MARJ = {"U35": 1.18, "KG": 1.25, "P12": 1.3, "P21": 1.3, "U6": 1.25}   # iddaa oranı tahmini için bahis payı
 KARNE = DATA / "karne.json"
-KARNE_TUR = {"s3": "İstatistik kuponu", "h4": "Yüksek oranlılar, tek tek", "t1": "Tavsiyeler, tek tek", "t2": "2 maçlık tavsiye kuponu", "t3": "3 maçlık tavsiye kuponu", "k2": "2 maçlık 3,5 Üst", "k20": "20 oranlı 3,5 Üst", "k6": "6 maçlık liste", "k7": "7 maçlık liste"}
+KARNE_TUR = {"o1": "Ters oranlar, tek tek", "s3": "İstatistik kuponu", "h4": "Yüksek oranlılar, tek tek", "t1": "Tavsiyeler, tek tek", "t2": "2 maçlık tavsiye kuponu", "t3": "3 maçlık tavsiye kuponu", "k2": "2 maçlık 3,5 Üst", "k20": "20 oranlı 3,5 Üst", "k6": "6 maçlık liste", "k7": "7 maçlık liste"}
 
 
 def basladi(bas):
@@ -1080,7 +1064,7 @@ def karne_guncelle(kuponlar, tum, bugun=None):
                 elif not x["s"] and gun_fark(x["Gun"], g) > 14:
                     x["s"] = "v"    # iki haftadır sonucu yok: ertelenmiş sayılır, oranı 1
             d = [x["s"] for x in v["ayak"]]
-            if v["tur"] in ("t1", "h4"):      # tek tek oynanan seçimler kupon değildir
+            if v["tur"] in ("t1", "h4", "o1"):      # tek tek oynanan seçimler kupon değildir
                 v["durum"] = "" if "" in d else "b"
                 continue
             v["durum"] = "l" if "l" in d else ("" if "" in d else "v" if set(d) == {"v"} else "w")
@@ -1517,6 +1501,8 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=(), diger=(), gecmis_
     yuk, sik = ({}, {}) if gecmis_tum is None else yuksek_oranli(adil, set(gecmis_tum["Lig"]), uyari)
     if sik.get(simdiki):
         kuponlar.append(("s3", sik[simdiki]))
+    oyna = oynanabilir(adil)
+    kuponlar.append(("o1", [x for x in oyna if x["Gun"] == bugun_tr().isoformat()]))
     kuponlar.append(("h4", [x for x in yuk.get(simdiki, []) if x["Gun"] == bugun_tr().isoformat()]))
     kuponlar.append(("t1", [x for x in tav.get(simdiki, []) if x["Gun"] == bugun_tr().isoformat()]))
     if len(tav.get(simdiki, [])) >= 2:
@@ -1527,7 +1513,7 @@ def oran_analizi(fd_list, ort, guc, gecmis, model_satirlar=(), diger=(), gecmis_
     dogruluk = {} if gecmis_tum is None else dogruluk_guncelle(hepsi, model_satirlar, gecmis_tum)
     bilgi = {} if gecmis_tum is None else gecmis_bilgi(sorted(anahtar), gecmis_tum)
     return {"model": model, "u35": u35, "k35": k35, "karne": karne, "karne_tur": KARNE_TUR, "gunluk": gunluk, "adil": adil, "yuk": yuk, "sik": sik, "tav": tav, "siklik": [] if gecmis_tum is None else siklik(gecmis_tum), "tav_test": {} if gecmis_tum is None else tavsiye_deneme(gecmis_tum), "dogruluk": dogruluk, "kaynak": kaynak_dene(),
-            "ters": {**ters_oranlar(maclar + list(diger)), "degisen": favori_degisen()}, "uyari": uyari, "bilgi": bilgi, "sezon": "20{}/{}".format(sezon_kodlari()[0][:2], sezon_kodlari()[0][2:]),
+            "oyna": oyna, "uyari": uyari, "bilgi": bilgi, "sezon": "20{}/{}".format(sezon_kodlari()[0][:2], sezon_kodlari()[0][2:]),
             "pencere": liste, "mac": len(maclar), "kitaplar": sorted(kitaplar),
             "api": api_durum, "toplam_satir": len(tum)}
 
@@ -1711,7 +1697,7 @@ h1{font-size:28px;line-height:1.15;margin:0 0 4px}h2{font-size:21px;margin:26px 
 .r{border-bottom:1px solid var(--bd);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}.r b{font-size:17px}.v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .p{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.p span{border:1px solid var(--bd);border-radius:6px;padding:5px 6px;text-align:center;font-size:13px;line-height:1.3;color:var(--mut)}.p i{display:block;font-style:normal;font-weight:600;font-size:16px;color:var(--fg)}.p .g{background:var(--hi);border-color:var(--hi);color:#240811}.p .g i{color:#240811}
 .h{grid-column:1/-1;font-size:14px;color:var(--mut)}.h b{font-size:14px;color:var(--fg)}details{grid-column:1/-1}summary{cursor:pointer;padding:6px 0;font-weight:600;font-size:15px}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 5px;text-align:center;border-bottom:1px solid var(--bd)}th{font-weight:500;font-size:13px;color:var(--mut)}td:first-child,th:first-child{text-align:left}.s2{font-size:13px;color:var(--fg);font-weight:600}.u{display:inline-block;background:var(--hi);color:#240811;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600}.y{background:var(--hi);color:#240811;font-weight:600}
-.io{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}.yb{display:inline-block;background:var(--ac);color:#fff;font-weight:600;border-radius:6px;padding:12px 18px;cursor:pointer}.yb input{position:absolute;opacity:0;width:1px;height:1px}.yb:focus-within{outline:2px solid var(--fg);outline-offset:2px}.io input{font:inherit;font-size:16px;width:84px;min-height:40px;padding:6px 8px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--fg)}:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.io{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}.yb{display:inline-block;background:var(--ac);color:#fff;font-weight:600;border-radius:6px;padding:12px 18px;cursor:pointer}.yb input{position:absolute;opacity:0;width:1px;height:1px}.yb:focus-within{outline:2px solid var(--fg);outline-offset:2px}.ok2{font-weight:600;border:1px solid var(--mut);border-radius:4px;padding:1px 6px;font-size:13px}.io input{font:inherit;font-size:16px;width:84px;min-height:40px;padding:6px 8px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--fg)}:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 ol,ul{padding-left:24px;margin:6px 0}li{padding:4px 0}a{color:inherit}
 @media(max-width:480px){.p{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -1789,7 +1775,7 @@ function idd(){const B=BL.mac,f=`<p><label class="yb"><input id="bf" type="file"
  +(G[G.length-1]<bugun?yok("Bu bültenin süresi geçmiş, yenisini seç."):L.length?`<h2>iddaa'da en az kaybettiren seçimler</h2><p>${iyi.length?`<b>${iyi.length} seçimin</b> oranı sınırın üstünde görünüyor. Bülten basıldıktan sonra oran değişmiş olabilir, oynamadan önce güncel orana bak.`:"<b>Oranı sınırın üstünde olan seçim yok.</b> Hesaba göre hepsi uzun vadede kaybettirir; aşağıdakiler en az kaybettirenler."} Karşılaştırılan bütün iddaa oranlarının ortalaması, 100 TL'den <b>${n(or,0)} TL</b> geri döndürüyor.</p>`
  +S.slice(0,15).map(z=>`<div class="r"><div><b>${e(z.x.Ev)} – ${e(z.x.Dep)}</b><br>${alt(z.x)}<br><b>${e(PA[z.k](z.x))}</b></div><div class="v">iddaa ${n(z.b.o[z.k],2)}<br><span class="m">ihtimal %${n(z.p,0)}, sınır ${n(100/z.p,2)}</span><br>${z.r>=100?'<span class="u">Oynanır</span>':`<span class="s2">100 TL'den ${n(z.r,0)} TL döner</span>`}</div><div class="io">${mbs(z.b)}</div></div>`).join("")+'<p class="m">Yalnızca ihtimali en az %40 olan seçimler listelenir. İhtimaller yabancı sitelerin son güncellemedeki oranlarından, iddaa oranları seçtiğin bültenden gelir.</p>':yok("Bültendeki maçlarla karşılaştırılabilen oran yok."))}
 const kt=l=>`<p data-k="${KT.push(l)-1}"></p>`;
-function iyaz(){document.querySelectorAll("[data-i]").forEach(q=>{const o=io(q.dataset.i),a=100/q.dataset.p;q.closest(".io").querySelector("[role=status]").innerHTML=!o?"":o>a*1.25?"Oran beklenenden çok yüksek, doğru seçeneğe baktığını kontrol et.":o>=a?'<span class="u">Oynanır</span> oran sınırın üstünde':`<b>Oran düşük, geç</b> (sınır ${n(a,2)})`});
+function iyaz(){document.querySelectorAll("[data-oy]").forEach(q=>{const o=io(q.dataset.oy),k=o&&o<+q.dataset.s;q.textContent=k?"Oynama":"Oynanabilir";q.className=k?"ok2":"u"});document.querySelectorAll("[data-i]").forEach(q=>{const o=io(q.dataset.i),a=100/q.dataset.p;q.closest(".io").querySelector("[role=status]").innerHTML=!o?"":o>a*1.25?"Oran beklenenden çok yüksek, doğru seçeneğe baktığını kontrol et.":o>=a?'<span class="u">Oynanır</span> oran sınırın üstünde':`<b>Oran düşük, geç</b> (sınır ${n(a,2)})`});
  document.querySelectorAll("[data-k]").forEach(q=>{const l=KT[q.dataset.k],d=l.filter(x=>io(ik(x))).length;if(!d){q.innerHTML="";return}if(d<l.length){q.textContent=`iddaa toplamı için ${l.length-d} maçın oranı daha gerekli.`;return}
   if(l.some(x=>io(ik(x))>125/x.P)){q.textContent="Bir maçın oranı çok yüksek görünüyor. Kontrol etmeden toplam hesaplanmaz.";return}
   const o=l.reduce((k,x)=>k*io(ik(x)),1),p=l.reduce((k,x)=>k*x.P/100,1);q.innerHTML=`iddaa ile toplam oran <b>${n(o,2)}</b>, tutma ihtimali <b>%${n(p*100,1)}</b>. Hesaba göre yatırılan her 100 TL'nin uzun vadede ortalama <b>${n(o*p*100,0)} TL</b>'si geri döner. ${o*p>=1?"Oran yeterli, ama kuponun tutacağı anlamına gelmez.":"<b>Bu oranlarla uzun vadede kaybettirir.</b>"}`})}
@@ -1813,7 +1799,7 @@ function tav(c){const h=(O.tav||{})[c.bas]||[],l=kalan(h),k=h.slice(0,3),T=O.tav
  +((O.siklik||[]).length?`<h2>Yüksek oranlılar ne sıklıkla tutuyor?</h2><div class="tb"><table><tr><th>Bahis</th><th>100 maçta</th><th>Başa baş oran</th></tr>${O.siklik.map(z=>`<tr><td>${z[0]}</td><td><b>${n(z[2],1)}</b></td><td>${n(100/z[2],1)}</td></tr>`).join("")}</table></div><p class="m">Son 5 sezonun ${n(O.siklik[0][1],0)} maçı. Ortalama bir maçta oran “başa baş” değerin altındaysa uzun vadede kaybettirir. En gollü görünen maçlarda bu ihtimaller iki katına yaklaşabilir.</p>`:"")
 +sik(c)+yuk(c)
  +(k.length==3?kk(k,"3 maçlık tavsiye kuponu","Listenin en güçlü 3 seçimi birlikte. Tek tek oynamaya göre daha risklidir, çünkü bir maç yatınca hepsi yatar ve sitelerin payı üst üste biner."):"");
- return `<p>Tutma ihtimali en az %60, oranı en az 1,25 olan seçimler: maç sonucu ve 2,5 Üst. Her maçtan yalnızca en güçlü seçim alınır, oranı olağandışı değişen maçlar alınmaz.</p><h2>Seçtiğim maçlar</h2>${BL.mac.length?"":`<p class="m">iddaa oranlarını tek tek yazmamak için “iddaa bülteni” sekmesinden PDF yükleyebilirsin.</p>`}`+(l.map(tvr).join("")||yok("Bu dönem için şarta uyan maç kalmadı. Uygun maç yoksa zorlamıyorum."))+q
+ return `<p>Tutma ihtimali en az %60, oranı en az 1,25 olan seçimler: maç sonucu ve 2,5 Üst. Her maçtan yalnızca en güçlü seçim alınır, oranı olağandışı değişen maçlar alınmaz.</p><h2>Seçtiğim maçlar</h2>${bdur()}`+(l.map(tvr).join("")||yok("Bu dönem için şarta uyan maç kalmadı. Uygun maç yoksa zorlamıyorum."))+q
  +(T.tek?`<h2>Bu kural geçmişte ne yaptı?</h2><div class="tb"><table><tr><th>Son iki sezon</th><th>Seçim</th><th>Tutan</th><th>Ortalama oran</th><th>100 TL'den dönen</th></tr>${s("Tavsiyeler, tek tek",T.tek)}${s("2 maçlık tavsiye kuponu",T.iki)}${s("3 maçlık tavsiye kuponu",T.kupon)}${s("İhtimali %30 altı seçimler",T.uzak)}</table></div><p class="m">100 TL'nin altı zarar demektir. Yabancı sitelerin ortalama oranıyla hesaplandı, iddaa oranı daha düşükse sonuç daha kötü olur. Geçmiş sonuç gelecek için güvence değildir.</p>`:"")}
 const basl=l=>l.some(x=>x.Bas?new Date(x.Bas)<=new Date():x.Gun<bugun);
 function bug(){const w=(O.k35||{})[c1.bas]||{},T=O.karne_tur||{},G=((O.gunluk||{})[bugun]||[]).filter(x=>!x.Bas||new Date(x.Bas)>new Date()).sort((a,b)=>b.U35-a.U35),za=(a,b)=>(a.Bas||"z").localeCompare(b.Bas||"z"),kis=x=>sat(x,`3,5 Üst %${n(x.U35,0)}<br><span class="s2">en az ${n(100/x.U35,2)} ise oyna</span>`);
@@ -1836,13 +1822,18 @@ function ust(c){const w=(O.k35||{})[c.bas]||{},l=taze((O.u35||{})[c.bas]).filter
  return `<p class="m">iddaa oranını kutulara yaz, sayfa sınırla karşılaştırıp kuponun gerçek toplamını hesaplar. “En az … ise oyna”: iddaa bundan düşük veriyorsa o seçim, hesaba göre uzun vadede kaybettirir. iddaa oranları çoğu zaman bu sınırın altında kalır. “Site ortalaması” yabancı kitapçıların gerçek 3,5 Üst oranıdır. Garanti kupon yoktur. Yazdıkların yalnızca bu cihazda saklanır.</p>`
  +kpn("2 maçlık kupon","Toplam oranı 4–5 civarında, daha sık tutması beklenen kupon.",w.k2)+kpn("20 oranlı kupon","En az 4 gol beklenen güçlü maçlardan, toplam oranı 20 civarında.",w.k20)+(y.length?"<h2>Yedek maçlar</h2>"+y.map(x=>ust1(x,x.U35,tor(x))).join(""):"")}
 function kar(){const K0=O.karne||[],T=O.karne_tur||{},orn=v=>v.ayak.reduce((k,x)=>x.s=="v"?k:k*x.Oran,1),D={w:"Tuttu",l:"Yattı",v:"İptal",b:"Bitti","":"Bekliyor"};
- const oz=Object.keys(T).map(t=>{const l=(t=="t1"||t=="h4")?K0.filter(v=>v.tur==t).flatMap(v=>v.ayak.map(x=>({durum:x.s,ayak:[x]}))):K0.filter(v=>v.tur==t),b=l.filter(v=>v.durum=="w"||v.durum=="l"),w=b.filter(v=>v.durum=="w"),f=w.reduce((k,v)=>k+100*orn(v),0)-100*b.length;return `<tr><td>${T[t]}</td><td>${b.length}</td><td>${w.length}</td><td>${l.filter(v=>!v.durum).length}</td><td class="${f>0?"y":""}">${b.length?(f>0?"+":"")+n(f,0)+" TL":"–"}</td></tr>`}).join("");
- return `<p>Her kupon ilk maçının günü, maçlar başlamadan kaydedilir ve sonradan değiştirilmez. Kâr ve zarar, her kupona 100 TL yatırılmış gibi, yabancı sitelerin ortalama oranıyla (yoksa tahminle) hesaplanır; iddaa oranı genelde daha düşüktür.</p><div class="tb"><table><tr><th>Kupon</th><th>Sonuçlanan</th><th>Tutan</th><th>Bekleyen</th><th>Kâr / zarar</th></tr>${oz}</table></div>`+dog()+"<h2>Kayıtlı kuponlar</h2>"+(K0.length?K0.slice(0,60).map(v=>`<h3>${uzun(v.gun)}</h3><p><b>${T[v.tur]||v.tur}</b> ${v.tur=="t1"||v.tur=="h4"?"":`· oran ≈${n(orn(v),1)} `}· <span class="${v.durum=="w"?"u":"m"}">${D[v.durum]}</span></p><ol>${v.ayak.map(x=>`<li>${e(x.Ev)} – ${e(x.Dep)} <span class="m">${(K.find(z=>z[0]==x.Pazar)||[0,PN[x.Pazar]||""])[1]}${x.skor?", "+x.skor:""} · ${D[x.s]}</span></li>`).join("")}</ol>`).join(""):yok("Henüz kayıtlı kupon yok."))+'<p class="m">Sonuçlar kaynağa genelde pazar ve çarşamba geceleri eklenir, bu yüzden karne birkaç gün geriden gelebilir.</p>'}
-function ter(){const T=O.ters||{},b=l=>(l||[]).filter(x=>x.Bas?new Date(x.Bas)>new Date():x.Gun>=bugun),o3=o=>o.map(z=>n(z,2)).join(" / "),t=b(T.ters),d=b(T.degisen);
- return `<p>Sitelerin farklı takımı favori gösterdiği maçlar, farkı en büyük olandan başlayarak. Dönem seçimi bu sekmeyi değiştirmez.</p><h2>Favorisi siteye göre değişen maçlar</h2>`
- +(t.map(x=>`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b><br>${alt(x)}</div><div class="v">${n(x.Fark,1)} puan fark</div><div class="h"><b>${x.EvN} site ${e(x.Ev)}</b>, <b>${x.DepN} site ${e(x.Dep)}</b> favori diyor.<br>${e(x.A)}: ${o3(x.AO)}<br>${e(x.B)}: ${o3(x.BO)}</div></div>`).join("")||yok("Şu an siteler hiçbir maçta zıt favori göstermiyor."))
- +"<h2>Zamanla favorisi değişen maçlar</h2>"+(d.map(x=>sat(x,`${n(x.Ilk[0],2)} / ${n(x.Ilk[1],2)} → ${n(x.Son[0],2)} / ${n(x.Son[1],2)}<br><span class="m">MS 1 / MS 2, ilk kayıt ${kisa(x.IlkGun)}</span>`)).join("")||yok("Favorisi değişen maç yok."))
- +'<p class="m">Zıt oran, sitelerin emin olmadığı dengeli bir maç, geç güncellenen bir oran veya bir haber demektir; kolay kazanç göstergesi değildir. Oranlar yabancı sitelerindir, iddaa oranı değildir.</p>'}
+ const oz=Object.keys(T).map(t=>{const l=["t1","h4","o1"].includes(t)?K0.filter(v=>v.tur==t).flatMap(v=>v.ayak.map(x=>({durum:x.s,ayak:[x]}))):K0.filter(v=>v.tur==t),b=l.filter(v=>v.durum=="w"||v.durum=="l"),w=b.filter(v=>v.durum=="w"),f=w.reduce((k,v)=>k+100*orn(v),0)-100*b.length;return `<tr><td>${T[t]}</td><td>${b.length}</td><td>${w.length}</td><td>${l.filter(v=>!v.durum).length}</td><td class="${f>0?"y":""}">${b.length?(f>0?"+":"")+n(f,0)+" TL":"–"}</td></tr>`}).join("");
+ return `<p>Her kupon ilk maçının günü, maçlar başlamadan kaydedilir ve sonradan değiştirilmez. Kâr ve zarar, her kupona 100 TL yatırılmış gibi, yabancı sitelerin ortalama oranıyla (yoksa tahminle) hesaplanır; iddaa oranı genelde daha düşüktür.</p><div class="tb"><table><tr><th>Kupon</th><th>Sonuçlanan</th><th>Tutan</th><th>Bekleyen</th><th>Kâr / zarar</th></tr>${oz}</table></div>`+dog()+"<h2>Kayıtlı kuponlar</h2>"+(K0.length?K0.slice(0,60).map(v=>`<h3>${uzun(v.gun)}</h3><p><b>${T[v.tur]||v.tur}</b> ${["t1","h4","o1"].includes(v.tur)?"":`· oran ≈${n(orn(v),1)} `}· <span class="${v.durum=="w"?"u":"m"}">${D[v.durum]}</span></p><ol>${v.ayak.map(x=>`<li>${e(x.Ev)} – ${e(x.Dep)} <span class="m">${(K.find(z=>z[0]==x.Pazar)||[0,PN[x.Pazar]||""])[1]}${x.skor?", "+x.skor:""} · ${D[x.s]}</span></li>`).join("")}</ol>`).join(""):yok("Henüz kayıtlı kupon yok."))+'<p class="m">Sonuçlar kaynağa genelde pazar ve çarşamba geceleri eklenir, bu yüzden karne birkaç gün geriden gelebilir.</p>'}
+const bson=()=>BL.mac.reduce((a,m)=>m.g>a?m.g:a,""),bvar=()=>BL.mac.length>0&&bson()>=bugun;
+function bdur(){const m=BMSG?`<p role="status"><b>${e(BMSG)}</b></p>`:"";if(bvar())return m+`<p class="m">iddaa oranları yüklediğin bültenden alınıyor (${kisa(BL.mac.reduce((a,z)=>z.g<a?z.g:a,"9999"))} – ${kisa(bson())}).</p>`;
+ return `<p>${BL.mac.length?"Yüklü bültenin süresi geçti.":"Bülten yüklü değil."} PDF'yi seç, iddaa oranları kendiliğinden gelsin.</p><p><label class="yb"><input id="bf" type="file" accept="application/pdf,.pdf">Bülten PDF'sini seç</label></p>${m}`}
+const ido=x=>{const b=bbul(x);return io(ik(x))||(b&&b.o[x.Pazar||"U35"])||0};
+function ter(){const l=kalan(O.oyna),dus=l.filter(x=>{const o=ido(x);return o&&o<100/x.P}),iyi=l.filter(x=>!dus.includes(x)).sort((a,b)=>(ido(b)?1:0)-(ido(a)?1:0)),hic=iyi.filter(x=>!ido(x)).length,
+ sa=x=>`<div class="r"><div><b>${e(x.Ev)} – ${e(x.Dep)}</b><br>${alt(x)}<br><span class="u" data-oy="${e(ik(x))}" data-s="${100/x.P}">Oynanabilir</span> <b>${e(x.Pazar=="MS1"?x.Ev:x.Dep)} kazanır</b> <span class="m">(maç sonu ${x.Pazar=="MS1"?1:2})</span></div><div class="v">%${n(x.Ilk,0)} → %${n(x.P,0)}<br><span class="s2">en az ${n(100/x.P,2)} ise oyna</span></div>${ioran(x,x.P)}</div>`;
+ return "<h2>Oynanabilir maçlar</h2><p>Bu maçlarda oran çok değişti: bahisler bir takıma kaydı.</p>"+bdur()+(iyi.map(sa).join("")||yok(l.length?"iddaa oranı yeterli olan maç yok, bu liste için oynama.":"Şu an oynanabilir maç yok. Oranı yeterince değişen maç çıkınca burada görünür."))
+ +(hic&&bvar()?`<p class="m">${hic} maç yüklediğin bültende bulunamadı. Oranını kutuya elle yazabilirsin.</p>`:"")
+ +(dus.length?`<details><summary>iddaa oranı düşük olduğu için elenen ${dus.length} maç</summary>${dus.map(sa).join("")}</details>`:"")
+ +'<p class="m">Yüzdeler, takımın kazanma ihtimalinin ilk kayıttan bugüne nasıl değiştiğini gösterir. En az 5 puan artan maçlar listelenir. Son 5 sezonda böyle 2.427 takımın %55&#39;i kazandı. Kesin kazanç demek değildir; iddaa oranı yazılan sınırın altındaysa oynama.</p>'}
 function kay(){const D={yok:"Anahtar eklenmedi",calisiyor:"Bağlı",hata:"Çalışmadı"},H={401:"anahtar yanlış",403:"yetki yok",404:"adres değişmiş",429:"sorgu hakkı doldu",0:"siteye ulaşılamadı"};
  return `<p>Oranların alındığı ve alınabileceği siteler. “Bağlı”, anahtarın çalıştığını gösterir. Yeni kaynak eklemek için anahtarı GitHub'da, aşağıdaki adla gizli anahtar olarak kaydet.</p>`+(O.kaynak||[]).map(k=>`<div class="r"><div><b>${e(k.ad)}</b><br><span class="m">${e(k.ne)}</span><br><span class="m">Anahtar adı: <code>${e(k.gizli)}</code></span></div><div class="v">${k.durum=="calisiyor"?'<span class="u">Bağlı</span>':D[k.durum]}${k.durum=="hata"?`<br><span class="m">${H[k.kod]||"kod "+k.kod}</span>`:""}</div></div>`).join("")+'<p class="m">Bunlar yabancı kitapçı oranlarıdır, iddaa oranı değildir. Anahtarını bu sayfaya veya koda yazma.</p>'}
 const PK={"İki yarıda da KG":"KG","İY Ev / MS Deplasman":"P12","İY Deplasman / MS Ev":"P21","Toplam 6+ gol":"U6"};

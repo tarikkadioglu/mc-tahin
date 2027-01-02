@@ -18553,3 +18553,808 @@ Kayit,Gun,Ev,Dep,Secenek,Oran
 2027-01-01,04/01/2027,Eldense,Ceuta,MS 1,1.66
 2027-01-01,04/01/2027,Eldense,Ceuta,MS X,3.6
 2027-01-01,04/01/2027,Eldense,Ceuta,MS 2,4.5
+2027-01-02,01/01/2027,Leeds,Everton,MS 1,1.8
+2027-01-02,01/01/2027,Leeds,Everton,MS X,3.5
+2027-01-02,01/01/2027,Leeds,Everton,MS 2,4.5
+2027-01-02,02/01/2027,Brighton,Man United,MS 1,1.76
+2027-01-02,02/01/2027,Brighton,Man United,MS X,4.22
+2027-01-02,02/01/2027,Brighton,Man United,MS 2,4.41
+2027-01-02,02/01/2027,Brighton,Man United,Üst 2.5,1.55
+2027-01-02,02/01/2027,Brighton,Man United,Alt 2.5,2.465
+2027-01-02,02/01/2027,Arsenal,Ipswich,MS 1,1.15
+2027-01-02,02/01/2027,Arsenal,Ipswich,MS X,8.4
+2027-01-02,02/01/2027,Arsenal,Ipswich,MS 2,21.01
+2027-01-02,02/01/2027,Arsenal,Ipswich,Üst 2.5,1.49
+2027-01-02,02/01/2027,Arsenal,Ipswich,Alt 2.5,2.635
+2027-01-02,02/01/2027,Brentford,Crystal Palace,MS 1,1.56
+2027-01-02,02/01/2027,Brentford,Crystal Palace,MS X,4.44
+2027-01-02,02/01/2027,Brentford,Crystal Palace,MS 2,6.1
+2027-01-02,02/01/2027,Brentford,Crystal Palace,Üst 2.5,1.6
+2027-01-02,02/01/2027,Brentford,Crystal Palace,Alt 2.5,2.26
+2027-01-02,02/01/2027,Liverpool,Coventry,MS 1,1.26
+2027-01-02,02/01/2027,Liverpool,Coventry,MS X,6.66
+2027-01-02,02/01/2027,Liverpool,Coventry,MS 2,10.55
+2027-01-02,02/01/2027,Liverpool,Coventry,Üst 2.5,1.34
+2027-01-02,02/01/2027,Liverpool,Coventry,Alt 2.5,3.415
+2027-01-02,02/01/2027,Nott'm Forest,Fulham,MS 1,1.91
+2027-01-02,02/01/2027,Nott'm Forest,Fulham,MS X,3.54
+2027-01-02,02/01/2027,Nott'm Forest,Fulham,MS 2,4.59
+2027-01-02,02/01/2027,Nott'm Forest,Fulham,Üst 2.5,2.14
+2027-01-02,02/01/2027,Nott'm Forest,Fulham,Alt 2.5,1.79
+2027-01-02,02/01/2027,Sunderland,Hull,MS 1,2.1
+2027-01-02,02/01/2027,Sunderland,Hull,MS X,3.19
+2027-01-02,02/01/2027,Sunderland,Hull,MS 2,4.3
+2027-01-02,02/01/2027,Sunderland,Hull,Üst 2.5,2.49
+2027-01-02,02/01/2027,Sunderland,Hull,Alt 2.5,1.525
+2027-01-02,02/01/2027,Bournemouth,Aston Villa,MS 1,2.18
+2027-01-02,02/01/2027,Bournemouth,Aston Villa,MS X,3.64
+2027-01-02,02/01/2027,Bournemouth,Aston Villa,MS 2,3.44
+2027-01-02,02/01/2027,Bournemouth,Aston Villa,Üst 2.5,1.62
+2027-01-02,02/01/2027,Bournemouth,Aston Villa,Alt 2.5,2.27
+2027-01-02,03/01/2027,Chelsea,Newcastle,MS 1,1.81
+2027-01-02,03/01/2027,Chelsea,Newcastle,MS X,4.05
+2027-01-02,03/01/2027,Chelsea,Newcastle,MS 2,4.3
+2027-01-02,03/01/2027,Chelsea,Newcastle,Üst 2.5,1.55
+2027-01-02,03/01/2027,Chelsea,Newcastle,Alt 2.5,2.425
+2027-01-02,03/01/2027,Man City,Tottenham,MS 1,1.72
+2027-01-02,03/01/2027,Man City,Tottenham,MS X,4.14
+2027-01-02,03/01/2027,Man City,Tottenham,MS 2,4.74
+2027-01-02,03/01/2027,Man City,Tottenham,Üst 2.5,1.58
+2027-01-02,03/01/2027,Man City,Tottenham,Alt 2.5,2.34
+2027-01-02,02/01/2027,Brest,Marseille,MS 1,2.9
+2027-01-02,02/01/2027,Brest,Marseille,MS X,3.67
+2027-01-02,02/01/2027,Brest,Marseille,MS 2,2.45
+2027-01-02,02/01/2027,Brest,Marseille,Üst 2.5,1.665
+2027-01-02,02/01/2027,Brest,Marseille,Alt 2.5,2.2
+2027-01-02,02/01/2027,Lorient,Auxerre,MS 1,1.66
+2027-01-02,02/01/2027,Lorient,Auxerre,MS X,3.94
+2027-01-02,02/01/2027,Lorient,Auxerre,MS 2,5.76
+2027-01-02,02/01/2027,Lorient,Auxerre,Üst 2.5,2.035
+2027-01-02,02/01/2027,Lorient,Auxerre,Alt 2.5,1.76
+2027-01-02,02/01/2027,Monaco,Nice,MS 1,2.06
+2027-01-02,02/01/2027,Monaco,Nice,MS X,3.7
+2027-01-02,02/01/2027,Monaco,Nice,MS 2,3.71
+2027-01-02,02/01/2027,Monaco,Nice,Üst 2.5,1.71
+2027-01-02,02/01/2027,Monaco,Nice,Alt 2.5,2.08
+2027-01-02,02/01/2027,Toulouse,Angers,MS 1,1.5
+2027-01-02,02/01/2027,Toulouse,Angers,MS X,4.75
+2027-01-02,02/01/2027,Toulouse,Angers,MS 2,6.43
+2027-01-02,02/01/2027,Toulouse,Angers,Üst 2.5,1.62
+2027-01-02,02/01/2027,Toulouse,Angers,Alt 2.5,2.3
+2027-01-02,02/01/2027,Troyes,Rennes,MS 1,3.58
+2027-01-02,02/01/2027,Troyes,Rennes,MS X,4.04
+2027-01-02,02/01/2027,Troyes,Rennes,MS 2,2.01
+2027-01-02,02/01/2027,Troyes,Rennes,Üst 2.5,1.54
+2027-01-02,02/01/2027,Troyes,Rennes,Alt 2.5,2.44
+2027-01-02,03/01/2027,Le Mans,Lyon,MS 1,3.86
+2027-01-02,03/01/2027,Le Mans,Lyon,MS X,3.64
+2027-01-02,03/01/2027,Le Mans,Lyon,MS 2,2.01
+2027-01-02,03/01/2027,Le Mans,Lyon,Üst 2.5,1.95
+2027-01-02,03/01/2027,Le Mans,Lyon,Alt 2.5,1.93
+2027-01-02,03/01/2027,Lille,Strasbourg,MS 1,1.89
+2027-01-02,03/01/2027,Lille,Strasbourg,MS X,3.71
+2027-01-02,03/01/2027,Lille,Strasbourg,MS 2,4.24
+2027-01-02,03/01/2027,Lille,Strasbourg,Üst 2.5,1.93
+2027-01-02,03/01/2027,Lille,Strasbourg,Alt 2.5,1.96
+2027-01-02,03/01/2027,Paris FC,Le Havre,MS 1,1.35
+2027-01-02,03/01/2027,Paris FC,Le Havre,MS X,5.51
+2027-01-02,03/01/2027,Paris FC,Le Havre,MS 2,8.77
+2027-01-02,03/01/2027,Paris FC,Le Havre,Üst 2.5,1.55
+2027-01-02,03/01/2027,Paris FC,Le Havre,Alt 2.5,2.49
+2027-01-02,03/01/2027,Lens,Paris SG,MS 1,5.17
+2027-01-02,03/01/2027,Lens,Paris SG,MS X,4.94
+2027-01-02,03/01/2027,Lens,Paris SG,MS 2,1.56
+2027-01-02,03/01/2027,Lens,Paris SG,Üst 2.5,1.415
+2027-01-02,03/01/2027,Lens,Paris SG,Alt 2.5,2.96
+2027-01-02,02/01/2027,Cagliari,Genoa,MS 1,2.92
+2027-01-02,02/01/2027,Cagliari,Genoa,MS X,2.97
+2027-01-02,02/01/2027,Cagliari,Genoa,MS 2,2.9
+2027-01-02,02/01/2027,Cagliari,Genoa,Üst 2.5,2.45
+2027-01-02,02/01/2027,Cagliari,Genoa,Alt 2.5,1.54
+2027-01-02,02/01/2027,Fiorentina,Lazio,MS 1,3.68
+2027-01-02,02/01/2027,Fiorentina,Lazio,MS X,3.92
+2027-01-02,02/01/2027,Fiorentina,Lazio,MS 2,2.02
+2027-01-02,02/01/2027,Fiorentina,Lazio,Üst 2.5,1.53
+2027-01-02,02/01/2027,Fiorentina,Lazio,Alt 2.5,2.45
+2027-01-02,02/01/2027,Torino,Venezia,MS 1,2.4
+2027-01-02,02/01/2027,Torino,Venezia,MS X,3.39
+2027-01-02,02/01/2027,Torino,Venezia,MS 2,3.19
+2027-01-02,02/01/2027,Torino,Venezia,Üst 2.5,2.02
+2027-01-02,02/01/2027,Torino,Venezia,Alt 2.5,1.89
+2027-01-02,02/01/2027,Roma,Frosinone,MS 1,1.4
+2027-01-02,02/01/2027,Roma,Frosinone,MS X,5.85
+2027-01-02,02/01/2027,Roma,Frosinone,MS 2,6.69
+2027-01-02,02/01/2027,Roma,Frosinone,Üst 2.5,1.205
+2027-01-02,02/01/2027,Roma,Frosinone,Alt 2.5,4.715
+2027-01-02,02/01/2027,Monza,Milan,MS 1,4.15
+2027-01-02,02/01/2027,Monza,Milan,MS X,3.71
+2027-01-02,02/01/2027,Monza,Milan,MS 2,1.95
+2027-01-02,02/01/2027,Monza,Milan,Üst 2.5,1.93
+2027-01-02,02/01/2027,Monza,Milan,Alt 2.5,1.98
+2027-01-02,03/01/2027,Inter,Sassuolo,MS 1,1.24
+2027-01-02,03/01/2027,Inter,Sassuolo,MS X,7.48
+2027-01-02,03/01/2027,Inter,Sassuolo,MS 2,10.23
+2027-01-02,03/01/2027,Inter,Sassuolo,Üst 2.5,1.325
+2027-01-02,03/01/2027,Inter,Sassuolo,Alt 2.5,3.41
+2027-01-02,03/01/2027,Como,Lecce,MS 1,1.26
+2027-01-02,03/01/2027,Como,Lecce,MS X,6.59
+2027-01-02,03/01/2027,Como,Lecce,MS 2,10.6
+2027-01-02,03/01/2027,Como,Lecce,Üst 2.5,1.485
+2027-01-02,03/01/2027,Como,Lecce,Alt 2.5,2.695
+2027-01-02,03/01/2027,Udinese,Atalanta,MS 1,3.51
+2027-01-02,03/01/2027,Udinese,Atalanta,MS X,3.71
+2027-01-02,03/01/2027,Udinese,Atalanta,MS 2,2.1
+2027-01-02,03/01/2027,Udinese,Atalanta,Üst 2.5,1.62
+2027-01-02,03/01/2027,Udinese,Atalanta,Alt 2.5,2.25
+2027-01-02,03/01/2027,Parma,Napoli,MS 1,7.47
+2027-01-02,03/01/2027,Parma,Napoli,MS X,4.95
+2027-01-02,03/01/2027,Parma,Napoli,MS 2,1.43
+2027-01-02,03/01/2027,Parma,Napoli,Üst 2.5,1.625
+2027-01-02,03/01/2027,Parma,Napoli,Alt 2.5,2.24
+2027-01-02,03/01/2027,Bologna,Juventus,MS 1,4.1
+2027-01-02,03/01/2027,Bologna,Juventus,MS X,3.44
+2027-01-02,03/01/2027,Bologna,Juventus,MS 2,2.01
+2027-01-02,03/01/2027,Bologna,Juventus,Üst 2.5,2.12
+2027-01-02,03/01/2027,Bologna,Juventus,Alt 2.5,1.7
+2027-01-02,02/01/2027,Vallecano,Ath Madrid,MS 1,5.24
+2027-01-02,02/01/2027,Vallecano,Ath Madrid,MS X,4.14
+2027-01-02,02/01/2027,Vallecano,Ath Madrid,MS 2,1.67
+2027-01-02,02/01/2027,Vallecano,Ath Madrid,Üst 2.5,1.715
+2027-01-02,02/01/2027,Vallecano,Ath Madrid,Alt 2.5,2.16
+2027-01-02,02/01/2027,Levante,Valencia,MS 1,2.77
+2027-01-02,02/01/2027,Levante,Valencia,MS X,3.24
+2027-01-02,02/01/2027,Levante,Valencia,MS 2,2.82
+2027-01-02,02/01/2027,Levante,Valencia,Üst 2.5,2.03
+2027-01-02,02/01/2027,Levante,Valencia,Alt 2.5,1.78
+2027-01-02,02/01/2027,Sociedad,Osasuna,MS 1,1.67
+2027-01-02,02/01/2027,Sociedad,Osasuna,MS X,4.25
+2027-01-02,02/01/2027,Sociedad,Osasuna,MS 2,5.09
+2027-01-02,02/01/2027,Sociedad,Osasuna,Üst 2.5,1.615
+2027-01-02,02/01/2027,Sociedad,Osasuna,Alt 2.5,2.3
+2027-01-02,02/01/2027,Espanol,Barcelona,MS 1,13.53
+2027-01-02,02/01/2027,Espanol,Barcelona,MS X,8.32
+2027-01-02,02/01/2027,Espanol,Barcelona,MS 2,1.19
+2027-01-02,02/01/2027,Espanol,Barcelona,Üst 2.5,1.265
+2027-01-02,02/01/2027,Espanol,Barcelona,Alt 2.5,3.985
+2027-01-02,03/01/2027,Villarreal,Sevilla,MS 1,1.91
+2027-01-02,03/01/2027,Villarreal,Sevilla,MS X,4.03
+2027-01-02,03/01/2027,Villarreal,Sevilla,MS 2,3.84
+2027-01-02,03/01/2027,Villarreal,Sevilla,Üst 2.5,1.57
+2027-01-02,03/01/2027,Villarreal,Sevilla,Alt 2.5,2.38
+2027-01-02,03/01/2027,Real Madrid,Getafe,MS 1,1.08
+2027-01-02,03/01/2027,Real Madrid,Getafe,MS X,13.72
+2027-01-02,03/01/2027,Real Madrid,Getafe,MS 2,26.94
+2027-01-02,03/01/2027,Real Madrid,Getafe,Üst 2.5,1.325
+2027-01-02,03/01/2027,Real Madrid,Getafe,Alt 2.5,3.41
+2027-01-02,03/01/2027,Malaga,Elche,MS 1,2.53
+2027-01-02,03/01/2027,Malaga,Elche,MS X,3.65
+2027-01-02,03/01/2027,Malaga,Elche,MS 2,2.77
+2027-01-02,03/01/2027,Malaga,Elche,Üst 2.5,1.74
+2027-01-02,03/01/2027,Malaga,Elche,Alt 2.5,2.1
+2027-01-02,03/01/2027,Santander,Ath Bilbao,MS 1,4.23
+2027-01-02,03/01/2027,Santander,Ath Bilbao,MS X,4.59
+2027-01-02,03/01/2027,Santander,Ath Bilbao,MS 2,1.72
+2027-01-02,03/01/2027,Santander,Ath Bilbao,Üst 2.5,1.43
+2027-01-02,03/01/2027,Santander,Ath Bilbao,Alt 2.5,2.88
+2027-01-02,03/01/2027,Celta,La Coruna,MS 1,1.92
+2027-01-02,03/01/2027,Celta,La Coruna,MS X,3.62
+2027-01-02,03/01/2027,Celta,La Coruna,MS 2,4.28
+2027-01-02,03/01/2027,Celta,La Coruna,Üst 2.5,2.1
+2027-01-02,03/01/2027,Celta,La Coruna,Alt 2.5,1.81
+2027-01-02,04/01/2027,Betis,Alaves,MS 1,1.7
+2027-01-02,04/01/2027,Betis,Alaves,MS X,4.27
+2027-01-02,04/01/2027,Betis,Alaves,MS 2,4.71
+2027-01-02,04/01/2027,Betis,Alaves,Üst 2.5,1.62
+2027-01-02,04/01/2027,Betis,Alaves,Alt 2.5,2.3
+2027-01-02,2027-01-15,Gaziantep,Galatasaray,MS 1,6.03
+2027-01-02,2027-01-15,Gaziantep,Galatasaray,MS X,4.9
+2027-01-02,2027-01-15,Gaziantep,Galatasaray,MS 2,1.46
+2027-01-02,2027-01-16,Corum,Konyaspor,MS 1,2.32
+2027-01-02,2027-01-16,Corum,Konyaspor,MS X,3.32
+2027-01-02,2027-01-16,Corum,Konyaspor,MS 2,3.17
+2027-01-02,2027-01-16,Corum,Konyaspor,Üst 2.5,2.03
+2027-01-02,2027-01-16,Corum,Konyaspor,Alt 2.5,1.82
+2027-01-02,2027-01-16,Fenerbahce,Amedspor,MS 1,1.39
+2027-01-02,2027-01-16,Fenerbahce,Amedspor,MS X,5.34
+2027-01-02,2027-01-16,Fenerbahce,Amedspor,MS 2,6.85
+2027-01-02,2027-01-17,Rizespor,Genclerbirligi,MS 1,1.67
+2027-01-02,2027-01-17,Rizespor,Genclerbirligi,MS X,4.12
+2027-01-02,2027-01-17,Rizespor,Genclerbirligi,MS 2,4.79
+2027-01-02,2027-01-17,Rizespor,Genclerbirligi,Üst 2.5,1.63
+2027-01-02,2027-01-17,Rizespor,Genclerbirligi,Alt 2.5,2.17
+2027-01-02,2027-01-17,Kocaelispor,Kasimpasa,MS 1,2.04
+2027-01-02,2027-01-17,Kocaelispor,Kasimpasa,MS X,3.51
+2027-01-02,2027-01-17,Kocaelispor,Kasimpasa,MS 2,3.64
+2027-01-02,2027-01-17,Kocaelispor,Kasimpasa,Üst 2.5,2.0
+2027-01-02,2027-01-17,Kocaelispor,Kasimpasa,Alt 2.5,1.85
+2027-01-02,2027-01-17,Erzurumspor,Trabzonspor,MS 1,4.48
+2027-01-02,2027-01-17,Erzurumspor,Trabzonspor,MS X,4.01
+2027-01-02,2027-01-17,Erzurumspor,Trabzonspor,MS 2,1.73
+2027-01-02,2027-01-17,Erzurumspor,Trabzonspor,Üst 2.5,1.695
+2027-01-02,2027-01-17,Erzurumspor,Trabzonspor,Alt 2.5,2.07
+2027-01-02,2027-01-17,Eyupspor,Samsunspor,MS 1,5.49
+2027-01-02,2027-01-17,Eyupspor,Samsunspor,MS X,4.09
+2027-01-02,2027-01-17,Eyupspor,Samsunspor,MS 2,1.6
+2027-01-02,2027-01-17,Eyupspor,Samsunspor,Üst 2.5,1.83
+2027-01-02,2027-01-17,Eyupspor,Samsunspor,Alt 2.5,2.02
+2027-01-02,2027-01-17,Goztep,Besiktas,MS 1,3.94
+2027-01-02,2027-01-17,Goztep,Besiktas,MS X,3.77
+2027-01-02,2027-01-17,Goztep,Besiktas,MS 2,1.88
+2027-01-02,2027-01-17,Goztep,Besiktas,Üst 2.5,1.65
+2027-01-02,2027-01-17,Goztep,Besiktas,Alt 2.5,2.14
+2027-01-02,2027-01-05,Arsenal,Brentford,MS 1,1.55
+2027-01-02,2027-01-05,Arsenal,Brentford,MS X,4.48
+2027-01-02,2027-01-05,Arsenal,Brentford,MS 2,5.47
+2027-01-02,2027-01-05,Arsenal,Brentford,Üst 2.5,1.56
+2027-01-02,2027-01-05,Arsenal,Brentford,Alt 2.5,2.35
+2027-01-02,2027-01-05,Everton,Aston Villa,MS 1,3.07
+2027-01-02,2027-01-05,Everton,Aston Villa,MS X,3.58
+2027-01-02,2027-01-05,Everton,Aston Villa,MS 2,2.26
+2027-01-02,2027-01-05,Everton,Aston Villa,Üst 2.5,1.76
+2027-01-02,2027-01-05,Everton,Aston Villa,Alt 2.5,2.11
+2027-01-02,2027-01-05,Brighton,Bournemouth,MS 1,1.72
+2027-01-02,2027-01-05,Brighton,Bournemouth,MS X,4.19
+2027-01-02,2027-01-05,Brighton,Bournemouth,MS 2,4.34
+2027-01-02,2027-01-05,Brighton,Bournemouth,Üst 2.5,1.62
+2027-01-02,2027-01-05,Brighton,Bournemouth,Alt 2.5,2.25
+2027-01-02,2027-01-05,Nott'm Forest,Hull,MS 1,1.57
+2027-01-02,2027-01-05,Nott'm Forest,Hull,MS X,4.15
+2027-01-02,2027-01-05,Nott'm Forest,Hull,MS 2,5.74
+2027-01-02,2027-01-05,Nott'm Forest,Hull,Üst 2.5,1.87
+2027-01-02,2027-01-05,Nott'm Forest,Hull,Alt 2.5,1.97
+2027-01-02,2027-01-05,Sunderland,Liverpool,MS 1,4.9
+2027-01-02,2027-01-05,Sunderland,Liverpool,MS X,4.18
+2027-01-02,2027-01-05,Sunderland,Liverpool,MS 2,1.64
+2027-01-02,2027-01-05,Sunderland,Liverpool,Üst 2.5,1.7
+2027-01-02,2027-01-05,Sunderland,Liverpool,Alt 2.5,2.13
+2027-01-02,2027-01-06,Crystal Palace,Chelsea,MS 1,4.27
+2027-01-02,2027-01-06,Crystal Palace,Chelsea,MS X,3.91
+2027-01-02,2027-01-06,Crystal Palace,Chelsea,MS 2,1.78
+2027-01-02,2027-01-06,Crystal Palace,Chelsea,Üst 2.5,1.66
+2027-01-02,2027-01-06,Crystal Palace,Chelsea,Alt 2.5,2.17
+2027-01-02,2027-01-06,Ipswich,Coventry,MS 1,2.25
+2027-01-02,2027-01-06,Ipswich,Coventry,MS X,3.5
+2027-01-02,2027-01-06,Ipswich,Coventry,MS 2,3.15
+2027-01-02,2027-01-06,Ipswich,Coventry,Üst 2.5,1.77
+2027-01-02,2027-01-06,Ipswich,Coventry,Alt 2.5,2.01
+2027-01-02,2027-01-06,Fulham,Tottenham,MS 1,3.44
+2027-01-02,2027-01-06,Fulham,Tottenham,MS X,3.54
+2027-01-02,2027-01-06,Fulham,Tottenham,MS 2,2.11
+2027-01-02,2027-01-06,Fulham,Tottenham,Üst 2.5,1.87
+2027-01-02,2027-01-06,Fulham,Tottenham,Alt 2.5,1.97
+2027-01-02,2027-01-06,Leeds,Man City,MS 1,3.08
+2027-01-02,2027-01-06,Leeds,Man City,MS X,3.64
+2027-01-02,2027-01-06,Leeds,Man City,MS 2,2.23
+2027-01-02,2027-01-06,Leeds,Man City,Üst 2.5,1.72
+2027-01-02,2027-01-06,Leeds,Man City,Alt 2.5,2.09
+2027-01-02,2027-01-07,Man United,Newcastle,MS 1,2.02
+2027-01-02,2027-01-07,Man United,Newcastle,MS X,3.82
+2027-01-02,2027-01-07,Man United,Newcastle,MS 2,3.43
+2027-01-02,2027-01-08,Dortmund,Mainz,MS 1,1.66
+2027-01-02,2027-01-08,Dortmund,Mainz,MS X,4.49
+2027-01-02,2027-01-08,Dortmund,Mainz,MS 2,4.44
+2027-01-02,2027-01-09,FC Koln,Freiburg,MS 1,3.1
+2027-01-02,2027-01-09,FC Koln,Freiburg,MS X,3.52
+2027-01-02,2027-01-09,FC Koln,Freiburg,MS 2,2.27
+2027-01-02,2027-01-09,FC Koln,Freiburg,Üst 2.5,1.705
+2027-01-02,2027-01-09,FC Koln,Freiburg,Alt 2.5,2.095
+2027-01-02,2027-01-09,Stuttgart,Augsburg,MS 1,1.85
+2027-01-02,2027-01-09,Stuttgart,Augsburg,MS X,4.75
+2027-01-02,2027-01-09,Stuttgart,Augsburg,MS 2,3.33
+2027-01-02,2027-01-09,Ein Frankfurt,Schalke 04,MS 1,1.57
+2027-01-02,2027-01-09,Ein Frankfurt,Schalke 04,MS X,4.59
+2027-01-02,2027-01-09,Ein Frankfurt,Schalke 04,MS 2,5.01
+2027-01-02,2027-01-09,Hoffenheim,Elversberg,MS 1,1.64
+2027-01-02,2027-01-09,Hoffenheim,Elversberg,MS X,4.75
+2027-01-02,2027-01-09,Hoffenheim,Elversberg,MS 2,4.35
+2027-01-02,2027-01-09,Paderborn,RB Leipzig,MS 1,5.84
+2027-01-02,2027-01-09,Paderborn,RB Leipzig,MS X,5.15
+2027-01-02,2027-01-09,Paderborn,RB Leipzig,MS 2,1.45
+2027-01-02,2027-01-09,M'gladbach,Bayern Munich,MS 1,7.53
+2027-01-02,2027-01-09,M'gladbach,Bayern Munich,MS X,6.2
+2027-01-02,2027-01-09,M'gladbach,Bayern Munich,MS 2,1.32
+2027-01-02,2027-01-10,Werder Bremen,Union Berlin,MS 1,1.57
+2027-01-02,2027-01-10,Werder Bremen,Union Berlin,MS X,4.67
+2027-01-02,2027-01-10,Werder Bremen,Union Berlin,MS 2,4.98
+2027-01-02,2027-01-10,Hamburg,Leverkusen,MS 1,6.21
+2027-01-02,2027-01-10,Hamburg,Leverkusen,MS X,5.2
+2027-01-02,2027-01-10,Hamburg,Leverkusen,MS 2,1.43
+2027-01-02,2027-01-12,RB Leipzig,Stuttgart,MS 1,1.65
+2027-01-02,2027-01-12,RB Leipzig,Stuttgart,MS X,5.01
+2027-01-02,2027-01-12,RB Leipzig,Stuttgart,MS 2,4.09
+2027-01-02,2027-01-12,FC Koln,Dortmund,MS 1,3.19
+2027-01-02,2027-01-12,FC Koln,Dortmund,MS X,4.01
+2027-01-02,2027-01-12,FC Koln,Dortmund,MS 2,2.06
+2027-01-02,2027-01-12,Augsburg,M'gladbach,MS 1,1.71
+2027-01-02,2027-01-12,Augsburg,M'gladbach,MS X,4.39
+2027-01-02,2027-01-12,Augsburg,M'gladbach,MS 2,4.16
+2027-01-02,2027-01-12,Mainz,Hoffenheim,MS 1,2.68
+2027-01-02,2027-01-12,Mainz,Hoffenheim,MS X,3.75
+2027-01-02,2027-01-12,Mainz,Hoffenheim,MS 2,2.45
+2027-01-02,2027-01-13,Elversberg,Ein Frankfurt,MS 1,2.48
+2027-01-02,2027-01-13,Elversberg,Ein Frankfurt,MS X,3.97
+2027-01-02,2027-01-13,Elversberg,Ein Frankfurt,MS 2,2.55
+2027-01-02,2027-01-13,Bayern Munich,Leverkusen,MS 1,1.68
+2027-01-02,2027-01-13,Bayern Munich,Leverkusen,MS X,4.98
+2027-01-02,2027-01-13,Bayern Munich,Leverkusen,MS 2,3.91
+2027-01-02,2027-01-13,Freiburg,Hamburg,MS 1,1.43
+2027-01-02,2027-01-13,Freiburg,Hamburg,MS X,4.86
+2027-01-02,2027-01-13,Freiburg,Hamburg,MS 2,6.7
+2027-01-02,2027-01-13,Freiburg,Hamburg,Üst 2.5,1.605
+2027-01-02,2027-01-13,Freiburg,Hamburg,Alt 2.5,2.25
+2027-01-02,2027-01-13,Union Berlin,Paderborn,MS 1,2.48
+2027-01-02,2027-01-13,Union Berlin,Paderborn,MS X,3.69
+2027-01-02,2027-01-13,Union Berlin,Paderborn,MS 2,2.68
+2027-01-02,2027-01-13,Union Berlin,Paderborn,Üst 2.5,1.6
+2027-01-02,2027-01-13,Union Berlin,Paderborn,Alt 2.5,2.265
+2027-01-02,2027-01-14,Schalke 04,Werder Bremen,MS 1,2.59
+2027-01-02,2027-01-14,Schalke 04,Werder Bremen,MS X,3.61
+2027-01-02,2027-01-14,Schalke 04,Werder Bremen,MS 2,2.61
+2027-01-02,2027-01-14,Schalke 04,Werder Bremen,Üst 2.5,1.63
+2027-01-02,2027-01-14,Schalke 04,Werder Bremen,Alt 2.5,2.2
+2027-01-02,2027-01-08,Elche,Getafe,MS 1,2.64
+2027-01-02,2027-01-08,Elche,Getafe,MS X,2.99
+2027-01-02,2027-01-08,Elche,Getafe,MS 2,3.0
+2027-01-02,2027-01-08,Elche,Getafe,Üst 2.5,2.465
+2027-01-02,2027-01-08,Elche,Getafe,Alt 2.5,1.54
+2027-01-02,2027-01-09,Ath Madrid,Santander,MS 1,1.2
+2027-01-02,2027-01-09,Ath Madrid,Santander,MS X,7.52
+2027-01-02,2027-01-09,Ath Madrid,Santander,MS 2,10.71
+2027-01-02,2027-01-09,La Coruna,Vallecano,MS 1,2.38
+2027-01-02,2027-01-09,La Coruna,Vallecano,MS X,3.46
+2027-01-02,2027-01-09,La Coruna,Vallecano,MS 2,2.96
+2027-01-02,2027-01-09,La Coruna,Vallecano,Üst 2.5,1.98
+2027-01-02,2027-01-09,La Coruna,Vallecano,Alt 2.5,1.86
+2027-01-02,2027-01-09,Real Madrid,Levante,MS 1,1.06
+2027-01-02,2027-01-09,Real Madrid,Levante,MS X,16.18
+2027-01-02,2027-01-09,Real Madrid,Levante,MS 2,24.45
+2027-01-02,2027-01-10,Alaves,Sociedad,MS 1,2.36
+2027-01-02,2027-01-10,Alaves,Sociedad,MS X,3.66
+2027-01-02,2027-01-10,Alaves,Sociedad,MS 2,2.85
+2027-01-02,2027-01-10,Alaves,Sociedad,Üst 2.5,1.7
+2027-01-02,2027-01-10,Alaves,Sociedad,Alt 2.5,2.15
+2027-01-02,2027-01-10,Espanol,Betis,MS 1,3.0
+2027-01-02,2027-01-10,Espanol,Betis,MS X,3.49
+2027-01-02,2027-01-10,Espanol,Betis,MS 2,2.34
+2027-01-02,2027-01-10,Espanol,Betis,Üst 2.5,1.72
+2027-01-02,2027-01-10,Espanol,Betis,Alt 2.5,2.1
+2027-01-02,2027-01-10,Valencia,Malaga,MS 1,1.66
+2027-01-02,2027-01-10,Valencia,Malaga,MS X,3.87
+2027-01-02,2027-01-10,Valencia,Malaga,MS 2,5.26
+2027-01-02,2027-01-10,Valencia,Malaga,Üst 2.5,1.94
+2027-01-02,2027-01-10,Valencia,Malaga,Alt 2.5,1.89
+2027-01-02,2027-01-10,Ath Bilbao,Villarreal,MS 1,1.93
+2027-01-02,2027-01-10,Ath Bilbao,Villarreal,MS X,3.96
+2027-01-02,2027-01-10,Ath Bilbao,Villarreal,MS 2,3.59
+2027-01-02,2027-01-10,Ath Bilbao,Villarreal,Üst 2.5,1.56
+2027-01-02,2027-01-10,Ath Bilbao,Villarreal,Alt 2.5,2.385
+2027-01-02,2027-01-10,Osasuna,Barcelona,MS 1,10.0
+2027-01-02,2027-01-10,Osasuna,Barcelona,MS X,6.5
+2027-01-02,2027-01-10,Osasuna,Barcelona,MS 2,1.24
+2027-01-02,2027-01-11,Sevilla,Celta,MS 1,1.87
+2027-01-02,2027-01-11,Sevilla,Celta,MS X,3.57
+2027-01-02,2027-01-11,Sevilla,Celta,MS 2,4.23
+2027-01-02,2027-01-11,Sevilla,Celta,Üst 2.5,2.03
+2027-01-02,2027-01-11,Sevilla,Celta,Alt 2.5,1.77
+2027-01-02,2027-01-05,Venezia,Roma,MS 1,6.0
+2027-01-02,2027-01-05,Venezia,Roma,MS X,4.63
+2027-01-02,2027-01-05,Venezia,Roma,MS 2,1.49
+2027-01-02,2027-01-05,Venezia,Roma,Üst 2.5,1.57
+2027-01-02,2027-01-05,Venezia,Roma,Alt 2.5,2.45
+2027-01-02,2027-01-05,Genoa,Monza,MS 1,2.4
+2027-01-02,2027-01-05,Genoa,Monza,MS X,3.28
+2027-01-02,2027-01-05,Genoa,Monza,MS 2,3.08
+2027-01-02,2027-01-05,Genoa,Monza,Üst 2.5,2.08
+2027-01-02,2027-01-05,Genoa,Monza,Alt 2.5,1.72
+2027-01-02,2027-01-05,Milan,Fiorentina,MS 1,1.75
+2027-01-02,2027-01-05,Milan,Fiorentina,MS X,4.02
+2027-01-02,2027-01-05,Milan,Fiorentina,MS 2,4.32
+2027-01-02,2027-01-05,Milan,Fiorentina,Üst 2.5,1.74
+2027-01-02,2027-01-05,Milan,Fiorentina,Alt 2.5,2.07
+2027-01-02,2027-01-06,Juventus,Torino,MS 1,1.49
+2027-01-02,2027-01-06,Juventus,Torino,MS X,4.37
+2027-01-02,2027-01-06,Juventus,Torino,MS 2,6.57
+2027-01-02,2027-01-06,Juventus,Torino,Üst 2.5,1.87
+2027-01-02,2027-01-06,Juventus,Torino,Alt 2.5,1.96
+2027-01-02,2027-01-06,Frosinone,Bologna,MS 1,2.34
+2027-01-02,2027-01-06,Frosinone,Bologna,MS X,3.85
+2027-01-02,2027-01-06,Frosinone,Bologna,MS 2,2.78
+2027-01-02,2027-01-06,Lecce,Parma,MS 1,2.03
+2027-01-02,2027-01-06,Lecce,Parma,MS X,3.33
+2027-01-02,2027-01-06,Lecce,Parma,MS 2,3.93
+2027-01-02,2027-01-06,Lecce,Parma,Üst 2.5,2.04
+2027-01-02,2027-01-06,Lecce,Parma,Alt 2.5,1.76
+2027-01-02,2027-01-06,Atalanta,Como,MS 1,3.16
+2027-01-02,2027-01-06,Atalanta,Como,MS X,3.75
+2027-01-02,2027-01-06,Atalanta,Como,MS 2,2.16
+2027-01-02,2027-01-06,Lazio,Inter,MS 1,2.63
+2027-01-02,2027-01-06,Lazio,Inter,MS X,3.62
+2027-01-02,2027-01-06,Lazio,Inter,MS 2,2.56
+2027-01-02,2027-01-06,Lazio,Inter,Üst 2.5,1.56
+2027-01-02,2027-01-06,Lazio,Inter,Alt 2.5,2.28
+2027-01-02,2027-01-07,Sassuolo,Udinese,MS 1,2.29
+2027-01-02,2027-01-07,Sassuolo,Udinese,MS X,3.47
+2027-01-02,2027-01-07,Sassuolo,Udinese,MS 2,3.11
+2027-01-02,2027-01-07,Sassuolo,Udinese,Üst 2.5,1.9
+2027-01-02,2027-01-07,Sassuolo,Udinese,Alt 2.5,1.93
+2027-01-02,2027-01-07,Napoli,Cagliari,MS 1,1.4
+2027-01-02,2027-01-07,Napoli,Cagliari,MS X,4.88
+2027-01-02,2027-01-07,Napoli,Cagliari,MS 2,7.57
+2027-01-02,2027-01-07,Napoli,Cagliari,Üst 2.5,1.71
+2027-01-02,2027-01-07,Napoli,Cagliari,Alt 2.5,2.11
+2027-01-02,2027-01-15,Marseille,Lille,MS 1,2.3
+2027-01-02,2027-01-15,Marseille,Lille,MS X,3.49
+2027-01-02,2027-01-15,Marseille,Lille,MS 2,3.06
+2027-01-02,2027-01-15,Marseille,Lille,Üst 2.5,1.84
+2027-01-02,2027-01-15,Marseille,Lille,Alt 2.5,2.0
+2027-01-02,2027-01-16,Angers,Paris SG,MS 1,12.61
+2027-01-02,2027-01-16,Angers,Paris SG,MS X,8.17
+2027-01-02,2027-01-16,Angers,Paris SG,MS 2,1.17
+2027-01-02,2027-01-16,Auxerre,Troyes,MS 1,2.69
+2027-01-02,2027-01-16,Auxerre,Troyes,MS X,3.63
+2027-01-02,2027-01-16,Auxerre,Troyes,MS 2,2.5
+2027-01-02,2027-01-16,Auxerre,Troyes,Üst 2.5,1.84
+2027-01-02,2027-01-16,Auxerre,Troyes,Alt 2.5,2.0
+2027-01-02,2027-01-16,Nice,Le Havre,MS 1,1.51
+2027-01-02,2027-01-16,Nice,Le Havre,MS X,4.46
+2027-01-02,2027-01-16,Nice,Le Havre,MS 2,5.94
+2027-01-02,2027-01-16,Nice,Le Havre,Üst 2.5,1.565
+2027-01-02,2027-01-16,Nice,Le Havre,Alt 2.5,2.375
+2027-01-02,2027-01-16,Strasbourg,Le Mans,MS 1,1.72
+2027-01-02,2027-01-16,Strasbourg,Le Mans,MS X,3.91
+2027-01-02,2027-01-16,Strasbourg,Le Mans,MS 2,4.67
+2027-01-02,2027-01-16,Strasbourg,Le Mans,Üst 2.5,1.765
+2027-01-02,2027-01-16,Strasbourg,Le Mans,Alt 2.5,2.02
+2027-01-02,2027-01-16,Rennes,Lens,MS 1,2.17
+2027-01-02,2027-01-16,Rennes,Lens,MS X,3.88
+2027-01-02,2027-01-16,Rennes,Lens,MS 2,3.04
+2027-01-02,2027-01-17,Paris FC,Toulouse,MS 1,1.68
+2027-01-02,2027-01-17,Paris FC,Toulouse,MS X,4.26
+2027-01-02,2027-01-17,Paris FC,Toulouse,MS 2,4.51
+2027-01-02,2027-01-17,Paris FC,Toulouse,Üst 2.5,1.585
+2027-01-02,2027-01-17,Paris FC,Toulouse,Alt 2.5,2.3
+2027-01-02,2027-01-17,Monaco,Brest,MS 1,1.63
+2027-01-02,2027-01-17,Monaco,Brest,MS X,4.23
+2027-01-02,2027-01-17,Monaco,Brest,MS 2,4.94
+2027-01-02,2027-01-17,Monaco,Brest,Üst 2.5,1.59
+2027-01-02,2027-01-17,Monaco,Brest,Alt 2.5,2.335
+2027-01-02,2027-01-17,Lyon,Lorient,MS 1,1.83
+2027-01-02,2027-01-17,Lyon,Lorient,MS X,3.67
+2027-01-02,2027-01-17,Lyon,Lorient,MS 2,4.34
+2027-01-02,2027-01-17,Lyon,Lorient,Üst 2.5,1.95
+2027-01-02,2027-01-17,Lyon,Lorient,Alt 2.5,1.88
+2027-01-02,01/01/2027,Millwall,Wolves,MS 1,3.4
+2027-01-02,01/01/2027,Millwall,Wolves,MS X,3.5
+2027-01-02,01/01/2027,Millwall,Wolves,MS 2,2.05
+2027-01-02,01/01/2027,Birmingham,Portsmouth,MS 1,1.73
+2027-01-02,01/01/2027,Birmingham,Portsmouth,MS X,3.6
+2027-01-02,01/01/2027,Birmingham,Portsmouth,MS 2,4.5
+2027-01-02,01/01/2027,Bristol City,West Ham,MS 1,5.0
+2027-01-02,01/01/2027,Bristol City,West Ham,MS X,3.8
+2027-01-02,01/01/2027,Bristol City,West Ham,MS 2,1.62
+2027-01-02,01/01/2027,Derby,Blackburn,MS 1,2.3
+2027-01-02,01/01/2027,Derby,Blackburn,MS X,3.4
+2027-01-02,01/01/2027,Derby,Blackburn,MS 2,2.9
+2027-01-02,01/01/2027,Middlesbrough,Preston,MS 1,1.29
+2027-01-02,01/01/2027,Middlesbrough,Preston,MS X,5.75
+2027-01-02,01/01/2027,Middlesbrough,Preston,MS 2,9.0
+2027-01-02,01/01/2027,Norwich,Lincoln,MS 1,1.62
+2027-01-02,01/01/2027,Norwich,Lincoln,MS X,4.0
+2027-01-02,01/01/2027,Norwich,Lincoln,MS 2,5.0
+2027-01-02,01/01/2027,Southampton,Cardiff,MS 1,1.91
+2027-01-02,01/01/2027,Southampton,Cardiff,MS X,4.1
+2027-01-02,01/01/2027,Southampton,Cardiff,MS 2,3.3
+2027-01-02,01/01/2027,Swansea,Charlton,MS 1,1.53
+2027-01-02,01/01/2027,Swansea,Charlton,MS X,4.33
+2027-01-02,01/01/2027,Swansea,Charlton,MS 2,5.5
+2027-01-02,01/01/2027,Watford,QPR,MS 1,2.8
+2027-01-02,01/01/2027,Watford,QPR,MS X,3.4
+2027-01-02,01/01/2027,Watford,QPR,MS 2,2.37
+2027-01-02,01/01/2027,West Brom,Stoke,MS 1,2.2
+2027-01-02,01/01/2027,West Brom,Stoke,MS X,3.3
+2027-01-02,01/01/2027,West Brom,Stoke,MS 2,3.2
+2027-01-02,01/01/2027,Wrexham,Bolton,MS 1,1.91
+2027-01-02,01/01/2027,Wrexham,Bolton,MS X,3.5
+2027-01-02,01/01/2027,Wrexham,Bolton,MS 2,3.9
+2027-01-02,01/01/2027,Burnley,Sheffield United,MS 1,3.2
+2027-01-02,01/01/2027,Burnley,Sheffield United,MS X,3.4
+2027-01-02,01/01/2027,Burnley,Sheffield United,MS 2,2.2
+2027-01-02,01/01/2027,AFC Wimbledon,Peterboro,MS 1,2.9
+2027-01-02,01/01/2027,AFC Wimbledon,Peterboro,MS X,3.6
+2027-01-02,01/01/2027,AFC Wimbledon,Peterboro,MS 2,2.2
+2027-01-02,01/01/2027,Barnsley,Notts County,MS 1,2.55
+2027-01-02,01/01/2027,Barnsley,Notts County,MS X,3.5
+2027-01-02,01/01/2027,Barnsley,Notts County,MS 2,2.5
+2027-01-02,01/01/2027,Blackpool,Doncaster,MS 1,2.88
+2027-01-02,01/01/2027,Blackpool,Doncaster,MS X,3.5
+2027-01-02,01/01/2027,Blackpool,Doncaster,MS 2,2.25
+2027-01-02,01/01/2027,Bromley,Stevenage,MS 1,3.0
+2027-01-02,01/01/2027,Bromley,Stevenage,MS X,3.3
+2027-01-02,01/01/2027,Bromley,Stevenage,MS 2,2.25
+2027-01-02,01/01/2027,Leyton Orient,Oxford,MS 1,2.6
+2027-01-02,01/01/2027,Leyton Orient,Oxford,MS X,3.4
+2027-01-02,01/01/2027,Leyton Orient,Oxford,MS 2,2.5
+2027-01-02,01/01/2027,Reading,Milton Keynes Dons,MS 1,1.8
+2027-01-02,01/01/2027,Reading,Milton Keynes Dons,MS X,3.75
+2027-01-02,01/01/2027,Reading,Milton Keynes Dons,MS 2,3.8
+2027-01-02,01/01/2027,Sheffield Weds,Huddersfield,MS 1,3.1
+2027-01-02,01/01/2027,Sheffield Weds,Huddersfield,MS X,3.6
+2027-01-02,01/01/2027,Sheffield Weds,Huddersfield,MS 2,2.05
+2027-01-02,01/01/2027,Wigan,Bradford,MS 1,3.13
+2027-01-02,01/01/2027,Wigan,Bradford,MS X,3.3
+2027-01-02,01/01/2027,Wigan,Bradford,MS 2,2.2
+2027-01-02,01/01/2027,Wycombe,Leicester,MS 1,2.9
+2027-01-02,01/01/2027,Wycombe,Leicester,MS X,3.6
+2027-01-02,01/01/2027,Wycombe,Leicester,MS 2,2.2
+2027-01-02,02/01/2027,Cambridge,Mansfield,MS 1,2.2
+2027-01-02,02/01/2027,Cambridge,Mansfield,MS X,3.3
+2027-01-02,02/01/2027,Cambridge,Mansfield,MS 2,3.1
+2027-01-02,02/01/2027,Plymouth,Luton,MS 1,3.5
+2027-01-02,02/01/2027,Plymouth,Luton,MS X,3.75
+2027-01-02,02/01/2027,Plymouth,Luton,MS 2,1.91
+2027-01-02,02/01/2027,Stockport,Burton,MS 1,1.25
+2027-01-02,02/01/2027,Stockport,Burton,MS X,6.0
+2027-01-02,02/01/2027,Stockport,Burton,MS 2,9.5
+2027-01-02,01/01/2027,Accrington,Shrewsbury,MS 1,2.0
+2027-01-02,01/01/2027,Accrington,Shrewsbury,MS X,3.3
+2027-01-02,01/01/2027,Accrington,Shrewsbury,MS 2,3.5
+2027-01-02,01/01/2027,Colchester,Rotherham,MS 1,2.3
+2027-01-02,01/01/2027,Colchester,Rotherham,MS X,3.2
+2027-01-02,01/01/2027,Colchester,Rotherham,MS 2,3.0
+2027-01-02,01/01/2027,Crewe,Oldham,MS 1,2.4
+2027-01-02,01/01/2027,Crewe,Oldham,MS X,3.3
+2027-01-02,01/01/2027,Crewe,Oldham,MS 2,2.8
+2027-01-02,01/01/2027,Grimsby,Tranmere,MS 1,1.7
+2027-01-02,01/01/2027,Grimsby,Tranmere,MS X,3.8
+2027-01-02,01/01/2027,Grimsby,Tranmere,MS 2,4.1
+2027-01-02,01/01/2027,Newport County,Barnet,MS 1,2.8
+2027-01-02,01/01/2027,Newport County,Barnet,MS X,3.4
+2027-01-02,01/01/2027,Newport County,Barnet,MS 2,2.3
+2027-01-02,01/01/2027,Port Vale,Fleetwood Town,MS 1,2.0
+2027-01-02,01/01/2027,Port Vale,Fleetwood Town,MS X,3.3
+2027-01-02,01/01/2027,Port Vale,Fleetwood Town,MS 2,3.5
+2027-01-02,01/01/2027,Rochdale,Chesterfield,MS 1,5.0
+2027-01-02,01/01/2027,Rochdale,Chesterfield,MS X,4.2
+2027-01-02,01/01/2027,Rochdale,Chesterfield,MS 2,1.57
+2027-01-02,01/01/2027,Swindon,Crawley Town,MS 1,1.91
+2027-01-02,01/01/2027,Swindon,Crawley Town,MS X,3.6
+2027-01-02,01/01/2027,Swindon,Crawley Town,MS 2,3.6
+2027-01-02,01/01/2027,Walsall,Cheltenham,MS 1,1.5
+2027-01-02,01/01/2027,Walsall,Cheltenham,MS X,4.33
+2027-01-02,01/01/2027,Walsall,Cheltenham,MS 2,5.0
+2027-01-02,01/01/2027,York,Salford,MS 1,2.1
+2027-01-02,01/01/2027,York,Salford,MS X,3.7
+2027-01-02,01/01/2027,York,Salford,MS 2,2.9
+2027-01-02,02/01/2027,Gillingham,Exeter,MS 1,2.2
+2027-01-02,02/01/2027,Gillingham,Exeter,MS X,3.25
+2027-01-02,02/01/2027,Gillingham,Exeter,MS 2,3.1
+2027-01-02,02/01/2027,Northampton,Bristol Rvs,MS 1,2.63
+2027-01-02,02/01/2027,Northampton,Bristol Rvs,MS X,3.1
+2027-01-02,02/01/2027,Northampton,Bristol Rvs,MS 2,2.63
+2027-01-02,02/01/2027,Wealdstone,Aldershot,MS 1,1.65
+2027-01-02,02/01/2027,Wealdstone,Aldershot,MS X,3.8
+2027-01-02,02/01/2027,Wealdstone,Aldershot,MS 2,4.33
+2027-01-02,02/01/2027,Altrincham,Yeovil,MS 1,2.1
+2027-01-02,02/01/2027,Altrincham,Yeovil,MS X,3.5
+2027-01-02,02/01/2027,Altrincham,Yeovil,MS 2,3.0
+2027-01-02,02/01/2027,Boston Utd,Eastleigh,MS 1,2.2
+2027-01-02,02/01/2027,Boston Utd,Eastleigh,MS X,3.4
+2027-01-02,02/01/2027,Boston Utd,Eastleigh,MS 2,2.8
+2027-01-02,02/01/2027,Carlisle,Solihull,MS 1,1.4
+2027-01-02,02/01/2027,Carlisle,Solihull,MS X,4.6
+2027-01-02,02/01/2027,Carlisle,Solihull,MS 2,6.0
+2027-01-02,02/01/2027,Forest Green,Barrow,MS 1,2.05
+2027-01-02,02/01/2027,Forest Green,Barrow,MS X,3.5
+2027-01-02,02/01/2027,Forest Green,Barrow,MS 2,3.1
+2027-01-02,02/01/2027,Fylde,Boreham Wood,MS 1,4.0
+2027-01-02,02/01/2027,Fylde,Boreham Wood,MS X,4.2
+2027-01-02,02/01/2027,Fylde,Boreham Wood,MS 2,1.65
+2027-01-02,02/01/2027,Halifax,Southend,MS 1,2.45
+2027-01-02,02/01/2027,Halifax,Southend,MS X,3.75
+2027-01-02,02/01/2027,Halifax,Southend,MS 2,2.38
+2027-01-02,02/01/2027,Hornchurch,Hartlepool,MS 1,2.55
+2027-01-02,02/01/2027,Hornchurch,Hartlepool,MS X,3.25
+2027-01-02,02/01/2027,Hornchurch,Hartlepool,MS 2,2.45
+2027-01-02,02/01/2027,Sutton,Harrogate,MS 1,3.2
+2027-01-02,02/01/2027,Sutton,Harrogate,MS X,3.3
+2027-01-02,02/01/2027,Sutton,Harrogate,MS 2,2.05
+2027-01-02,02/01/2027,Tamworth,Gateshead,MS 1,1.6
+2027-01-02,02/01/2027,Tamworth,Gateshead,MS X,4.0
+2027-01-02,02/01/2027,Tamworth,Gateshead,MS 2,4.5
+2027-01-02,02/01/2027,Woking,Scunthorpe,MS 1,1.9
+2027-01-02,02/01/2027,Woking,Scunthorpe,MS X,3.75
+2027-01-02,02/01/2027,Woking,Scunthorpe,MS 2,3.3
+2027-01-02,02/01/2027,Worthing,Kidderminster,MS 1,1.85
+2027-01-02,02/01/2027,Worthing,Kidderminster,MS X,3.6
+2027-01-02,02/01/2027,Worthing,Kidderminster,MS 2,3.6
+2027-01-02,02/01/2027,Clermont,Pau FC,MS 1,3.13
+2027-01-02,02/01/2027,Clermont,Pau FC,MS X,3.28
+2027-01-02,02/01/2027,Clermont,Pau FC,MS 2,2.43
+2027-01-02,02/01/2027,Clermont,Pau FC,Üst 2.5,1.98
+2027-01-02,02/01/2027,Clermont,Pau FC,Alt 2.5,1.74
+2027-01-02,02/01/2027,Dijon,Nantes,MS 1,2.66
+2027-01-02,02/01/2027,Dijon,Nantes,MS X,3.31
+2027-01-02,02/01/2027,Dijon,Nantes,MS 2,2.8
+2027-01-02,02/01/2027,Dijon,Nantes,Üst 2.5,2.07
+2027-01-02,02/01/2027,Dijon,Nantes,Alt 2.5,1.813
+2027-01-02,02/01/2027,Dunkerque,Boulogne,MS 1,2.76
+2027-01-02,02/01/2027,Dunkerque,Boulogne,MS X,3.49
+2027-01-02,02/01/2027,Dunkerque,Boulogne,MS 2,2.59
+2027-01-02,02/01/2027,Dunkerque,Boulogne,Üst 2.5,1.917
+2027-01-02,02/01/2027,Dunkerque,Boulogne,Alt 2.5,1.952
+2027-01-02,02/01/2027,Grenoble,Sochaux,MS 1,2.66
+2027-01-02,02/01/2027,Grenoble,Sochaux,MS X,3.09
+2027-01-02,02/01/2027,Grenoble,Sochaux,MS 2,2.97
+2027-01-02,02/01/2027,Grenoble,Sochaux,Üst 2.5,2.3
+2027-01-02,02/01/2027,Grenoble,Sochaux,Alt 2.5,1.55
+2027-01-02,02/01/2027,Montpellier,Guingamp,MS 1,2.0
+2027-01-02,02/01/2027,Montpellier,Guingamp,MS X,3.66
+2027-01-02,02/01/2027,Montpellier,Guingamp,MS 2,3.78
+2027-01-02,02/01/2027,Montpellier,Guingamp,Üst 2.5,1.87
+2027-01-02,02/01/2027,Montpellier,Guingamp,Alt 2.5,2.0
+2027-01-02,02/01/2027,Rodez,Red Star,MS 1,2.66
+2027-01-02,02/01/2027,Rodez,Red Star,MS X,3.44
+2027-01-02,02/01/2027,Rodez,Red Star,MS 2,2.71
+2027-01-02,02/01/2027,Rodez,Red Star,Üst 2.5,1.58
+2027-01-02,02/01/2027,Rodez,Red Star,Alt 2.5,2.23
+2027-01-02,04/01/2027,Annecy,St Etienne,MS 1,4.69
+2027-01-02,04/01/2027,Annecy,St Etienne,MS X,3.98
+2027-01-02,04/01/2027,Annecy,St Etienne,MS 2,1.685
+2027-01-02,04/01/2027,Annecy,St Etienne,Üst 2.5,1.67
+2027-01-02,04/01/2027,Annecy,St Etienne,Alt 2.5,2.05
+2027-01-02,04/01/2027,Metz,Nancy,MS 1,3.08
+2027-01-02,04/01/2027,Metz,Nancy,MS X,3.5
+2027-01-02,04/01/2027,Metz,Nancy,MS 2,2.26
+2027-01-02,04/01/2027,Metz,Nancy,Üst 2.5,1.935
+2027-01-02,04/01/2027,Metz,Nancy,Alt 2.5,1.885
+2027-01-02,04/01/2027,Reims,Laval,MS 1,1.758
+2027-01-02,04/01/2027,Reims,Laval,MS X,4.01
+2027-01-02,04/01/2027,Reims,Laval,MS 2,4.19
+2027-01-02,04/01/2027,Reims,Laval,Üst 2.5,1.67
+2027-01-02,04/01/2027,Reims,Laval,Alt 2.5,2.05
+2027-01-02,02/01/2027,Sp Lisbon,Santa Clara,MS 1,1.376
+2027-01-02,02/01/2027,Sp Lisbon,Santa Clara,MS X,5.29
+2027-01-02,02/01/2027,Sp Lisbon,Santa Clara,MS 2,8.36
+2027-01-02,02/01/2027,Sp Lisbon,Santa Clara,Üst 2.5,1.61
+2027-01-02,02/01/2027,Sp Lisbon,Santa Clara,Alt 2.5,2.235
+2027-01-02,03/01/2027,Moreirense,Academico Viseu,MS 1,2.65
+2027-01-02,03/01/2027,Moreirense,Academico Viseu,MS X,3.21
+2027-01-02,03/01/2027,Moreirense,Academico Viseu,MS 2,2.79
+2027-01-02,03/01/2027,Moreirense,Academico Viseu,Üst 2.5,2.0
+2027-01-02,03/01/2027,Moreirense,Academico Viseu,Alt 2.5,1.75
+2027-01-02,03/01/2027,Guimaraes,Rio Ave,MS 1,1.565
+2027-01-02,03/01/2027,Guimaraes,Rio Ave,MS X,4.24
+2027-01-02,03/01/2027,Guimaraes,Rio Ave,MS 2,5.61
+2027-01-02,03/01/2027,Guimaraes,Rio Ave,Üst 2.5,1.67
+2027-01-02,03/01/2027,Guimaraes,Rio Ave,Alt 2.5,2.1
+2027-01-02,04/01/2027,Estoril,Maritimo,MS 1,2.15
+2027-01-02,04/01/2027,Estoril,Maritimo,MS X,3.62
+2027-01-02,04/01/2027,Estoril,Maritimo,MS 2,3.26
+2027-01-02,04/01/2027,Estoril,Maritimo,Üst 2.5,1.893
+2027-01-02,04/01/2027,Estoril,Maritimo,Alt 2.5,1.943
+2027-01-02,02/01/2027,Dundee,Dundee United,MS 1,3.14
+2027-01-02,02/01/2027,Dundee,Dundee United,MS X,3.48
+2027-01-02,02/01/2027,Dundee,Dundee United,MS 2,2.36
+2027-01-02,02/01/2027,Dundee,Dundee United,Üst 2.5,1.855
+2027-01-02,02/01/2027,Dundee,Dundee United,Alt 2.5,2.04
+2027-01-02,02/01/2027,Falkirk,Hibernian,MS 1,2.71
+2027-01-02,02/01/2027,Falkirk,Hibernian,MS X,3.75
+2027-01-02,02/01/2027,Falkirk,Hibernian,MS 2,2.54
+2027-01-02,02/01/2027,Falkirk,Hibernian,Üst 2.5,1.73
+2027-01-02,02/01/2027,Falkirk,Hibernian,Alt 2.5,2.05
+2027-01-02,02/01/2027,Hearts,Kilmarnock,MS 1,1.341
+2027-01-02,02/01/2027,Hearts,Kilmarnock,MS X,5.86
+2027-01-02,02/01/2027,Hearts,Kilmarnock,MS 2,8.4
+2027-01-02,02/01/2027,Motherwell,St Johnstone,MS 1,2.17
+2027-01-02,02/01/2027,Motherwell,St Johnstone,MS X,3.55
+2027-01-02,02/01/2027,Motherwell,St Johnstone,MS 2,3.47
+2027-01-02,02/01/2027,Motherwell,St Johnstone,Üst 2.5,1.962
+2027-01-02,02/01/2027,Motherwell,St Johnstone,Alt 2.5,1.926
+2027-01-02,03/01/2027,Rangers,Celtic,MS 1,1.8
+2027-01-02,03/01/2027,Rangers,Celtic,MS X,3.73
+2027-01-02,03/01/2027,Rangers,Celtic,MS 2,4.4
+2027-01-02,03/01/2027,Rangers,Celtic,Üst 2.5,1.545
+2027-01-02,03/01/2027,Rangers,Celtic,Alt 2.5,2.43
+2027-01-02,03/01/2027,St Mirren,Aberdeen,MS 1,2.41
+2027-01-02,03/01/2027,St Mirren,Aberdeen,MS X,3.51
+2027-01-02,03/01/2027,St Mirren,Aberdeen,MS 2,2.88
+2027-01-02,03/01/2027,St Mirren,Aberdeen,Üst 2.5,1.7
+2027-01-02,03/01/2027,St Mirren,Aberdeen,Alt 2.5,2.1
+2027-01-02,02/01/2027,Inverness C,Dunfermline,MS 1,3.0
+2027-01-02,02/01/2027,Inverness C,Dunfermline,MS X,3.1
+2027-01-02,02/01/2027,Inverness C,Dunfermline,MS 2,2.2
+2027-01-02,02/01/2027,Morton,Livingston,MS 1,5.0
+2027-01-02,02/01/2027,Morton,Livingston,MS X,3.8
+2027-01-02,02/01/2027,Morton,Livingston,MS 2,1.53
+2027-01-02,02/01/2027,Queens Park,Ayr,MS 1,4.1
+2027-01-02,02/01/2027,Queens Park,Ayr,MS X,3.6
+2027-01-02,02/01/2027,Queens Park,Ayr,MS 2,1.71
+2027-01-02,02/01/2027,Raith Rvs,Arbroath,MS 1,1.6
+2027-01-02,02/01/2027,Raith Rvs,Arbroath,MS X,3.5
+2027-01-02,02/01/2027,Raith Rvs,Arbroath,MS 2,5.0
+2027-01-02,02/01/2027,Stenhousemuir,Partick,MS 1,5.75
+2027-01-02,02/01/2027,Stenhousemuir,Partick,MS X,4.0
+2027-01-02,02/01/2027,Stenhousemuir,Partick,MS 2,1.44
+2027-01-02,02/01/2027,Airdrie Utd,East Kilbride,MS 1,2.6
+2027-01-02,02/01/2027,Airdrie Utd,East Kilbride,MS X,3.6
+2027-01-02,02/01/2027,Airdrie Utd,East Kilbride,MS 2,2.3
+2027-01-02,02/01/2027,East Fife,Hamilton,MS 1,4.2
+2027-01-02,02/01/2027,East Fife,Hamilton,MS X,3.4
+2027-01-02,02/01/2027,East Fife,Hamilton,MS 2,1.7
+2027-01-02,02/01/2027,Montrose,Cove Rangers,MS 1,2.45
+2027-01-02,02/01/2027,Montrose,Cove Rangers,MS X,3.4
+2027-01-02,02/01/2027,Montrose,Cove Rangers,MS 2,2.45
+2027-01-02,02/01/2027,Peterhead,Ross County,MS 1,7.5
+2027-01-02,02/01/2027,Peterhead,Ross County,MS X,5.0
+2027-01-02,02/01/2027,Peterhead,Ross County,MS 2,1.29
+2027-01-02,02/01/2027,Queen of Sth,Alloa,MS 1,2.5
+2027-01-02,02/01/2027,Queen of Sth,Alloa,MS X,3.6
+2027-01-02,02/01/2027,Queen of Sth,Alloa,MS 2,2.3
+2027-01-02,02/01/2027,Annan Athletic,Spartans,MS 1,2.9
+2027-01-02,02/01/2027,Annan Athletic,Spartans,MS X,3.5
+2027-01-02,02/01/2027,Annan Athletic,Spartans,MS 2,2.1
+2027-01-02,02/01/2027,Clyde,Stranraer,MS 1,2.05
+2027-01-02,02/01/2027,Clyde,Stranraer,MS X,3.5
+2027-01-02,02/01/2027,Clyde,Stranraer,MS 2,3.0
+2027-01-02,02/01/2027,Edinburgh City,Elgin,MS 1,2.8
+2027-01-02,02/01/2027,Edinburgh City,Elgin,MS X,3.5
+2027-01-02,02/01/2027,Edinburgh City,Elgin,MS 2,2.15
+2027-01-02,02/01/2027,Forfar,Kelty Hearts,MS 1,2.63
+2027-01-02,02/01/2027,Forfar,Kelty Hearts,MS X,3.3
+2027-01-02,02/01/2027,Forfar,Kelty Hearts,MS 2,2.3
+2027-01-02,02/01/2027,Stirling,Dumbarton,MS 1,2.3
+2027-01-02,02/01/2027,Stirling,Dumbarton,MS X,3.4
+2027-01-02,02/01/2027,Stirling,Dumbarton,MS 2,2.6
+2027-01-02,02/01/2027,Eibar,Sociedad B,MS 1,1.73
+2027-01-02,02/01/2027,Eibar,Sociedad B,MS X,4.14
+2027-01-02,02/01/2027,Eibar,Sociedad B,MS 2,4.7
+2027-01-02,02/01/2027,Eibar,Sociedad B,Üst 2.5,1.7
+2027-01-02,02/01/2027,Eibar,Sociedad B,Alt 2.5,2.07
+2027-01-02,02/01/2027,Girona,Sabadell,MS 1,2.04
+2027-01-02,02/01/2027,Girona,Sabadell,MS X,3.51
+2027-01-02,02/01/2027,Girona,Sabadell,MS 2,3.9
+2027-01-02,02/01/2027,Girona,Sabadell,Üst 2.5,2.14
+2027-01-02,02/01/2027,Girona,Sabadell,Alt 2.5,1.64
+2027-01-02,02/01/2027,Valladolid,Burgos,MS 1,1.826
+2027-01-02,02/01/2027,Valladolid,Burgos,MS X,3.73
+2027-01-02,02/01/2027,Valladolid,Burgos,MS 2,4.58
+2027-01-02,02/01/2027,Valladolid,Burgos,Üst 2.5,2.01
+2027-01-02,02/01/2027,Valladolid,Burgos,Alt 2.5,1.885
+2027-01-02,02/01/2027,Granada,Almeria,MS 1,2.77
+2027-01-02,02/01/2027,Granada,Almeria,MS X,3.29
+2027-01-02,02/01/2027,Granada,Almeria,MS 2,2.74
+2027-01-02,02/01/2027,Granada,Almeria,Üst 2.5,1.82
+2027-01-02,02/01/2027,Granada,Almeria,Alt 2.5,1.93
+2027-01-02,03/01/2027,Cordoba,Andorra,MS 1,1.901
+2027-01-02,03/01/2027,Cordoba,Andorra,MS X,4.01
+2027-01-02,03/01/2027,Cordoba,Andorra,MS 2,3.66
+2027-01-02,03/01/2027,Cadiz,Albacete,MS 1,2.64
+2027-01-02,03/01/2027,Cadiz,Albacete,MS X,3.36
+2027-01-02,03/01/2027,Cadiz,Albacete,MS 2,2.7
+2027-01-02,03/01/2027,Cadiz,Albacete,Üst 2.5,1.901
+2027-01-02,03/01/2027,Cadiz,Albacete,Alt 2.5,1.952
+2027-01-02,03/01/2027,Las Palmas,Tenerife,MS 1,2.18
+2027-01-02,03/01/2027,Las Palmas,Tenerife,MS X,3.31
+2027-01-02,03/01/2027,Las Palmas,Tenerife,MS 2,3.49
+2027-01-02,03/01/2027,Las Palmas,Tenerife,Üst 2.5,2.05
+2027-01-02,03/01/2027,Las Palmas,Tenerife,Alt 2.5,1.685
+2027-01-02,03/01/2027,Oviedo,Castellon,MS 1,3.91
+2027-01-02,03/01/2027,Oviedo,Castellon,MS X,3.62
+2027-01-02,03/01/2027,Oviedo,Castellon,MS 2,1.935
+2027-01-02,03/01/2027,Oviedo,Castellon,Üst 2.5,1.877
+2027-01-02,03/01/2027,Oviedo,Castellon,Alt 2.5,1.98
+2027-01-02,03/01/2027,Mallorca,Sp Gijon,MS 1,1.8
+2027-01-02,03/01/2027,Mallorca,Sp Gijon,MS X,3.73
+2027-01-02,03/01/2027,Mallorca,Sp Gijon,MS 2,4.42
+2027-01-02,03/01/2027,Mallorca,Sp Gijon,Üst 2.5,2.093
+2027-01-02,03/01/2027,Mallorca,Sp Gijon,Alt 2.5,1.67
+2027-01-02,04/01/2027,Leganes,Celta B,MS 1,1.752
+2027-01-02,04/01/2027,Leganes,Celta B,MS X,3.86
+2027-01-02,04/01/2027,Leganes,Celta B,MS 2,4.53
+2027-01-02,04/01/2027,Leganes,Celta B,Üst 2.5,1.714
+2027-01-02,04/01/2027,Leganes,Celta B,Alt 2.5,1.98
+2027-01-02,04/01/2027,Eldense,Ceuta,MS 1,1.671
+2027-01-02,04/01/2027,Eldense,Ceuta,MS X,3.96
+2027-01-02,04/01/2027,Eldense,Ceuta,MS 2,4.98
+2027-01-02,04/01/2027,Eldense,Ceuta,Üst 2.5,1.862
+2027-01-02,04/01/2027,Eldense,Ceuta,Alt 2.5,1.98

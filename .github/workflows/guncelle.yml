@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 6 * * *"    # her gün 06:17 UTC (Türkiye saati 09:17)
-    - cron: "37 14 * * 2"   # salı: orta hafta oranları geldikten sonra (TR 17:37)
-    - cron: "37 17 * * 5"   # cuma: hafta sonu oranları geldikten sonra (TR 20:37)
+    # GitHub zamanlı çalışmaları geciktirebilir veya atlayabilir; bu yüzden gün içinde yedek saatler var.
+    - cron: "43 4 * * *"    # her gün TR 07:43
+    - cron: "17 6 * * *"    # her gün TR 09:17
+    - cron: "43 8 * * *"    # her gün TR 11:43
+    - cron: "23 11 * * *"   # her gün TR 14:23
+    - cron: "37 14 * * *"   # her gün TR 17:37
+    - cron: "37 17 * * *"   # her gün TR 20:37
   workflow_dispatch:       # elle çalıştırma düğmesi
 
 permissions:
@@ -23,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main          # sırada bekleyen çalışma da en son kayıttan başlasın
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
